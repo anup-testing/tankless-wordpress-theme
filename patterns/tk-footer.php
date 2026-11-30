@@ -55,7 +55,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <li><a href="<?php echo esc_url( Site::url( 'blog' ) ); ?>">Blog</a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><a href="https://thetankless.ca/contact-us/">Contact Us</a></li>
+<li><a href="<?php echo esc_url( Site::url( 'contact-us' ) ); ?>">Contact Us</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->

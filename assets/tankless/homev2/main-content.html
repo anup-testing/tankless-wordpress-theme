@@ -1,0 +1,460 @@
+<!-- ================= HERO: product on a lit platform ================= -->
+    <section class="hx" data-live data-parallax>
+      <div class="hx-stage">
+        <svg class="hx-platform" viewBox="0 0 440 130" aria-hidden="true">
+          <defs>
+            <radialGradient id="hxTop" cx=".5" cy=".3" r=".7">
+              <stop offset="0" stop-color="#8d908f"/><stop offset="1" stop-color="#505356"/>
+            </radialGradient>
+            <linearGradient id="hxSide" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4a5a66"/><stop offset="1" stop-color="#2a3036"/>
+            </linearGradient>
+          </defs>
+          <path d="M9 45A211 33 0 0 0 431 45V69A211 33 0 0 1 9 69Z" fill="url(#hxSide)"/>
+          <ellipse cx="220" cy="45" rx="211" ry="33" fill="url(#hxTop)"/>
+          <ellipse class="hx-shadow" cx="262" cy="38" rx="40" ry="7"/>
+          <ellipse class="hx-rim" cx="220" cy="45" rx="211" ry="33"/>
+          <ellipse class="hx-spark" cx="220" cy="45" rx="211" ry="33" pathLength="100"/>
+        </svg>
+        <div class="hx-unit">
+          <img src="assets/tankless-unit.png" alt="The Tankless wall-mounted water heater with its filter, above a lit round platform" width="288" height="496" fetchpriority="high">
+        </div>
+      </div>
+
+      <div class="container hx-bottom">
+        <h1 class="hx-title"><span>Endless</span> <span>hot water.</span> <span class="hx-accent">On demand.</span></h1>
+        <a class="hx-scroll" href="#inside">Scroll<i aria-hidden="true"></i></a>
+        <div class="hx-copy">
+          <p>A slim, wall-mounted water heater that heats only what you use — the moment you use it. No tank. No waiting. No running out.</p>
+          <div class="hx-actions">
+            <a href="#contact" class="btn hx-btn hx-btn--light">Book an install <span data-icon="arrow"></span></a>
+            <a href="#inside" class="btn hx-btn hx-btn--line">See inside</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEE INSIDE: interactive flow diagram ================= -->
+    <section class="section h2-inside" id="inside" data-live>
+      <div class="container h2-inside-grid">
+        <div data-reveal="left">
+          <h2>See what happens inside</h2>
+          <p class="hero-lead">Enjoy reliable hot water on demand with an efficient tankless system designed for modern Canadian homes. Compact, intelligent and built to deliver consistent comfort whenever you need it.</p>
+          <ul class="h2-trust">
+            <li><span data-icon="check"></span>Never descale again</li>
+            <li><span data-icon="check"></span>Zero maintenance required</li>
+            <li><span data-icon="check"></span>Canadian owned and operated</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary">Upgrade to Tankless Today <span data-icon="arrow"></span></a>
+        </div>
+
+        <div class="flow" data-flow>
+          <svg class="flow-svg" viewBox="0 0 520 570" role="img" aria-labelledby="flowTitle flowDesc">
+            <title id="flowTitle">How a tankless water heater works</title>
+            <desc id="flowDesc">Cold water enters the unit, passes through a coil above the burner and leaves as hot water for the shower. The burner runs only while a tap is open.</desc>
+            <defs>
+              <linearGradient id="coilHeat" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="205">
+                <stop offset="0" stop-color="#1E9BE8"/><stop offset="1" stop-color="#e6f6ff"/>
+              </linearGradient>
+            </defs>
+
+            <rect class="unit-case" x="122" y="40" width="278" height="368" rx="30"/>
+            <rect class="unit-screen" x="196" y="68" width="130" height="58" rx="12"/>
+            <text class="unit-state unit-state--off" x="261" y="104" text-anchor="middle">Standby</text>
+            <text class="unit-state unit-state--on" x="261" y="104" text-anchor="middle">Heating</text>
+            <circle class="unit-led" cx="261" cy="150" r="5"/>
+
+            <!-- pipes: the dark casing first, moving water on top -->
+            <g class="pipe-bed">
+              <path d="M20 510H170V290"/>
+              <path d="M170 290H320C354 290 354 250 320 250H200C166 250 166 210 200 210H325"/>
+              <path d="M325 210H368V446H452V462"/>
+            </g>
+            <path class="water water--cold" d="M20 510H170V290"/>
+            <path class="water water--coil" d="M170 290H320C354 290 354 250 320 250H200C166 250 166 210 200 210H325"/>
+            <path class="water water--hot" d="M325 210H368V446H452V462"/>
+
+            <!-- burner -->
+            <g class="flames">
+              <g transform="translate(204 358) scale(0.72)"><path style="--i:0" d="M0 0C-9 0-14-6-13-14c1-7 6-10 7-17 4 4 5 8 5 11 4-8 3-19-1-28 11 8 18 20 17 32 4-2 5-5 5-9 5 7 6 13 3 18C20-2 11 0 0 0z"/></g>
+              <g transform="translate(232 358) scale(0.85)"><path style="--i:1" d="M0 0C-9 0-14-6-13-14c1-7 6-10 7-17 4 4 5 8 5 11 4-8 3-19-1-28 11 8 18 20 17 32 4-2 5-5 5-9 5 7 6 13 3 18C20-2 11 0 0 0z"/></g>
+              <g transform="translate(261 358) scale(1)"><path style="--i:2" d="M0 0C-9 0-14-6-13-14c1-7 6-10 7-17 4 4 5 8 5 11 4-8 3-19-1-28 11 8 18 20 17 32 4-2 5-5 5-9 5 7 6 13 3 18C20-2 11 0 0 0z"/></g>
+              <g transform="translate(290 358) scale(0.85)"><path style="--i:3" d="M0 0C-9 0-14-6-13-14c1-7 6-10 7-17 4 4 5 8 5 11 4-8 3-19-1-28 11 8 18 20 17 32 4-2 5-5 5-9 5 7 6 13 3 18C20-2 11 0 0 0z"/></g>
+              <g transform="translate(318 358) scale(0.72)"><path style="--i:4" d="M0 0C-9 0-14-6-13-14c1-7 6-10 7-17 4 4 5 8 5 11 4-8 3-19-1-28 11 8 18 20 17 32 4-2 5-5 5-9 5 7 6 13 3 18C20-2 11 0 0 0z"/></g>
+            </g>
+            <path class="burner-bar" d="M192 368H332"/>
+
+            <!-- shower -->
+            <path class="shower-head" d="M426 482c0-12 12-20 26-20s26 8 26 20z"/>
+            <g class="drops">
+              <path style="--i:0" d="M434 492v14"/><path style="--i:3" d="M443 492v14"/><path style="--i:1" d="M452 492v14"/><path style="--i:4" d="M461 492v14"/><path style="--i:2" d="M470 492v14"/>
+            </g>
+            <g class="steam">
+              <path style="--i:0" d="M490 470c-12-14 12-22 0-38"/><path style="--i:1" d="M506 482c-12-14 12-22 0-38"/>
+            </g>
+
+            <text class="flow-label" x="20" y="544">Cold water in</text>
+            <text class="flow-label" x="380" y="430">Hot water out</text>
+          </svg>
+          <div class="flow-controls">
+            <button type="button" class="btn btn--primary" data-tap aria-pressed="false">Open the hot tap</button>
+            <p class="flow-status" data-tap-status aria-live="polite">Tap closed. Burner off, no stored water being reheated.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="h2-stats" aria-label="Key facts">
+      <div class="container">
+        <ul data-draw>
+          <li><div class="h2-num"><span data-count="20">0</span><i>+</i></div><p>Years lifespan</p><small>vs. 8-12 years for a traditional tank</small></li>
+          <li><div class="h2-num"><i>$</i>250-<i>$</i>350</div><p>Descaling cost avoided each year</p><small>Scale protection built in</small></li>
+          <li><div class="h2-num"><span data-count="0">0</span></div><p>Annual tune-ups required</p><small>No tank to drain, no anode rod</small></li>
+          <li><div class="h2-num"><span data-count="24">0</span><i>/7</i></div><p>Ongoing support</p><small>24/7/365 for any queries</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= ZERO MAINTENANCE ================= -->
+    <section class="section h2-zero" id="zero-maintenance">
+      <div class="container split">
+        <div>
+          <h2>Zero Maintenance Required</h2>
+          <p class="h2-sub">Never descale. No maintenance.</p>
+          <ul class="chores" data-draw>
+            <li style="--d:0s"><s>Draining sediment</s><span>No tank to drain</span></li>
+            <li style="--d:.35s"><s>Anode rod inspection</s><span>No anode rod</span></li>
+            <li style="--d:.7s"><s>Tank corrosion and leak checks</s><span>No storage tank</span></li>
+            <li style="--d:1.05s"><s>Booking a service visit</s><span>Not required</span></li>
+          </ul>
+          <a href="maintenance.html" class="btn btn--primary">Why it's zero maintenance <span data-icon="arrow"></span></a>
+        </div>
+        <figure class="media-frame media-frame--square" data-reveal="zoom">
+          <img src="assets/tankless-stage.webp" alt="The Tankless unit on a lit round platform between two curved walls" width="1024" height="1024" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <div class="flow-divider" data-divider aria-hidden="true">
+      <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="bed" d="M0 30C150 30 150 8 300 8S450 52 600 52 750 8 900 8s150 22 300 22"/><path class="run" d="M0 30C150 30 150 8 300 8S450 52 600 52 750 8 900 8s150 22 300 22"/></svg>
+    </div>
+
+    <!-- ================= WHY GO TANKLESS: tabs with animated diagrams ================= -->
+    <section class="section h2-why" id="why-tankless">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Compact, efficient, and built to last.</h2>
+          <p>Pick a benefit to see it drawn out.</p>
+        </div>
+        <div class="explore" data-tabs data-live>
+          <div class="explore-tabs" role="tablist" aria-label="Why go tankless" aria-orientation="vertical">
+            <button type="button" role="tab" id="tab-energy" aria-controls="p-energy" aria-selected="true"><span data-icon="bolt"></span><span><strong>Lower Energy Bills</strong><small>Heats water only when needed.</small></span></button>
+            <button type="button" role="tab" id="tab-endless" aria-controls="p-endless" aria-selected="false"><span data-icon="drop"></span><span><strong>Endless Hot Water</strong><small>Never run out mid-shower.</small></span></button>
+            <button type="button" role="tab" id="tab-space" aria-controls="p-space" aria-selected="false"><span data-icon="expand"></span><span><strong>Space Saving</strong><small>Slim, wall-mounted unit.</small></span></button>
+            <button type="button" role="tab" id="tab-life" aria-controls="p-life" aria-selected="false"><span data-icon="clock"></span><span><strong>Longer Lifespan</strong><small>20+ years against 8-12 for a tank.</small></span></button>
+          </div>
+          <div class="explore-stage">
+            <div class="tab-panel" role="tabpanel" id="p-energy" aria-labelledby="tab-energy">
+              <svg viewBox="0 0 520 300" role="img" aria-label="Across a day, a tank heater fires again and again to keep water hot. A tankless unit fires only when a tap is used.">
+                <text x="20" y="40" class="d-title">Tank heater</text>
+                <path class="d-axis" d="M20 120H500"/>
+                <g class="d-bars d-bars--dim"><rect style="--i:0" x="32" y="70" width="22" height="50"/><rect style="--i:1" x="84" y="88" width="22" height="32"/><rect style="--i:2" x="136" y="60" width="22" height="60"/><rect style="--i:3" x="188" y="88" width="22" height="32"/><rect style="--i:4" x="240" y="88" width="22" height="32"/><rect style="--i:5" x="292" y="72" width="22" height="48"/><rect style="--i:6" x="344" y="88" width="22" height="32"/><rect style="--i:7" x="396" y="58" width="22" height="62"/><rect style="--i:8" x="448" y="88" width="22" height="32"/></g>
+                <text x="20" y="180" class="d-title d-title--us">Tankless</text>
+                <path class="d-axis" d="M20 260H500"/>
+                <g class="d-bars"><rect style="--i:0" x="32" y="210" width="22" height="50"/><rect style="--i:2" x="136" y="200" width="22" height="60"/><rect style="--i:5" x="292" y="212" width="22" height="48"/><rect style="--i:7" x="396" y="198" width="22" height="62"/></g>
+                <text x="20" y="288" class="d-note">Morning</text><text x="500" y="288" class="d-note" text-anchor="end">Night</text>
+              </svg>
+              <p class="d-caption">Illustration of when each heater runs, not measured data.</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="p-endless" aria-labelledby="tab-endless" hidden>
+              <svg viewBox="0 0 520 320" role="img" aria-label="Water keeps flowing through the unit and out of two taps at once">
+                <path class="d-pipe" d="M10 150H170"/><path class="d-flow d-flow--cold" d="M10 150H170"/>
+                <rect class="d-box" x="170" y="80" width="130" height="140" rx="18"/>
+                <path class="d-flame" transform="translate(235 186) scale(1.7)" d="M0 0C-9 0-14-6-13-14c1-7 6-10 7-17 4 4 5 8 5 11 4-8 3-19-1-28 11 8 18 20 17 32 4-2 5-5 5-9 5 7 6 13 3 18C20-2 11 0 0 0z"/>
+                <path class="d-pipe" d="M300 150H350V70H450V96M350 150V210H450V222"/>
+                <path class="d-flow" d="M300 150H350V70H450V96"/><path class="d-flow" d="M300 150H350V210H450V222"/>
+                <g class="d-drops"><path style="--i:0" d="M436 106v14"/><path style="--i:2" d="M450 106v14"/><path style="--i:1" d="M464 106v14"/><path style="--i:3" d="M436 232v14"/><path style="--i:1" d="M450 232v14"/><path style="--i:4" d="M464 232v14"/></g>
+                <text x="10" y="186" class="d-note">Cold in</text><text x="450" y="46" class="d-note" text-anchor="middle">Shower</text><text x="450" y="312" class="d-note" text-anchor="middle">Kitchen</text>
+              </svg>
+              <p class="d-caption">Output depends on peak flow. <a href="#sizing">Check your size</a>.</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="p-space" aria-labelledby="tab-space" hidden>
+              <svg viewBox="0 0 520 300" role="img" aria-label="A tall floor tank compared with a small unit mounted on the wall">
+                <path class="d-axis" d="M20 270H500"/>
+                <g class="d-tank"><rect x="80" y="60" width="120" height="210" rx="30"/><path d="M80 98h120M80 232h120"/></g>
+                <g class="d-wall"><rect class="d-box" x="340" y="70" width="86" height="120" rx="14"/><circle cx="383" cy="105" r="10"/><path d="M362 190v26M404 190v26"/></g>
+                <path class="d-measure" d="M80 288H200"/><path class="d-measure d-measure--open" d="M340 288H426"/>
+                <text x="140" y="40" class="d-title" text-anchor="middle">On the floor</text><text x="383" y="40" class="d-title d-title--us" text-anchor="middle">On the wall</text>
+              </svg>
+              <p class="d-caption">A tank needs floor space. A tankless unit hangs on the wall.</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="p-life" aria-labelledby="tab-life" hidden>
+              <svg viewBox="0 0 520 300" role="img" aria-label="Lifespan: 8 to 12 years for a tank heater, 20 years or more for a tankless unit">
+                <text x="20" y="70" class="d-title">Tank heater: 8-12 years</text>
+                <rect class="d-life d-life--tank" x="20" y="88" width="240" height="34" rx="8"/>
+                <text x="20" y="180" class="d-title d-title--us">Tankless: 20+ years</text>
+                <rect class="d-life" x="20" y="198" width="480" height="34" rx="8"/>
+                <path class="d-axis" d="M20 262H500"/>
+                <text x="20" y="288" class="d-note">Year 0</text><text x="260" y="288" class="d-note" text-anchor="middle">10</text><text x="500" y="288" class="d-note" text-anchor="end">20</text>
+              </svg>
+              <p class="d-caption">Actual lifespan depends on use and water quality.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HARD WATER MAP ================= -->
+    <section class="section hardness h2-map" id="scale" data-live>
+      <div class="container hardness-grid">
+        <div data-reveal="left">
+          <h2>Tuned for <span>Ontario</span> water.</h2>
+          <p class="hardness-lead">Water hardness changes a lot across the province, and hard water builds scale in any heater. We check your region's water and set up every install to handle it.</p>
+          <div class="regions" role="group" aria-label="Show a region on the map">
+            <button type="button" data-region="slight" aria-pressed="false"><strong>Northwestern Ontario</strong><span>Slightly hard</span></button>
+            <button type="button" data-region="very" aria-pressed="false"><strong>Northeastern Ontario</strong><span>Very hard</span></button>
+            <button type="button" data-region="moderate" aria-pressed="true"><strong>Southern Ontario &amp; GTA</strong><span>Moderately hard</span></button>
+            <button type="button" data-region="hard" aria-pressed="false"><strong>Eastern Ontario</strong><span>Hard</span></button>
+          </div>
+        </div>
+        <div data-reveal="right">
+          <div class="hardness-map">
+            <img src="assets/ontario-map.png" alt="Map of Ontario regions" width="543" height="416" loading="lazy">
+            <div aria-hidden="true">
+              <span class="pin pin--slight" style="--x:29.9%;--y:37.6%;--ring:17.4%"><i></i><b>Slightly Hard</b></span>
+              <span class="pin pin--very" style="--x:55%;--y:59.6%;--ring:12.1%"><i></i><b>Very Hard</b></span>
+              <span class="pin pin--moderate is-on" style="--x:72.9%;--y:89.4%;--ring:8.7%"><i></i><b>Moderate Hard</b></span>
+              <span class="pin pin--hard" style="--x:88%;--y:75.2%;--ring:0%"><i></i><b>Hard</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES: expanding panels ================= -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Everything tankless, under one roof</h2>
+        </div>
+        <div class="panels" data-reveal>
+          <article class="panel">
+            <img src="assets/install-technician.webp" alt="Technician connecting the pipes on a wall-mounted Tankless unit" width="1024" height="683" loading="lazy">
+            <div class="panel-body">
+              <h3>Tankless Water Heater Installation</h3>
+              <p>Sizing, professional installation and testing.</p>
+              <a href="installation.html" class="link-arrow">Explore installation <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+          <article class="panel">
+            <img src="assets/repair-inside-unit.webp" alt="Cutaway view showing the parts inside a Tankless unit" width="1292" height="861" loading="lazy">
+            <div class="panel-body">
+              <h3>Tankless Water Heater Repair</h3>
+              <p>No hot water, ignition faults, error codes and noises.</p>
+              <a href="repair.html" class="link-arrow">Explore repair <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+          <article class="panel">
+            <img src="assets/maintenance-technician.webp" alt="Technician working beside a wall-mounted Tankless unit" width="789" height="526" loading="lazy">
+            <div class="panel-body">
+              <h3>Zero Maintenance Required</h3>
+              <p>No annual tune-ups, draining or constant checks.</p>
+              <a href="maintenance.html" class="link-arrow">Why it's zero maintenance <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODELS ================= -->
+    <section class="section smart" id="models">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <h2>Find the Right Tankless for You</h2>
+          <p>Two powerful options, one goal: endless hot water with reliable protection against scale.</p>
+        </div>
+      </div>
+      <div class="models" data-reveal>
+        <article class="model-card model-card--premium">
+          <img src="https://thetankless.ca/wp-content/uploads/2026/04/img-1-2.webp" alt="the Tankless InfinityFlow Premium tankless water heater on a lit stone podium" width="840" height="580" loading="lazy">
+          <div class="model-body">
+            <h3>the Tankless InfinityFlow Premium</h3>
+            <ul><li>Instant Hot Water</li><li>SmartFlow Digital Display</li><li>Full Stainless Steel Heat Exchanger</li></ul>
+          </div>
+        </article>
+        <article class="model-card model-card--standard">
+          <img src="https://thetankless.ca/wp-content/uploads/2026/04/img-3.webp" alt="the Tankless Standard tankless water heater on a lit stone podium" width="840" height="580" loading="lazy">
+          <div class="model-body">
+            <h3>the Tankless Standard</h3>
+            <ul><li>SmartFlow Digital Display</li><li>Primary Copper + Secondary Stainless Steel Heat Exchangers</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SIZING CALCULATOR ================= -->
+    <section class="section" id="sizing" data-live>
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <h2>Size by peak flow, not by headcount</h2>
+          <p>The right unit depends on how many fixtures run at once and how cold your incoming water is. Try your busiest morning.</p>
+        </div>
+        <div class="calc" data-calc data-reveal="zoom">
+          <div class="calc-form">
+            <h3>At your busiest moment, what's running?</h3>
+            <p>Use the + and − buttons for each fixture.</p>
+            <div class="fixture" data-gpm="2.0">
+              <span class="fixture-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h6a4 4 0 0 1 4 4v1M10 13v1M14 13v1M18 13v1M12 17v1M16 17v1"/><path d="M10 9h8"/></svg><span>Showers<small>~2.0 GPM each</small></span></span>
+              <span class="stepper"><button type="button" data-step="-1" aria-label="Fewer showers">−</button><output>2</output><button type="button" data-step="1" aria-label="More showers">+</button></span>
+            </div>
+            <div class="fixture" data-gpm="1.5">
+              <span class="fixture-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v6M8 9h8v3H8zM12 12v3M4 21h16"/></svg><span>Kitchen faucet<small>~1.5 GPM</small></span></span>
+              <span class="stepper"><button type="button" data-step="-1" aria-label="Fewer kitchen faucets">−</button><output>1</output><button type="button" data-step="1" aria-label="More kitchen faucets">+</button></span>
+            </div>
+            <div class="fixture" data-gpm="1.0">
+              <span class="fixture-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7h7a3 3 0 0 1 3 3v1M17 14v2M3 21h18"/></svg><span>Bathroom faucet<small>~1.0 GPM</small></span></span>
+              <span class="stepper"><button type="button" data-step="-1" aria-label="Fewer bathroom faucets">−</button><output>0</output><button type="button" data-step="1" aria-label="More bathroom faucets">+</button></span>
+            </div>
+            <div class="fixture" data-gpm="1.5">
+              <span class="fixture-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h.01M12 6h4"/></svg><span>Dishwasher / washer<small>~1.5 GPM each</small></span></span>
+              <span class="stepper"><button type="button" data-step="-1" aria-label="Fewer appliances">−</button><output>0</output><button type="button" data-step="1" aria-label="More appliances">+</button></span>
+            </div>
+            <div class="range-field">
+              <label for="inletTemp">Incoming water temperature <span data-out="inlet">7°C</span></label>
+              <input type="range" id="inletTemp" min="2" max="15" value="7" step="1">
+            </div>
+            <p class="h2-fine">Ontario winter groundwater is typically 4–10°C. Colder water needs a bigger unit.</p>
+          </div>
+          <div class="calc-result" aria-live="polite">
+            <p class="h2-sub">Your estimate</p>
+            <div class="gauge">
+              <svg viewBox="0 0 190 190" aria-hidden="true">
+                <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E9BE8"/><stop offset="1" stop-color="#8fd3ff"/></linearGradient></defs>
+                <circle class="track" cx="95" cy="95" r="80"/>
+                <circle class="bar" cx="95" cy="95" r="80"/>
+              </svg>
+              <div class="gauge-value"><strong data-out="gpm">0</strong><small>GPM peak flow</small></div>
+            </div>
+            <h3><span data-out="size">–</span> unit</h3>
+            <p data-out="desc"></p>
+            <p>Temperature rise needed: <strong><span data-out="rise">0</span>°F</strong></p>
+            <p class="calc-note">Rough guide only. Final sizing needs an on-site check of gas supply, venting and your actual fixtures.</p>
+            <a href="#contact" class="btn btn--primary">Book a sizing visit <span data-icon="arrow"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flow-divider" data-divider aria-hidden="true">
+      <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="bed" d="M0 30C150 30 150 52 300 52S450 8 600 8s150 44 300 44 150-22 300-22"/><path class="run" d="M0 30C150 30 150 52 300 52S450 8 600 8s150 44 300 44 150-22 300-22"/></svg>
+    </div>
+
+    <!-- ================= COMPARISON: run the hot water ================= -->
+    <section class="section vs-section" id="compare" data-live>
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <h2>Tankless vs. Tank Water Heaters</h2>
+          <p>Why choosing tankless is the smart move for your home.</p>
+        </div>
+        <div class="race" data-race>
+          <figure class="race-side race-side--us">
+            <svg viewBox="0 0 220 240" aria-hidden="true">
+              <rect class="d-box" x="55" y="30" width="110" height="140" rx="18"/>
+              <rect class="race-screen" x="88" y="46" width="44" height="22" rx="5"/>
+              <path class="race-coil" d="M80 170V140H132C146 140 146 124 132 124H88C74 124 74 108 88 108H140V170"/>
+              <path class="d-flame" d="M110 166c-9 0-14-5-12-13 1-5 5-6 6-11 3 2 4 5 4 7 3-5 3-10 0-15 8 5 15 13 14 21 0 7-5 11-12 11z"/>
+              <path class="d-pipe" d="M15 205H80V170M140 170V205H205"/>
+              <path class="d-flow d-flow--cold" d="M15 205H80V170"/><path class="d-flow" d="M140 170V205H205"/>
+            </svg>
+            <figcaption><strong>Tankless</strong><span data-race-us>Waiting for a tap</span></figcaption>
+          </figure>
+          <figure class="race-side">
+            <svg viewBox="0 0 220 240" aria-hidden="true">
+              <defs><clipPath id="tankClip"><rect x="55" y="20" width="110" height="180" rx="28"/></clipPath></defs>
+              <g clip-path="url(#tankClip)">
+                <rect class="tank-hot" x="55" y="20" width="110" height="180"/>
+                <rect class="tank-cold" x="55" y="20" width="110" height="180" data-tank-cold/>
+              </g>
+              <rect class="tank-shell" x="55" y="20" width="110" height="180" rx="28"/>
+              <path class="d-pipe" d="M15 220H80V200M140 200V220H205"/>
+              <path class="d-flow d-flow--cold" d="M15 220H80V200"/><path class="d-flow d-flow--tank" d="M140 200V220H205"/>
+            </svg>
+            <figcaption><strong>Tank</strong><span data-race-them>Full of hot water</span></figcaption>
+          </figure>
+          <div class="race-controls">
+            <button type="button" class="btn btn--primary" data-race-run>Run the showers</button>
+            <button type="button" class="btn btn--ghost" data-race-reset>Reset</button>
+          </div>
+          <p class="d-caption">Illustration, not a timed test. A tankless unit is limited by how much flows at once, not by stored volume.</p>
+        </div>
+      </div>
+      <div class="vs" data-reveal>
+        <img class="vs-unit" src="assets/tankless-unit.png" alt="" width="288" height="496" loading="lazy">
+        <table class="vs-table" role="table" aria-label="Tankless water heater compared with a tank water heater">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col" class="vs-us"><span>Tankless water heater</span></th>
+              <th role="columnheader" scope="col" class="vs-mid"><span aria-hidden="true">VS</span><span class="sr-only">Feature</span></th>
+              <th role="columnheader" scope="col" class="vs-them"><span>Tank water heater</span></th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell" class="vs-us">Compact, wall-mounted design</td><th role="rowheader" scope="row" class="vs-label"><span>Space required</span></th><td role="cell" class="vs-them">Needs 16+ sq. ft. of floor space</td></tr>
+            <tr role="row"><td role="cell" class="vs-us">Up to 30% less energy to heat water</td><th role="rowheader" scope="row" class="vs-label"><span>Energy efficiency</span></th><td role="cell" class="vs-them">Reheats stored water all day</td></tr>
+            <tr role="row"><td role="cell" class="vs-us">Costs more upfront, saves over time</td><th role="rowheader" scope="row" class="vs-label"><span>Long-term value</span></th><td role="cell" class="vs-them">Costs less upfront, wastes more energy</td></tr>
+            <tr role="row"><td role="cell" class="vs-us">Hot water on demand</td><th role="rowheader" scope="row" class="vs-label"><span>Hot water supply</span></th><td role="cell" class="vs-them">Limited to what the tank holds</td></tr>
+            <tr role="row"><td role="cell" class="vs-us">No tank to drain, no anode rod</td><th role="rowheader" scope="row" class="vs-label"><span>Maintenance</span></th><td role="cell" class="vs-them">Yearly draining and rod checks</td></tr>
+            <tr role="row"><td role="cell" class="vs-us">20+ years</td><th role="rowheader" scope="row" class="vs-label"><span>Lifespan</span></th><td role="cell" class="vs-them">8–12 years</td></tr>
+          </tbody>
+        </table>
+        <img class="vs-unit" src="assets/tank-water-heater.webp" alt="" width="210" height="466" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <!-- TANKLESS_REVIEWS -->
+
+    <!-- ================= INSIGHTS ================= -->
+    <!-- TANKLESS_UPDATES -->
+
+    <!-- ================= WHY CHOOSE US ================= -->
+    <section class="section why" id="why-choose">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <h2>Why Choose The Tankless For Home Hot Water</h2>
+        </div>
+        <ul class="why-grid">
+          <li class="why-card why-card--feature" data-draw>
+            <span data-icon="contract"></span>
+            <h3>No Rental Contracts</h3>
+            <p>Switch to on-demand hot water with no rental contract required.</p>
+            <img src="assets/tankless-unit.png" alt="The Tankless water heater unit" width="288" height="496" loading="lazy">
+          </li>
+          <li class="why-card why-card--pricing" data-draw>
+            <span data-icon="tag"></span>
+            <h3>Clear, Honest Pricing</h3>
+            <p>Know exactly what you're paying for: transparent pricing with zero hidden fees.</p>
+          </li>
+          <li class="why-card why-card--start" data-draw>
+            <span data-icon="steps"></span>
+            <h3>Easy To Get Started</h3>
+            <ol>
+              <li>Tell us about your home.</li>
+              <li>Get a clear, no-pressure quote.</li>
+              <li>Licensed technicians install it.</li>
+            </ol>
+          </li>
+          <li class="why-card why-card--warranty" data-draw>
+            <span data-icon="shield"></span>
+            <h3>Hard-Water Warranty</h3>
+            <p>The warranty covers hard-water use, a common problem for water heaters in Ontario.</p>
+          </li>
+          <li class="why-card why-card--canada" data-draw>
+            <span data-icon="maple"></span>
+            <h3>Proudly Canadian</h3>
+            <p>Canadian owned and operated, based in Vaughan, Ontario.</p>
+          </li>
+        </ul>
+      </div>
+    </section>

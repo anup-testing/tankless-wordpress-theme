@@ -9,6 +9,13 @@
 				"page",
 				"post"
 			]
+		},
+		{
+			"name": "homev2",
+			"title": "Home V2",
+			"postTypes": [
+				"page"
+			]
 		}
 	],
 	"settings": {
