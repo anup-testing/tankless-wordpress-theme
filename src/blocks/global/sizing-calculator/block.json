@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tankless/sizing-calculator",
+	"title": "Sizing Calculator",
+	"category": "tankless",
+	"icon": "calculator",
+	"description": "Estimates peak flow and unit size from the fixtures running at once.",
+	"keywords": [
+		"tankless",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "aktheme",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"tankless": {
+		"tagName": "section",
+		"className": "section calculator-section",
+		"anchor": "sizing"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"tankless-base",
+		"file:./style-index.css"
+	],
+	"viewScript": "file:./view.js"
+}

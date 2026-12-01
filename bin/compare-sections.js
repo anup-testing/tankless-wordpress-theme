@@ -24,8 +24,11 @@ if ( ! reference ) {
 ( async () => {
 	const browser = await chromium.launch();
 	const sources = {
-		wp: `${ BASE }/${ name }/`,
-		ref: `file://${ path.resolve( reference, `${ name }.html` ) }`,
+		wp: name === 'home' ? `${ BASE }/` : `${ BASE }/${ name }/`,
+		ref: `file://${ path.resolve(
+			reference,
+			name === 'home' ? 'index.html' : `${ name }.html`
+		) }`,
 	};
 
 	if ( out ) {

@@ -1,7 +1,8 @@
 /**
- * Effects shared by the section blocks: content that fades in on scroll and the light that travels round image borders.
+ * Effects shared by the section blocks: content that fades in on scroll, the light that travels round image borders and
+ * the ripple of a pressed button.
  */
-import { $$ } from '../../blocks-shared/view-helpers';
+import { $$, prefersReducedMotion } from '../../blocks-shared/view-helpers';
 
 /** Add `is-visible` to `.reveal` elements and process steps once they scroll into view. */
 function initReveal() {
@@ -43,5 +44,27 @@ function initRings() {
 	).forEach( ( frame ) => observer.observe( frame ) );
 }
 
+/** A ripple spreads from where a button is pressed. */
+function initRipple() {
+	document.addEventListener( 'pointerdown', ( event ) => {
+		const button = event.target.closest( '.btn > .wp-block-button__link' );
+
+		if ( ! button || prefersReducedMotion() ) {
+			return;
+		}
+
+		const box = button.getBoundingClientRect();
+		const size = Math.max( box.width, box.height );
+		const ripple = document.createElement( 'span' );
+		ripple.className = 'ripple';
+		ripple.style.cssText = `width:${ size }px;height:${ size }px;left:${
+			event.clientX - box.left - size / 2
+		}px;top:${ event.clientY - box.top - size / 2 }px`;
+		button.append( ripple );
+		ripple.addEventListener( 'animationend', () => ripple.remove() );
+	} );
+}
+
 initReveal();
 initRings();
+initRipple();

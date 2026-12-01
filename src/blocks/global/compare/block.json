@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tankless/compare",
+	"title": "Tankless vs. Tank",
+	"category": "tankless",
+	"icon": "editor-table",
+	"description": "A comparison table between two product images.",
+	"keywords": [
+		"tankless",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "aktheme",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"tankless": {
+		"tagName": "section",
+		"className": "section vs-section",
+		"anchor": "compare"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"tankless-base",
+		"file:./style-index.css"
+	]
+}

@@ -81,3 +81,15 @@
 .card-media {
 	border-radius: var(--radius);
 }
+
+// The photo reaches the top of the card, which the layout's first-child rule would otherwise prevent.
+.card.service-card > .card-media {
+	margin-top: -2rem;
+}
+
+@media (max-width: 640px) {
+
+	.card.service-card > .card-media {
+		margin-top: -1.5rem;
+	}
+}

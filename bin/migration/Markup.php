@@ -36,13 +36,18 @@ final class Markup {
 	/**
 	 * A tankless/* section block.
 	 */
-	public static function section( string $slug, string $base, string $extra, string $anchor, array $children ): string {
-		$class = self::classes( "wp-block-tankless-$slug", 'alignfull', $base, $extra );
+	public static function section( string $slug, string $base, string $extra, string $anchor, array $children, array $fixed = [] ): string {
+		$class      = self::classes( "wp-block-tankless-$slug", 'alignfull', $base, $extra );
+		$attributes = '';
+
+		foreach ( $fixed as $name => $value ) {
+			$attributes .= " $name=\"" . esc_attr( $value ) . '"';
+		}
 
 		return self::block(
 			"tankless/$slug",
 			[ 'className' => $extra ],
-			'<section class="' . esc_attr( $class ) . '"' . self::id( $anchor ) . '>' . implode( "\n\n", $children ) . '</section>'
+			'<section class="' . esc_attr( $class ) . '"' . $attributes . self::id( $anchor ) . '>' . implode( "\n\n", $children ) . '</section>'
 		);
 	}
 
@@ -89,6 +94,24 @@ final class Markup {
 			[ 'ordered' => $ordered ?: null, 'className' => $class ],
 			"<$tag class=\"" . esc_attr( self::classes( 'wp-block-list', $class ) ) . '">' . implode( "\n\n", $children ) . "</$tag>"
 		);
+	}
+
+	/**
+	 * A looping, silent background video.
+	 */
+	public static function video( string $src, string $poster ): string {
+		return self::block(
+			'video',
+			[],
+			'<figure class="wp-block-video"><video loop muted poster="' . esc_url( $poster ) . '" preload="none" src="' . esc_url( $src ) . '" playsinline></video></figure>'
+		);
+	}
+
+	/**
+	 * Custom HTML, for the widgets core blocks cannot express.
+	 */
+	public static function html( string $html ): string {
+		return self::block( 'html', [], $html );
 	}
 
 	/**

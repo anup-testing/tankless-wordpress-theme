@@ -86,15 +86,10 @@ html[data-theme="light"] body :is(main, :where(.is-root-container)) .hero {
 html[data-theme="light"] :is(main, :where(.is-root-container)) .card,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .stats--after .stats-inner,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .calc,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info a,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info div,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-tiles li,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-list li,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .about-usps li,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .table-wrap,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
 	background: var(--glass);
@@ -106,36 +101,19 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
 }
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .calc,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .stats--after .stats-inner {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card {
 	border-radius: var(--radius-lg);
 }
 
-html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-tiles li,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .about-usps li,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
 	padding: 1.25rem;
 }
 
-html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-list li {
-	padding: 1rem 1.25rem;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list {
-	padding: .25rem 1.5rem;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list div:last-child {
-	border-bottom: 0;
-}
-
 html[data-theme="light"] :is(main, :where(.is-root-container)) .compare,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .compare td,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .compare th,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .calc-form,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .calc-result {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .compare th {
 	background: transparent;
 }
 
@@ -153,14 +131,6 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .compare thead th
 }
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .compare td.is-us {
-	background: rgba(30, 155, 232, .10);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .calc {
-	overflow: hidden;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .calc-result {
 	background: rgba(30, 155, 232, .10);
 }
 

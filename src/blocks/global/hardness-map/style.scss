@@ -1,0 +1,370 @@
+.hardness {
+	background: radial-gradient(circle at 8% 0%, rgba(30, 110, 170, .22), transparent 45%), #0a0b0d;
+}
+
+.hardness-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	gap: 4rem;
+	align-items: center;
+}
+
+.hardness-kicker {
+	display: flex;
+	align-items: center;
+	gap: .875rem;
+	margin: 0 0 1.5rem;
+	font-size: .8125rem;
+	line-height: 1.25rem;
+	font-weight: 700;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+	color: var(--brand);
+}
+
+.hardness-kicker::before {
+	content: "";
+	width: 28px;
+	height: 1px;
+	background: currentcolor;
+}
+
+.hardness h2 {
+	margin-bottom: 2rem;
+}
+
+.hardness h2 span {
+	background: linear-gradient(90deg, #8fd3ff, #1E9BE8);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.hardness-lead {
+	max-width: 440px;
+	margin-bottom: 2.5rem;
+	color: var(--muted);
+}
+
+.hardness-list {
+	margin: 0;
+	max-width: 540px;
+}
+
+.hardness-list li {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	padding: 1.25rem 0;
+	border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.hardness-list strong {
+	font-weight: 700;
+	color: #fff;
+}
+
+.hardness-list em {
+	margin: 0;
+	text-align: right;
+	font-size: var(--fs-sm);
+	line-height: var(--lh-sm);
+	color: var(--muted);
+}
+
+.hardness-map {
+	position: relative;
+	aspect-ratio: 543 / 416;
+}
+
+.hardness-map img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.pin {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.pin i {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: 22px;
+	height: 22px;
+	translate: -50% -50%;
+	border-radius: 50%;
+	border: 6px solid #2596d1;
+	background: #07141d;
+	box-shadow: 0 0 16px rgba(30, 155, 232, .8);
+}
+
+.pin i::before {
+	content: "";
+	position: absolute;
+	inset: -6px;
+	border-radius: 50%;
+	border: 1px solid rgba(60, 170, 235, .6);
+	opacity: 0;
+	animation: pin-pulse 2.8s ease-out 3;
+}
+
+.pin::before {
+	content: "";
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	height: calc(92% - var(--y));
+	margin-top: 11px;
+	border-left: 1px dashed rgba(50, 150, 210, .75);
+}
+
+.pin::after {
+	content: "";
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: var(--ring);
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	border-radius: 50%;
+	border: 1px solid rgba(60, 170, 235, .22);
+}
+
+.pin b {
+	position: absolute;
+	left: var(--x);
+	top: 95%;
+	translate: -50% -50%;
+	width: max-content;
+	text-align: center;
+	font-size: .9375rem;
+	line-height: 1.25rem;
+	color: #e4eaf0;
+}
+
+.pin--slight i {
+	width: 34px;
+	height: 34px;
+	border-width: 9px;
+	border-color: #1b5a7c;
+	box-shadow: none;
+}
+
+.pin--slight::before {
+	margin-top: 17px;
+	height: calc(92% - var(--y) - 17px);
+}
+
+.pin--hard i {
+	border-color: #1b5a7c;
+	box-shadow: none;
+}
+
+.pin--moderate::before {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.pin i::before {
+		animation: none;
+	}
+}
+
+@media (max-width: 1100px) {
+
+	.hardness-grid {
+		gap: 2rem;
+	}
+
+	.pin b {
+		font-size: .75rem;
+		line-height: 1rem;
+	}
+}
+
+@media (max-width: 960px) {
+
+	.hardness-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 3rem;
+	}
+
+	.hardness-map {
+		max-width: 640px;
+		margin-inline: auto;
+	}
+}
+
+@media (max-width: 640px) {
+
+	.pin i {
+		width: 16px;
+		height: 16px;
+		border-width: 4px;
+	}
+
+	.pin--slight i {
+		width: 22px;
+		height: 22px;
+		border-width: 6px;
+	}
+
+	.pin::before {
+		margin-top: 8px;
+		height: calc(91% - var(--y) - 8px);
+	}
+
+	.pin b {
+		top: 96%;
+		font-size: .75rem;
+		line-height: .875rem;
+	}
+
+	.pin--moderate b {
+		top: 102%;
+	}
+
+	.hardness-map {
+		margin-bottom: 1.5rem;
+	}
+}
+
+.hardness-kicker {
+	font-family: var(--font-sans);
+	font-size: var(--fs-xs);
+	line-height: var(--lh-xs);
+	font-weight: 700;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+
+	.pin--moderate b {
+		top: calc(95% + 1.125rem);
+	}
+}
+
+.hardness-map .map-light {
+	display: none;
+}
+
+html[data-theme="light"] .hardness-map .map-light {
+	display: block;
+}
+
+html[data-theme="light"] .hardness-map .map-dark {
+	display: none;
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list strong {
+	color: var(--ink);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .pin b {
+	color: var(--body);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-kicker {
+	color: var(--brand-ink);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness h2 span {
+	background: none;
+	color: var(--brand);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list li {
+	border-color: var(--line);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .pin i {
+	border-color: #0f5f99;
+	background: #fff;
+	box-shadow: 0 0 0 3px #fff;
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .pin::before {
+	border-color: #4a7a9c;
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .pin::after {
+	border-color: rgba(15, 95, 153, .35);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list {
+	padding: .25rem 1.5rem;
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list li:last-child {
+	border-bottom: 0;
+}
+
+.pin::before {
+	height: calc(91% - var(--y) - 11px);
+}
+
+.pin--slight::before {
+	height: calc(91% - var(--y) - 17px);
+}
+
+.pin--moderate b {
+	top: calc(95% + 1.75rem);
+}
+
+.hardness-map {
+	margin-bottom: 2rem;
+}
+
+@media (max-width: 640px) {
+
+	.pin::before {
+		height: calc(90% - var(--y) - 8px);
+	}
+
+	.pin--slight::before {
+		height: calc(90% - var(--y) - 11px);
+		margin-top: 11px;
+	}
+
+	.pin--moderate b {
+		top: calc(95% + 1.25rem);
+	}
+}
+
+ul.hardness-list {
+	list-style: none;
+	padding-inline: 0;
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) ul.hardness-list {
+	padding-inline: 1.5rem;
+}
+
+.hardness-list li {
+	margin: 0;
+}
+
+.hardness-list em {
+	font-style: normal;
+}
+
+.hardness-map figure {
+	height: 100%;
+	margin: 0;
+}

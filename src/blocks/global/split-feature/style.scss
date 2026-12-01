@@ -128,3 +128,88 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .q-list li::befor
 	margin: 0;
 	padding-bottom: calc(1.1rem + 1em);
 }
+
+.feature-tiles,
+.feature-list {
+	list-style: none;
+	padding: 0;
+	margin: 1.75rem 0 2rem;
+	display: grid;
+	gap: 1.5rem;
+}
+
+.feature-tiles {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.feature-list li {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+}
+
+.feature-tiles .icon-tile,
+.feature-list .icon-tile {
+	width: 44px;
+	height: 44px;
+	flex: none;
+	margin: 0;
+}
+
+.feature-tiles .icon-tile {
+	margin-bottom: .75rem;
+}
+
+.feature-tiles .wp-block-spacer.has-icon::after,
+.feature-list .icon-tile svg {
+	width: 22px;
+	height: 22px;
+}
+
+.feature-tiles h3,
+.feature-list h3 {
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+	margin-bottom: .2rem;
+}
+
+.feature-tiles p,
+.feature-list p {
+	font-size: var(--fs-sm);
+	line-height: var(--lh-sm);
+	color: var(--muted);
+	margin: 0;
+}
+
+@media (max-width: 380px) {
+
+	.feature-tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-tiles > div:where(.feature-tile),
+html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-list li {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-tiles > div:where(.feature-tile) {
+	padding: 1.25rem;
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-list li {
+	padding: 1rem 1.25rem;
+}
+
+.feature-tiles > .feature-tile {
+	margin-block: 0;
+}
+
+.feature-tiles .wp-block-spacer.has-icon {
+	margin-top: 0;
+}

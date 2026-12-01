@@ -31,3 +31,68 @@ body.editor-styles-wrapper .section .steps .step.step::before {
 .editor-styles-wrapper .versus-head h3 {
 	white-space: normal !important;
 }
+
+// The hero is as tall as the screen on the site; in the editor it is as tall as its content.
+.editor-styles-wrapper .vhero.vhero {
+	min-height: 0;
+}
+
+.editor-styles-wrapper .vhero-media video {
+	position: absolute;
+	height: 100%;
+}
+
+// The editor gives every block `position: relative`, which would move these layers out of place.
+.editor-styles-wrapper .vhero-media > figure.wp-block-video {
+	position: static;
+}
+
+.editor-styles-wrapper .model-card > figure.wp-block-image,
+.editor-styles-wrapper .model-card > .model-body,
+.editor-styles-wrapper .hardness-map > .wp-block-html {
+	position: absolute;
+}
+
+.editor-styles-wrapper .hardness-map > .wp-block-html {
+	inset: 0;
+	margin: 0;
+}
+
+@media (max-width: 640px) {
+
+	.editor-styles-wrapper .model-card > figure.wp-block-image,
+	.editor-styles-wrapper .model-card > .model-body {
+		position: static;
+	}
+}
+
+// List text sits in a wrapper in the editor, so the two parts of a row are spread inside it.
+.editor-styles-wrapper .x-list li > .block-editor-rich-text__editable,
+.editor-styles-wrapper .hardness-list li > .block-editor-rich-text__editable {
+	display: flex;
+	flex: 1;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+}
+
+.editor-styles-wrapper .vs-unit img {
+	height: 100% !important;
+}
+
+// Review slider of the synced "Trusted Reviews" pattern.
+.editor-styles-wrapper .tk-slider-track {
+	flex-wrap: wrap;
+}
+
+// The hero video sits behind the text on wide screens and above it on narrower ones.
+.editor-styles-wrapper .vhero > .vhero-media {
+	position: absolute;
+}
+
+@media (max-width: 960px) {
+
+	.editor-styles-wrapper .vhero > .vhero-media {
+		position: relative;
+	}
+}
