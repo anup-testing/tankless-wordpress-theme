@@ -109,23 +109,23 @@
 	}
 }
 
-html[data-theme="light"] main .section--dark .step p {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .section--dark .step p {
 	color: var(--body);
 }
 
-html[data-theme="light"] main .section--dark .step::before {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .section--dark .step::before {
 	background: #fff;
 	border-color: var(--line);
 	color: var(--ink);
 }
 
-html[data-theme="light"] main .section--dark .step.is-visible::before {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .section--dark .step.is-visible::before {
 	background: var(--brand);
 	border-color: var(--brand);
 	color: #04121c;
 }
 
-html[data-theme="light"] main .steps .step {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .steps .step {
 	background: var(--glass);
 	-webkit-backdrop-filter: blur(22px) saturate(180%);
 	backdrop-filter: blur(22px) saturate(180%);
@@ -134,11 +134,11 @@ html[data-theme="light"] main .steps .step {
 	border-radius: var(--radius);
 }
 
-html[data-theme="light"] main .steps .step {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .steps .step {
 	padding: 1.25rem;
 }
 
-html[data-theme="light"] main .steps::before {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .steps::before {
 	display: none;
 }
 

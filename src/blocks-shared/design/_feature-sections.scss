@@ -86,7 +86,7 @@
 	}
 }
 
-html[data-theme="light"] body main .vhero + .stats--after .stats-inner {
+html[data-theme="light"] body :is(main, :where(.is-root-container)) .vhero + .stats--after .stats-inner {
 	background: rgba(255, 255, 255, .96);
 }
 
@@ -106,21 +106,21 @@ html[data-theme="light"] body main .vhero + .stats--after .stats-inner {
 	padding-top: 0;
 }
 
-html body main .vhero .btn--primary:where(:not(.wp-block-button)),
-html body main .vhero .btn--primary > :where(.wp-block-button__link) {
+html body :is(main, :where(.is-root-container)) .vhero .btn--primary:where(:not(.wp-block-button)),
+html body :is(main, :where(.is-root-container)) .vhero .btn--primary > :where(.wp-block-button__link) {
 	--btn-fg: var(--on-brand);
 	box-shadow: none;
 }
 
-html body main .vhero .btn--ghost:where(:not(.wp-block-button)),
-html body main .vhero .btn--ghost > :where(.wp-block-button__link) {
+html body :is(main, :where(.is-root-container)) .vhero .btn--ghost:where(:not(.wp-block-button)),
+html body :is(main, :where(.is-root-container)) .vhero .btn--ghost > :where(.wp-block-button__link) {
 	--btn-fg: #fff;
 	background: rgba(255, 255, 255, .08);
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
 }
 
-html body main .vhero .btn--ghost:where(:not(.wp-block-button)):hover,
-html body main .vhero .btn--ghost > :where(.wp-block-button__link):hover {
+html body :is(main, :where(.is-root-container)) .vhero .btn--ghost:where(:not(.wp-block-button)):hover,
+html body :is(main, :where(.is-root-container)) .vhero .btn--ghost > :where(.wp-block-button__link):hover {
 	background: rgba(255, 255, 255, .16);
 	box-shadow: inset 0 0 0 1px #fff;
 }
@@ -195,7 +195,7 @@ html[data-theme="light"] .why {
 	--c-canada: #efeff1;
 }
 
-html[data-theme="light"] body main section.section.why:nth-of-type(n) {
+html[data-theme="light"] body :is(main, :where(.is-root-container)) section.section.why:nth-of-type(n) {
 	background: #fff;
 }
 
@@ -352,7 +352,7 @@ html[data-theme="light"] .vs-section {
 	--vs-muted: #515154;
 }
 
-html[data-theme="light"] body main section.section.vs-section:nth-of-type(n) {
+html[data-theme="light"] body :is(main, :where(.is-root-container)) section.section.vs-section:nth-of-type(n) {
 	background: #fff;
 }
 
@@ -668,7 +668,7 @@ html[data-theme="light"] body main section.section.vs-section:nth-of-type(n) {
 	overflow: hidden;
 }
 
-html body main section.section.smart:nth-of-type(n) {
+html body :is(main, :where(.is-root-container)) section.section.smart:nth-of-type(n) {
 	background: radial-gradient(38rem 30rem at 100% 0%, rgba(30, 95, 175, .3), transparent 70%), #171414;
 	color: #c1c1c1;
 	border: 0;

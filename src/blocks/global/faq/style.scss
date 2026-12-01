@@ -106,7 +106,7 @@
 	}
 }
 
-html[data-theme="light"] main .faq-item {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .faq-item {
 	background: var(--glass);
 	-webkit-backdrop-filter: blur(22px) saturate(180%);
 	backdrop-filter: blur(22px) saturate(180%);

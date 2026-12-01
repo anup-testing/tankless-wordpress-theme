@@ -2,3 +2,16 @@
 .editor-styles-wrapper .t-track {
 	flex-wrap: wrap;
 }
+
+// The editor gives images an inline `height: auto`; framed photos fill their frame, as on the site.
+.editor-styles-wrapper .photo-frame img {
+	height: 100% !important;
+	object-fit: cover;
+}
+
+// Process steps look reached, as they do once a visitor has scrolled to them.
+body.editor-styles-wrapper .section .steps .step.step::before {
+	background: var(--brand) !important;
+	border-color: var(--brand) !important;
+	color: #04121c !important;
+}

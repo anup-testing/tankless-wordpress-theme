@@ -67,6 +67,7 @@ class Blocks implements Registrable {
 	 */
 	public function register_hooks(): void {
 		add_action( 'init', [ $this, 'register_blocks' ] );
+		add_action( 'after_setup_theme', [ $this, 'add_editor_styles' ], 30 );
 		add_filter( 'block_categories_all', [ $this, 'add_category' ] );
 		add_filter( 'render_block', [ $this, 'enqueue_effects' ], 10, 2 );
 		add_action( 'wp_enqueue_scripts', [ $this, 'print_after_global_styles' ], 100 );
@@ -95,7 +96,8 @@ class Blocks implements Registrable {
 		wp_register_style(
 			'tankless-base',
 			get_theme_file_uri( self::BLOCKS_PATH . '/shared/base.css' ),
-			[ 'ak-styles' ],
+			// No dependencies: a stylesheet that depends on one the editor does not register is dropped there.
+			[],
 			file_exists( $base ) ? (string) filemtime( $base ) : null
 		);
 		wp_style_add_data( 'tankless-base', 'path', $base );
@@ -118,6 +120,27 @@ class Blocks implements Registrable {
 
 		foreach ( array_keys( is_array( $blocks ) ? $blocks : [] ) as $name ) {
 			register_block_type( self::block_dir( $blocks_dir, basename( (string) $name ) ) );
+		}
+	}
+
+	/**
+	 * Give the editor the section styles again as editor styles.
+	 *
+	 * As block assets they load before WordPress's global styles in the editor canvas, so theme.json element styles
+	 * would override them. Editor styles come after the global styles, as on the front end.
+	 */
+	public function add_editor_styles(): void {
+		$root  = AKTHEME_PATH . '/';
+		$path  = self::BLOCKS_PATH;
+		$files = array_merge(
+			[ $root . $path . '/shared/base.css' ],
+			(array) glob( $root . $path . '/*/*/style-index.css' )
+		);
+
+		foreach ( $files as $file ) {
+			if ( is_file( (string) $file ) ) {
+				add_editor_style( substr( (string) $file, strlen( $root ) ) );
+			}
 		}
 	}
 
@@ -161,8 +184,8 @@ class Blocks implements Registrable {
 	 * Print the site's stylesheets after WordPress's global styles.
 	 *
 	 * A block theme renders its blocks before `wp_enqueue_scripts`, so the section styles are queued first and the
-	 * theme.json element styles (headings, buttons) would override them. This moves the theme's stylesheets, in their
-	 * queued order, to the end of the queue.
+	 * theme.json element styles (headings, buttons) would override them. This moves the theme's stylesheets to the end
+	 * of the queue: the global one first, then the section styles in their queued order.
 	 */
 	public function print_after_global_styles(): void {
 		$styles = wp_styles();
@@ -170,6 +193,9 @@ class Blocks implements Registrable {
 			$styles->queue,
 			static fn ( string $handle ): bool => 'ak-styles' === $handle || str_starts_with( $handle, 'tankless-' )
 		);
+
+		$global = array_intersect( [ 'ak-styles' ], $theme );
+		$theme  = array_merge( $global, array_diff( $theme, $global ) );
 
 		$styles->queue = array_values( array_merge( array_diff( $styles->queue, $theme ), $theme ) );
 	}

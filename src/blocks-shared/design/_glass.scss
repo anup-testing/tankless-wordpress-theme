@@ -65,40 +65,40 @@ html[data-theme="light"] {
 	--glass-shadow: 0 10px 34px rgba(18, 70, 120, .10), inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(30, 155, 232, .10);
 }
 
-html[data-theme="light"] main section.section {
+html[data-theme="light"] :is(main, :where(.is-root-container)) section.section {
 	background: radial-gradient(42rem 30rem at 88% 8%, rgba(30, 155, 232, .13), transparent 70%), radial-gradient(34rem 26rem at 4% 96%, rgba(124, 200, 245, .16), transparent 70%), #fff;
 	border-top: 0;
 }
 
-html[data-theme="light"] main section.section:nth-of-type(even) {
+html[data-theme="light"] :is(main, :where(.is-root-container)) section.section:nth-of-type(even) {
 	background: radial-gradient(40rem 30rem at 8% 6%, rgba(30, 155, 232, .15), transparent 70%), radial-gradient(36rem 28rem at 96% 90%, rgba(124, 200, 245, .22), transparent 70%), #f5f5f7;
 }
 
-html[data-theme="light"] main section#contact {
+html[data-theme="light"] :is(main, :where(.is-root-container)) section#contact {
 	background: radial-gradient(44rem 32rem at 12% 20%, rgba(30, 155, 232, .28), transparent 70%), radial-gradient(40rem 22rem at 90% 62%, rgba(124, 200, 245, .35), transparent 70%), #eef7fd;
 }
 
-html[data-theme="light"] body main .hero {
+html[data-theme="light"] body :is(main, :where(.is-root-container)) .hero {
 	background: radial-gradient(46rem 34rem at 18% 28%, rgba(30, 155, 232, .24), transparent 70%), radial-gradient(42rem 32rem at 84% 62%, rgba(124, 200, 245, .34), transparent 70%), #fbfbfd;
 	border-bottom: 0;
 }
 
-html[data-theme="light"] main .card,
-html[data-theme="light"] main .form-card,
-html[data-theme="light"] main .about-mission,
-html[data-theme="light"] main .versus-card,
-html[data-theme="light"] main .stats--after .stats-inner,
-html[data-theme="light"] main .cta-band,
-html[data-theme="light"] main .calc,
-html[data-theme="light"] main .symptom-btn,
-html[data-theme="light"] main .contact-info a,
-html[data-theme="light"] main .contact-info div,
-html[data-theme="light"] main .feature-tiles li,
-html[data-theme="light"] main .feature-list li,
-html[data-theme="light"] main .about-usps li,
-html[data-theme="light"] main .hardness-list,
-html[data-theme="light"] main .table-wrap,
-html[data-theme="light"] main .benefit {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .card,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .stats--after .stats-inner,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .calc,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .symptom-btn,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info a,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info div,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-tiles li,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-list li,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-usps li,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .table-wrap,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
 	background: var(--glass);
 	-webkit-backdrop-filter: blur(22px) saturate(180%);
 	backdrop-filter: blur(22px) saturate(180%);
@@ -107,91 +107,91 @@ html[data-theme="light"] main .benefit {
 	border-radius: var(--radius);
 }
 
-html[data-theme="light"] main .cta-band,
-html[data-theme="light"] main .calc,
-html[data-theme="light"] main .about-mission,
-html[data-theme="light"] main .form-card,
-html[data-theme="light"] main .stats--after .stats-inner {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .calc,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .stats--after .stats-inner {
 	border-radius: var(--radius-lg);
 }
 
-html[data-theme="light"] main .feature-tiles li,
-html[data-theme="light"] main .about-usps li,
-html[data-theme="light"] main .benefit {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-tiles li,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-usps li,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
 	padding: 1.25rem;
 }
 
-html[data-theme="light"] main .feature-list li {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-list li {
 	padding: 1rem 1.25rem;
 }
 
-html[data-theme="light"] main .hardness-list {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list {
 	padding: .25rem 1.5rem;
 }
 
-html[data-theme="light"] main .hardness-list div:last-child {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-list div:last-child {
 	border-bottom: 0;
 }
 
-html[data-theme="light"] main .compare,
-html[data-theme="light"] main .compare td,
-html[data-theme="light"] main .compare th,
-html[data-theme="light"] main .calc-form,
-html[data-theme="light"] main .calc-result {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .compare,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .compare td,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .compare th,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .calc-form,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .calc-result {
 	background: transparent;
 }
 
-html[data-theme="light"] main .compare {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .compare {
 	border: 0;
 }
 
-html[data-theme="light"] main .compare thead th {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .compare thead th {
 	background: rgba(255, 255, 255, .5);
 }
 
-html[data-theme="light"] main .compare thead th.is-us {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .compare thead th.is-us {
 	background: var(--brand);
 	color: #fff;
 }
 
-html[data-theme="light"] main .compare td.is-us {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .compare td.is-us {
 	background: rgba(30, 155, 232, .10);
 }
 
-html[data-theme="light"] main .calc {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .calc {
 	overflow: hidden;
 }
 
-html[data-theme="light"] main .calc-result {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .calc-result {
 	background: rgba(30, 155, 232, .10);
 }
 
-html[data-theme="light"] main .symptom-btn[aria-selected="true"] {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .symptom-btn[aria-selected="true"] {
 	background: var(--brand);
 	border-color: var(--brand);
 	color: #fff;
 }
 
-html[data-theme="light"] main .symptom-btn[aria-selected="true"] svg {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .symptom-btn[aria-selected="true"] svg {
 	color: #fff;
 }
 
 html[data-theme="light"] .btn--primary:where(:not(.wp-block-button)),
 html[data-theme="light"] .btn--primary > :where(.wp-block-button__link),
-html[data-theme="light"] main .versus-card--repair .versus-btn {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card--repair .versus-btn {
 	--btn-bg: var(--brand);
 	--btn-fg: #fff;
 }
 
-html[data-theme="light"] main .btn--primary:where(:not(.wp-block-button)),
-html[data-theme="light"] main .btn--primary > :where(.wp-block-button__link) {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--primary:where(:not(.wp-block-button)),
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--primary > :where(.wp-block-button__link) {
 	box-shadow: 0 6px 18px rgba(30, 155, 232, .32);
 }
 
-html[data-theme="light"] main .btn--ghost:where(:not(.wp-block-button)),
-html[data-theme="light"] main .btn--ghost > :where(.wp-block-button__link),
-html[data-theme="light"] main .btn--outline:where(:not(.wp-block-button)),
-html[data-theme="light"] main .btn--outline > :where(.wp-block-button__link) {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--ghost:where(:not(.wp-block-button)),
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--ghost > :where(.wp-block-button__link),
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--outline:where(:not(.wp-block-button)),
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--outline > :where(.wp-block-button__link) {
 	--btn-fg: var(--brand-ink);
 	background: rgba(255, 255, 255, .6);
 	-webkit-backdrop-filter: blur(14px) saturate(180%);
@@ -199,25 +199,25 @@ html[data-theme="light"] main .btn--outline > :where(.wp-block-button__link) {
 	box-shadow: inset 0 0 0 1px rgba(30, 155, 232, .35);
 }
 
-html[data-theme="light"] main .btn--ghost:where(:not(.wp-block-button)):hover,
-html[data-theme="light"] main .btn--ghost > :where(.wp-block-button__link):hover,
-html[data-theme="light"] main .btn--outline:where(:not(.wp-block-button)):hover,
-html[data-theme="light"] main .btn--outline > :where(.wp-block-button__link):hover {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--ghost:where(:not(.wp-block-button)):hover,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--ghost > :where(.wp-block-button__link):hover,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--outline:where(:not(.wp-block-button)):hover,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--outline > :where(.wp-block-button__link):hover {
 	background: #fff;
 	box-shadow: inset 0 0 0 1px var(--brand);
 }
 
-html[data-theme="light"] main .icon-tile {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .icon-tile {
 	background: linear-gradient(145deg, rgba(30, 155, 232, .18), rgba(30, 155, 232, .07));
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
 	border-radius: 14px;
 }
 
-html[data-theme="light"] main .photo-frame,
-html[data-theme="light"] main .media-frame,
-html[data-theme="light"] main .video-showcase,
-html[data-theme="light"] main .about-banner,
-html[data-theme="light"] main .about-photo {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .photo-frame,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .media-frame,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .video-showcase,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-banner,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-photo {
 	border-radius: var(--radius-lg);
 	box-shadow: 0 18px 50px rgba(18, 70, 120, .16);
 	border: 0;
@@ -237,11 +237,11 @@ html[data-theme="light"] main .about-photo {
 	}
 }
 
-html[data-theme="light"] main .post-meta--dark,
-html[data-theme="light"] main .post-meta--dark * {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .post-meta--dark,
+html[data-theme="light"] :is(main, :where(.is-root-container)) .post-meta--dark * {
 	color: var(--brand-ink);
 }
 
-html[data-theme="light"] main .calc-result :is(.calc-note, .gauge-value small) {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .calc-result :is(.calc-note, .gauge-value small) {
 	color: var(--body);
 }

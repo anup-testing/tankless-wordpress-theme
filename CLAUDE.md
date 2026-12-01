@@ -26,6 +26,7 @@ blocks, one page at a time.
 
 Checks: `npm run lint:all`, `npm run test:js`, `npm run test:e2e`, `npm run verify:blocks`, and
 `npm run screenshots -- <dir>` with `node bin/compare-screenshots.js` to compare the design before and after a change.
+`node bin/editor-preview.js <page> <out.png>` shows how a page looks in the block editor.
 
 The theme is a WordPress Full Site Editing theme. Preserve that architecture when translating source pages; use the existing WordPress patterns, helpers, and asset URL conventions rather than turning the theme into a standalone static site.
 

@@ -37,11 +37,11 @@
 	}
 }
 
-html[data-theme="light"] main .breadcrumb {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .breadcrumb {
 	color: var(--muted);
 }
 
-html[data-theme="light"] main .breadcrumb a:hover {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .breadcrumb a:hover {
 	color: var(--ink);
 }
 
@@ -117,7 +117,7 @@ html[data-theme="light"] main .breadcrumb a:hover {
 	}
 }
 
-html[data-theme="light"] body main .hero.hero--sub:not(.about-hero) {
+html[data-theme="light"] body :is(main, :where(.is-root-container)) .hero.hero--sub:not(.about-hero) {
 	background: radial-gradient(46rem 34rem at 18% 28%, rgba(30, 155, 232, .24), transparent 70%), #fbfbfd;
 }
 

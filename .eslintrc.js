@@ -7,6 +7,7 @@ module.exports = {
 		'import/core-modules': [
 			'@wordpress/block-editor',
 			'@wordpress/blocks',
+			'@wordpress/compose',
 			'@wordpress/data',
 			'@wordpress/element',
 		],
