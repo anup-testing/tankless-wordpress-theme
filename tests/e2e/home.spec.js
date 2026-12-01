@@ -155,3 +155,22 @@ test( 'the comparison stacks with named lists on a phone', async ( {
 	expect( heading.height ).toBeGreaterThan( 10 );
 	expect( heading.y ).toBeGreaterThan( picture.y + picture.height - 1 );
 } );
+
+test( 'the offer button leads to the quote form', async ( { page } ) => {
+	const button = page.getByRole( 'link', { name: 'Lock-In your Tankless' } );
+
+	await button.scrollIntoViewIfNeeded();
+	await button.click();
+	await expect( page ).toHaveURL( /#contact$/ );
+	await expect( page.locator( '#contact form.quote-form' ) ).toBeInViewport();
+} );
+
+test( 'the offer product reaches past the banner above and below', async ( {
+	page,
+} ) => {
+	const banner = await page.locator( '.offer-banner' ).boundingBox();
+	const unit = await page.locator( '.offer-unit img' ).boundingBox();
+
+	expect( unit.y ).toBeLessThan( banner.y );
+	expect( unit.y + unit.height ).toBeGreaterThan( banner.y + banner.height );
+} );
