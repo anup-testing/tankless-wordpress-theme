@@ -1,0 +1,133 @@
+// A core Table block; the last column is ours.
+.compare.wp-block-table {
+	margin: 0;
+	overflow-x: auto;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+
+	table {
+		width: 100%;
+		margin: 0;
+		border-collapse: separate;
+		border-spacing: 0;
+	}
+
+	thead {
+		border: 0;
+	}
+
+	th,
+	td {
+		padding: 1.15rem 1.5rem;
+		text-align: left;
+		vertical-align: top;
+		border: 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	thead th {
+		font-family: var(--font-head);
+		font-size: var(--fs-sm);
+		line-height: var(--lh-sm);
+		text-transform: uppercase;
+		letter-spacing: .08em;
+		color: var(--muted);
+		background: var(--bg);
+	}
+
+	thead th:last-child {
+		background: var(--navy-900);
+		color: #fff;
+	}
+
+	tbody td:last-child {
+		background: rgba(30, 155, 232, .06);
+		color: var(--ink);
+		font-weight: 700;
+	}
+
+	tbody tr {
+		transition: background var(--t-fast);
+	}
+
+	tbody tr:hover td {
+		background: rgba(255, 255, 255, .03);
+	}
+
+	tbody tr:hover td:last-child {
+		background: rgba(30, 155, 232, .1);
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+}
+
+@media (max-width: 640px) {
+
+	.compare.wp-block-table {
+
+		th,
+		td {
+			padding: .9rem 1rem;
+			font-size: .875rem;
+			line-height: 1.25rem;
+		}
+	}
+}
+
+@media (max-width: 480px) {
+
+	.compare.wp-block-table {
+
+		table {
+			table-layout: fixed;
+		}
+
+		th,
+		td {
+			padding: .75rem .5rem;
+			font-size: .8125rem;
+			line-height: 1.25rem;
+			overflow-wrap: break-word;
+		}
+
+		thead th {
+			font-size: .75rem;
+			line-height: 1rem;
+			letter-spacing: 0;
+		}
+
+		.tag-yes,
+		.tag-no {
+			gap: .375rem;
+		}
+	}
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .compare.wp-block-table {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+
+	th,
+	td {
+		background: transparent;
+	}
+
+	thead th {
+		background: rgba(255, 255, 255, .5);
+	}
+
+	thead th:last-child {
+		background: var(--brand);
+		color: #fff;
+	}
+
+	tbody td:last-child {
+		background: rgba(30, 155, 232, .1);
+	}
+}

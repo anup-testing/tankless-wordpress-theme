@@ -29,8 +29,6 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) h3,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .hero h1,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .section--dark h2,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .section--dark h3,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band h2,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .about-sub,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .video-points strong {
 	color: var(--ink);
 }
@@ -43,7 +41,6 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .accent-text {
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .hero-lead,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .section--dark .section-head p,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band p,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .hero-trust div,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .video-points div {
 	color: var(--body);
@@ -75,11 +72,6 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .service-card--fe
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .service-card--featured h3 {
 	color: var(--ink);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band {
-	background: var(--tint-brand);
-	border: 1px solid #cfe6f7;
 }
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .hero-product .media-frame {

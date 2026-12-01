@@ -21,10 +21,6 @@
 	.grid-4 {
 		grid-template-columns: repeat(2, 1fr);
 	}
-
-	.cta-band {
-		grid-template-columns: 1fr;
-	}
 }
 
 @media (max-width: 640px) {
@@ -58,13 +54,6 @@
 		flex: 1 1 100%;
 	}
 
-	.compare th,
-	.compare td {
-		padding: .9rem 1rem;
-		font-size: 0.875rem;
-		line-height: 1.25rem;
-	}
-
 	.card {
 		padding: 1.5rem;
 	}
@@ -96,77 +85,6 @@
 	aspect-ratio: 4 / 4.6;
 	border: 1px solid rgba(255,255,255,.12);
 	box-shadow: var(--shadow-lg);
-}
-
-.video-showcase {
-	position: relative;
-	border-radius: var(--radius-lg);
-	overflow: hidden;
-	aspect-ratio: 16 / 9;
-	background: var(--navy-950);
-}
-
-.video-showcase video {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	display: block;
-}
-
-.video-play {
-	position: absolute;
-	inset: 0;
-	display: grid;
-	place-items: center;
-	border: 0;
-	color: #fff;
-	background: linear-gradient(0deg, rgba(0, 0, 0,.75), rgba(0, 0, 0,.1) 60%);
-	transition: opacity var(--t);
-}
-
-.play-btn {
-	width: 96px;
-	height: 96px;
-	border-radius: 50%;
-	display: grid;
-	place-items: center;
-	background: var(--brand);
-	color: var(--navy-950);
-	transition: transform var(--t-fast) var(--ease);
-}
-
-.video-play:hover .play-btn {
-	transform: scale(1.05);
-}
-
-.play-btn svg {
-	width: 34px;
-	height: 34px;
-	margin-left: 5px;
-}
-
-.video-caption {
-	position: absolute;
-	left: 2rem;
-	bottom: 1.75rem;
-	right: 2rem;
-	text-align: left;
-}
-
-.video-caption strong {
-	display: block;
-	font-family: var(--font-head);
-	font-size: 1.75rem;
-	line-height: 2.25rem;
-}
-
-.video-caption small {
-	color: #c1c1c1;
-}
-
-.video-showcase.is-playing .video-play {
-	opacity: 0;
-	pointer-events: none;
 }
 
 .video-points {
@@ -247,23 +165,6 @@
 
 	.hero-product {
 		max-width: 380px;
-	}
-}
-
-@media (max-width: 640px) {
-
-	.play-btn {
-		width: 72px;
-		height: 72px;
-	}
-
-	.video-caption {
-		left: 1rem;
-		bottom: 1rem;
-	}
-
-	.video-caption small {
-		display: none;
 	}
 }
 
@@ -600,20 +501,12 @@
 	aspect-ratio: 16 / 10;
 }
 
-#zero-maintenance .video-showcase {
-	aspect-ratio: 1 / 1;
-}
-
 .media-frame--square {
 	aspect-ratio: 1 / 1;
 }
 
 .media-frame--square > img {
 	object-position: 50% 62%;
-}
-
-#zero-maintenance .video-showcase video {
-	object-position: 50% 40%;
 }
 
 .hero-product .media-frame > img {

@@ -114,3 +114,8 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .faq-item {
 	box-shadow: var(--glass-shadow);
 	border-radius: var(--radius);
 }
+
+// The text beside the questions keeps its space below, as the columns are spaced with it.
+.faq-aside > p:last-child {
+	margin-bottom: 1em;
+}

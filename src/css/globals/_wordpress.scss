@@ -32,11 +32,3 @@
 .wp-block-search .wp-block-search__input {
 	border-radius: var(--wp--preset--border-radius--6);
 }
-
-// A line break added to balance a heading on wide screens is dropped on phones (inc/Modules/Typography/LineBreaks.php).
-@media (max-width: 640px) {
-
-	:is(h1, h2, h3, .sub, .hero-lead, .cta-sub) .ak-br {
-		display: none;
-	}
-}

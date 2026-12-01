@@ -24,7 +24,7 @@ class Site implements Registrable {
 	/**
 	 * Satoshi, from Fontshare.
 	 */
-	private const FONT_URL = 'https://api.fontshare.com/v2/css?f[]=satoshi@400,401,500,700,701&display=swap';
+	private const FONT_URL = 'https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap';
 
 	/**
 	 * Register hooks.

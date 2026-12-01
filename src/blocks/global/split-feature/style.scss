@@ -70,10 +70,6 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .x-list li {
 	margin: 1.5rem 0 2rem;
 }
 
-.split-section .check-list > li {
-	margin-bottom: 1em;
-}
-
 .q-list {
 	counter-reset: q;
 	display: grid;
@@ -126,7 +122,6 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .q-list li::befor
 
 .split-section .q-list > li {
 	margin: 0;
-	padding-bottom: calc(1.1rem + 1em);
 }
 
 .feature-tiles,
@@ -212,4 +207,68 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-list li 
 
 .feature-tiles .wp-block-spacer.has-icon {
 	margin-top: 0;
+}
+
+// Text keeps its space below even at the end of a column, so the columns are spaced and centred as designed.
+.split > .wp-block-group > p:last-child {
+	margin-bottom: 1em;
+}
+
+// Inside a card the last text closes the card.
+.card .split > .wp-block-group > p:last-child {
+	margin-bottom: 0;
+}
+
+.split > .wp-block-group > .hero-lead.hero-lead {
+	margin-bottom: 2.25rem;
+}
+
+.benefit {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+	padding: 1.25rem;
+	border-radius: var(--radius);
+}
+
+.benefit .icon-tile {
+	margin: 0;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--radius-sm);
+}
+
+.benefit .wp-block-spacer.has-icon::after {
+	width: 24px;
+	height: 24px;
+}
+
+.benefit > * {
+	margin-block: 0;
+}
+
+.benefit h3 {
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+	margin-bottom: .25rem;
+}
+
+.benefit p {
+	font-size: var(--fs-sm);
+	line-height: var(--lh-sm);
+	margin: 0;
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
+	padding: 1.25rem;
 }

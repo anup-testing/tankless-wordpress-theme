@@ -72,6 +72,17 @@ p {
 	margin: 0 0 1em;
 }
 
+// WordPress's block layout removes the space below text, which the design relies on. `:where()` keeps these rules as
+// weak as one class, so a component's own spacing still wins.
+:where([class*="wp-block-tankless-"]) .wp-block-group > :where(h1, h2, h3, h4) {
+	margin-bottom: .5em;
+}
+
+// A paragraph holding only an eyebrow has no space of its own: the eyebrow brings it.
+:where([class*="wp-block-tankless-"]) .wp-block-group > :where(p:not(:has(> .eyebrow))) {
+	margin-bottom: 1em;
+}
+
 small {
 	font-size: .875rem;
 	line-height: 1.25rem;

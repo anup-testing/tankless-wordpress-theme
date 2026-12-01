@@ -1,0 +1,72 @@
+// A wide card: the invitation on one side, the buttons on the other.
+
+.cta-band {
+	position: relative;
+	border-radius: var(--radius-lg);
+	padding: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+	background: var(--grad-dark);
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: 1.3fr auto;
+	gap: 2rem;
+	align-items: center;
+}
+
+.cta-band h2 {
+	color: #fff;
+	margin-bottom: .5rem;
+}
+
+.cta-band p {
+	color: #c1c1c1;
+	margin: 0;
+	font-size: var(--fs-lg);
+	line-height: var(--lh-lg);
+}
+
+.cta-band .btn-row {
+	position: relative;
+	z-index: 1;
+}
+
+@media (max-width: 960px) {
+
+	.cta-band {
+		grid-template-columns: 1fr;
+	}
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band h2 {
+	color: var(--ink);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band p {
+	color: var(--body);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band {
+	background: var(--tint-brand);
+	border: 1px solid #cfe6f7;
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band {
+	border-radius: var(--radius-lg);
+}
+
+.cta-band > * {
+	margin-block: 0;
+}
+
+.cta-copy {
+	position: relative;
+	z-index: 1;
+}

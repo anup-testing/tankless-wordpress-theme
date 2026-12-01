@@ -1,0 +1,67 @@
+.about-hero h1 {
+	margin: 0;
+}
+
+.about-hero .about-two p {
+	margin-bottom: 1em;
+}
+
+.about-sub {
+	margin-bottom: .75rem;
+	font-size: var(--fs-h3);
+	line-height: var(--lh-h3);
+	color: #fff;
+}
+
+.about-banner.about-banner {
+	position: relative;
+	max-width: 1024px;
+	margin: 3rem auto 0;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+}
+
+// The buttons sit between two thin lines.
+.about-actions.about-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: .75rem;
+	margin-top: 2.5rem;
+
+	&::before,
+	&::after {
+		content: "";
+		flex: 1;
+		height: 1px;
+		background: var(--brand);
+		opacity: .5;
+	}
+}
+
+@media (max-width: 640px) {
+
+	.about-actions.about-actions {
+
+		&::before,
+		&::after {
+			content: none;
+		}
+	}
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-sub {
+	color: var(--ink);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-banner.about-banner {
+	border: 0;
+	box-shadow: 0 18px 50px rgba(18, 70, 120, .16);
+}

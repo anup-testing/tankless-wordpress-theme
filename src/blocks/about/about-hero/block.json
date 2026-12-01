@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tankless/about-hero",
+	"title": "About Hero",
+	"category": "tankless",
+	"icon": "info",
+	"description": "The About page title, introduction, wide photo and buttons.",
+	"keywords": [
+		"tankless",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "aktheme",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"tankless": {
+		"tagName": "section",
+		"className": "hero hero--sub about-hero",
+		"anchor": "",
+		"defaultClassName": ""
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"tankless-base",
+		"file:./style-index.css"
+	]
+}

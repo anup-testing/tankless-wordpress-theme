@@ -83,51 +83,13 @@ html[data-theme="light"] body :is(main, :where(.is-root-container)) .hero {
 	border-bottom: 0;
 }
 
-html[data-theme="light"] :is(main, :where(.is-root-container)) .card,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .about-usps li,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .table-wrap,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .card {
 	background: var(--glass);
 	-webkit-backdrop-filter: blur(22px) saturate(180%);
 	backdrop-filter: blur(22px) saturate(180%);
 	border: 1px solid var(--glass-edge);
 	box-shadow: var(--glass-shadow);
 	border-radius: var(--radius);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission {
-	border-radius: var(--radius-lg);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .about-usps li,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
-	padding: 1.25rem;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .compare,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .compare td,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .compare th {
-	background: transparent;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .compare {
-	border: 0;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .compare thead th {
-	background: rgba(255, 255, 255, .5);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .compare thead th.is-us {
-	background: var(--brand);
-	color: #fff;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .compare td.is-us {
-	background: rgba(30, 155, 232, .10);
 }
 
 html[data-theme="light"] .btn--primary:where(:not(.wp-block-button)),
@@ -167,10 +129,7 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .icon-tile {
 }
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .photo-frame,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .media-frame,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .video-showcase,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .about-banner,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .about-photo {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .media-frame {
 	border-radius: var(--radius-lg);
 	box-shadow: 0 18px 50px rgba(18, 70, 120, .16);
 	border: 0;

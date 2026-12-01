@@ -41,7 +41,6 @@ class Main {
 		Modules\Shortcodes\CurrentYear::class,
 		Modules\Shortcodes\ShortcodeBlock::class,
 		Modules\Patterns\SyncedSections::class,
-		Modules\Typography\LineBreaks::class,
 		Modules\Menus\MenuRenderer::class,
 		Modules\Blog\SinglePost::class,
 		Modules\Tankless\Site::class,

@@ -1,0 +1,76 @@
+
+.about-mission {
+	max-width: 920px;
+	margin-inline: auto;
+	text-align: center;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	padding: clamp(2rem, 1rem + 4vw, 4rem) clamp(1.25rem, 1rem + 3vw, 4rem);
+}
+
+.about-mission h2 {
+	margin-bottom: .5em;
+}
+
+// The eyebrow already has its own space below.
+.about-mission > p:not(:has(.eyebrow)) {
+	margin-bottom: 1em;
+}
+
+.about-mission p {
+	max-width: 620px;
+	margin-inline: auto;
+}
+
+.about-quote {
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 1rem 1.5rem;
+	font-size: var(--fs-sm);
+	line-height: var(--lh-sm);
+}
+
+.about-pillars.about-pillars {
+	margin: 2.5rem 0 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+
+.about-pillars .icon-tile {
+	margin: 0 auto .75rem;
+	width: 48px;
+	height: 48px;
+}
+
+.about-pillars h3 {
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+	margin: 0;
+}
+
+@media (max-width: 640px) {
+
+	.about-pillars.about-pillars {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission {
+	border-radius: var(--radius-lg);
+}
+
+.about-pillars > *,
+.about-pillar > * {
+	margin-block: 0;
+}

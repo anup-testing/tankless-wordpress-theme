@@ -115,7 +115,7 @@ class QuoteForm implements Registrable {
 					</select>
 					<label for="tk-service"><?php esc_html_e( 'What do you need?', 'aktheme' ); ?></label>
 				</p>
-				<p class="field field--full"><textarea id="tk-message" name="message" placeholder=" " required minlength="10" rows="5"></textarea><label for="tk-message"><?php esc_html_e( 'Tell us about your home or the issue', 'aktheme' ); ?></label></p>
+				<p class="field field--full"><textarea id="tk-message" name="message" placeholder=" " required minlength="10"></textarea><label for="tk-message"><?php esc_html_e( 'Tell us about your home or the issue', 'aktheme' ); ?></label></p>
 			</div>
 			<div class="form-foot">
 				<small><?php esc_html_e( 'Our team is here to assist you 24/7/365.', 'aktheme' ); ?></small>

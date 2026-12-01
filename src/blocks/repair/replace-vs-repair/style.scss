@@ -268,8 +268,8 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card--rep
 	width: 100%;
 }
 
-.versus-list > li {
-	margin-bottom: 1em;
+.versus-list + .wp-block-buttons {
+	margin-top: 1.5rem;
 }
 
 .versus-grid > * {

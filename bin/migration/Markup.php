@@ -147,6 +147,30 @@ final class Markup {
 		);
 	}
 
+	/** A Quote block holding one paragraph. */
+	public static function quote( string $html ): string {
+		return self::block( 'quote', [], '<blockquote class="wp-block-quote">' . self::paragraph( $html ) . '</blockquote>' );
+	}
+
+	/**
+	 * A Table block.
+	 *
+	 * @param array<string, array<int, array<int, string>>> $sections Rows of cell markup, under `thead` and `tbody`.
+	 */
+	public static function table( array $sections, string $class = '' ): string {
+		$html = '';
+
+		foreach ( $sections as $tag => $rows ) {
+			$html .= "<$tag>" . implode( '', array_map( static fn ( array $cells ) => '<tr>' . implode( '', $cells ) . '</tr>', $rows ) ) . "</$tag>";
+		}
+
+		return self::block(
+			'table',
+			[ 'hasFixedLayout' => false, 'className' => $class ],
+			'<figure class="' . esc_attr( self::classes( 'wp-block-table', $class ) ) . '"><table>' . $html . '</table></figure>'
+		);
+	}
+
 	public static function details( string $summary, array $children, bool $open, string $class = '' ): string {
 		return self::block(
 			'details',

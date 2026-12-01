@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tankless/about-story",
+	"title": "Our Story",
+	"category": "tankless",
+	"icon": "text",
+	"description": "A heading beside a longer text.",
+	"keywords": [
+		"tankless",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "aktheme",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"tankless": {
+		"tagName": "section",
+		"className": "section about-story",
+		"anchor": "",
+		"defaultClassName": "section--white"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"tankless-base"
+	]
+}

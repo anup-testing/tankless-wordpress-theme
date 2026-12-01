@@ -1,0 +1,62 @@
+.about-review {
+	margin: 0;
+
+	> * {
+		margin-block: 0;
+	}
+
+	.wp-block-quote {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		font-style: italic;
+
+		p {
+			margin: 0;
+		}
+	}
+}
+
+// The reviewer's photo beside the name and town.
+.about-author {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+
+	> * {
+		margin: 0;
+	}
+
+	.wp-block-image {
+		flex: none;
+	}
+
+	img {
+		display: block;
+		width: 64px;
+		height: 64px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	strong {
+		display: block;
+		font-family: var(--font-head);
+		color: var(--ink);
+	}
+
+	small {
+		display: block;
+		color: var(--muted);
+	}
+}
+
+.about-review .about-stars.about-stars {
+	margin: 1.25rem 0 .75rem;
+
+	img {
+		display: block;
+		width: auto;
+		height: 18px;
+	}
+}

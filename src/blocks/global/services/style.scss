@@ -36,6 +36,12 @@
 	background: radial-gradient(circle at 50% 40%, #fff, #e4edf4);
 }
 
+// The Image block's figure fills the frame, so the photo can too.
+.card-media > .wp-block-image {
+	height: 100%;
+	margin: 0;
+}
+
 .card-media img {
 	width: 100%;
 	height: 100%;
@@ -83,13 +89,13 @@
 }
 
 // The photo reaches the top of the card, which the layout's first-child rule would otherwise prevent.
-.card.service-card > .card-media {
+.card > .card-media {
 	margin-top: -2rem;
 }
 
 @media (max-width: 640px) {
 
-	.card.service-card > .card-media {
+	.card > .card-media {
 		margin-top: -1.5rem;
 	}
 }

@@ -10,8 +10,6 @@
 
 .media-frame,
 .photo-frame,
-.video-showcase,
-.about-banner,
 .post-card-media,
 .post-cover,
 .post-feature-media {
@@ -20,8 +18,6 @@
 
 .media-frame,
 .photo-frame,
-.video-showcase,
-.about-banner,
 .post-cover,
 .post-feature-media {
 	border-radius: var(--radius-lg);
@@ -47,14 +43,7 @@
 	animation: ring-turn 6s linear infinite paused;
 }
 
-.about-photo {
-	padding: 1px;
-	background: var(--ring);
-	animation: ring-turn 6s linear infinite paused;
-}
-
-.is-live::after,
-.about-photo.is-live {
+.is-live::after {
 	animation-play-state: running;
 }
 
@@ -67,8 +56,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	:is(.media-frame, .photo-frame, .video-showcase, .about-banner, .card-media, .model-card, .post-card-media, .post-cover, .post-feature-media)::after,
-	.about-photo {
+	:is(.media-frame, .photo-frame, .video-showcase, .about-banner, .card-media, .model-card, .post-card-media, .post-cover, .post-feature-media)::after {
 		animation: none;
 	}
 }
