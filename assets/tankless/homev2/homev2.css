@@ -270,7 +270,7 @@ body.hv2 {
 .hv2 main section.section.why { --c-feature: #0b0f15; --c-pricing: #0a1824; --c-start: #0c2b44; --c-warranty: #0e1620; --c-canada: #11151b; }
 .hv2 .why-card { border: 1px solid var(--line); transition: transform var(--t) var(--ease), border-color var(--t-fast); }
 .hv2 .why-card:hover { transform: translateY(-6px); border-color: var(--brand); }
-.hv2 .why-card--canada > svg { color: var(--brand-ink); }
+.hv2 .why-card--canada > svg, .hv2 .why-card--canada > p > svg { color: var(--brand-ink); }
 
 /* ---------- Motion control ---------- */
 .motion-toggle { position: fixed; left: .75rem; bottom: 1.25rem; z-index: 96; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #3a485c; border-radius: 50%; background: #0b0f15; color: #fff; }
