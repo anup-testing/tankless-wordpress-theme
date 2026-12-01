@@ -1,0 +1,241 @@
+:root {
+	--tint: #f3f7fa;
+	--tint-brand: #e9f5fd;
+}
+
+.hardness-map img.map-light {
+	display: none;
+}
+
+html[data-theme="light"] .hardness-map img.map-light {
+	display: block;
+}
+
+html[data-theme="light"] .hardness-map img.map-dark {
+	display: none;
+}
+
+html[data-theme="light"] main section.section {
+	background: #fff;
+	color: var(--body);
+	border-top: 1px solid var(--line);
+}
+
+html[data-theme="light"] main section.section:nth-of-type(even) {
+	background: var(--tint);
+}
+
+html[data-theme="light"] main section#contact {
+	background: var(--tint-brand);
+}
+
+html[data-theme="light"] body main .hero {
+	background: linear-gradient(180deg, #e9f5fd 0%, #f7fbfe 100%);
+	color: var(--body);
+	border-bottom: 1px solid var(--line);
+}
+
+html[data-theme="light"] main h1,
+html[data-theme="light"] main h2,
+html[data-theme="light"] main h3,
+html[data-theme="light"] main .hero h1,
+html[data-theme="light"] main .section--dark h2,
+html[data-theme="light"] main .section--dark h3,
+html[data-theme="light"] main .cta-band h2,
+html[data-theme="light"] main .about-sub,
+html[data-theme="light"] main .hardness-list dt,
+html[data-theme="light"] main .video-points strong {
+	color: var(--ink);
+}
+
+html[data-theme="light"] main .hero h1 .accent,
+html[data-theme="light"] main .hero h1 .accent-water,
+html[data-theme="light"] main .accent-text {
+	color: var(--brand);
+}
+
+html[data-theme="light"] main .hero-lead,
+html[data-theme="light"] main .section--dark .section-head p,
+html[data-theme="light"] main .cta-band p,
+html[data-theme="light"] main .q-list li,
+html[data-theme="light"] main .hero-trust div,
+html[data-theme="light"] main .pin b,
+html[data-theme="light"] main .video-points div {
+	color: var(--body);
+}
+
+html[data-theme="light"] main .contact-info small,
+html[data-theme="light"] main .calc-note,
+html[data-theme="light"] main .gauge-value small {
+	color: var(--muted);
+}
+
+html[data-theme="light"] main .hero-trust,
+html[data-theme="light"] main .q-list li {
+	border-color: var(--line);
+}
+
+html[data-theme="light"] main .q-list li::before {
+	color: var(--brand-ink);
+}
+
+html[data-theme="light"] main .btn--ghost:where(:not(.wp-block-button)),
+html[data-theme="light"] main .btn--ghost > :where(.wp-block-button__link) {
+	--btn-fg: var(--ink);
+	box-shadow: inset 0 0 0 1.5px #b8c7d3;
+	background: #fff;
+}
+
+html[data-theme="light"] main .btn--ghost:where(:not(.wp-block-button)):hover,
+html[data-theme="light"] main .btn--ghost > :where(.wp-block-button__link):hover {
+	box-shadow: inset 0 0 0 1.5px var(--ink);
+	background: #fff;
+}
+
+html[data-theme="light"] main .section--dark .card,
+html[data-theme="light"] main .service-card--featured {
+	background: #fff;
+	color: var(--body);
+	border-color: var(--line);
+}
+
+html[data-theme="light"] main .service-card--featured h3 {
+	color: var(--ink);
+}
+
+html[data-theme="light"] main .contact-info a,
+html[data-theme="light"] main .contact-info div {
+	background: #fff;
+	border: 1px solid var(--line);
+	color: var(--ink);
+}
+
+html[data-theme="light"] main .contact-info a:hover {
+	border-color: var(--brand);
+}
+
+html[data-theme="light"] main .form-card {
+	background: #fff;
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+}
+
+html[data-theme="light"] main .cta-band {
+	background: var(--tint-brand);
+	border: 1px solid #cfe6f7;
+}
+
+html[data-theme="light"] main .calc-result {
+	background: var(--tint-brand);
+	color: var(--body);
+	border-left: 1px solid var(--line);
+}
+
+html[data-theme="light"] main .calc-result h3,
+html[data-theme="light"] main .gauge-value strong {
+	color: var(--ink);
+}
+
+html[data-theme="light"] main .calc-result strong[style] {
+	color: var(--ink) !important;
+}
+
+html[data-theme="light"] main .stats--after .stats-inner {
+	background: #fff;
+	border-color: var(--line);
+	box-shadow: 0 18px 44px rgba(15, 45, 70, .12);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+html[data-theme="light"] main .hero-product .media-frame {
+	border-color: var(--line);
+}
+
+html[data-theme="light"] main .cause-list li {
+	color: var(--brand-ink);
+}
+
+html[data-theme="light"] main .warning-card {
+	background: #fff;
+	color: var(--body);
+	border: 1px solid var(--line);
+	border-left: 4px solid var(--brand);
+}
+
+html[data-theme="light"] main .warning-card .icon-tile {
+	background: rgba(30, 155, 232, .12);
+	color: var(--brand-ink);
+}
+
+html[data-theme="light"] main .versus-card {
+	background: #fff;
+	border-color: var(--line);
+}
+
+html[data-theme="light"] main .versus-card--replace {
+	--tone: #17212b;
+}
+
+html[data-theme="light"] main .versus-card--repair {
+	--tone: var(--brand);
+}
+
+html[data-theme="light"] main .versus-card h3 small,
+html[data-theme="light"] main .versus-card h3 .versus-sense,
+html[data-theme="light"] main .versus-list {
+	color: var(--ink);
+}
+
+html[data-theme="light"] main .versus-card--repair h3 strong {
+	color: var(--brand-ink);
+}
+
+html[data-theme="light"] main .versus-icon {
+	box-shadow: none;
+	background: #fff;
+}
+
+html[data-theme="light"] main .versus-card--replace .versus-list li::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");
+}
+
+html[data-theme="light"] main .versus-card--replace .versus-btn {
+	--btn-bg: #17212b;
+	--btn-fg: #fff;
+}
+
+html[data-theme="light"] main .versus-card--repair .versus-btn {
+	--btn-bg: var(--brand);
+	--btn-fg: #04121c;
+	background-image: none;
+}
+
+html[data-theme="light"] main .hardness-kicker,
+html[data-theme="light"] main .eyebrow,
+html[data-theme="light"] main .versus-kicker {
+	color: var(--brand-ink);
+}
+
+html[data-theme="light"] main .hardness h2 span {
+	background: none;
+	color: var(--brand);
+}
+
+html[data-theme="light"] main .hardness-list div {
+	border-color: var(--line);
+}
+
+html[data-theme="light"] main .pin i {
+	border-color: #0f5f99;
+	background: #fff;
+	box-shadow: 0 0 0 3px #fff;
+}
+
+html[data-theme="light"] main .pin::before {
+	border-color: #4a7a9c;
+}
+
+html[data-theme="light"] main .pin::after {
+	border-color: rgba(15, 95, 153, .35);
+}

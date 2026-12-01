@@ -1,0 +1,119 @@
+<?php
+/**
+ * Serialized block markup, exactly as the block editor saves it.
+ *
+ * @package AK\Theme
+ */
+
+// phpcs:ignoreFile -- One-off command line tool.
+
+namespace AK\Theme\Bin;
+
+/**
+ * Builders for the few blocks the sections are made of.
+ */
+final class Markup {
+
+	/**
+	 * A block comment around its saved HTML.
+	 */
+	public static function block( string $name, array $attrs, string $html ): string {
+		$name  = preg_replace( '#^core/#', '', $name );
+		$attrs = array_filter( $attrs, static fn ( $value ) => null !== $value && '' !== $value );
+		$json  = $attrs ? ' ' . serialize_block_attributes( $attrs ) : '';
+
+		return "<!-- wp:$name$json -->\n$html\n<!-- /wp:$name -->";
+	}
+
+	private static function classes( string ...$names ): string {
+		return implode( ' ', array_filter( array_map( 'trim', $names ) ) );
+	}
+
+	private static function id( string $anchor ): string {
+		return '' === $anchor ? '' : ' id="' . esc_attr( $anchor ) . '"';
+	}
+
+	/**
+	 * A tankless/* section block.
+	 */
+	public static function section( string $slug, string $base, string $extra, string $anchor, array $children ): string {
+		$class = self::classes( "wp-block-tankless-$slug", 'alignfull', $base, $extra );
+
+		return self::block(
+			"tankless/$slug",
+			[ 'className' => $extra ],
+			'<section class="' . esc_attr( $class ) . '"' . self::id( $anchor ) . '>' . implode( "\n\n", $children ) . '</section>'
+		);
+	}
+
+	public static function group( string $class, array $children ): string {
+		return self::block(
+			'group',
+			[ 'className' => $class, 'layout' => [ 'type' => 'default' ] ],
+			'<div class="' . esc_attr( self::classes( 'wp-block-group', $class ) ) . '">' . implode( "\n\n", $children ) . '</div>'
+		);
+	}
+
+	public static function heading( int $level, string $html, string $class = '' ): string {
+		return self::block(
+			'heading',
+			[ 'level' => 2 === $level ? null : $level, 'className' => $class ],
+			"<h$level class=\"" . esc_attr( self::classes( 'wp-block-heading', $class ) ) . "\">$html</h$level>"
+		);
+	}
+
+	public static function paragraph( string $html, string $class = '' ): string {
+		$attribute = '' === $class ? '' : ' class="' . esc_attr( $class ) . '"';
+
+		return self::block( 'paragraph', [ 'className' => $class ], "<p$attribute>$html</p>" );
+	}
+
+	public static function image( string $src, string $alt, string $class = '' ): string {
+		return self::block(
+			'image',
+			[ 'sizeSlug' => 'full', 'linkDestination' => 'none', 'className' => $class ],
+			'<figure class="' . esc_attr( self::classes( 'wp-block-image', 'size-full', $class ) ) . '"><img src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '"/></figure>'
+		);
+	}
+
+	/**
+	 * @param string[] $items Rich text of each item.
+	 */
+	public static function list( array $items, string $class = '' ): string {
+		$children = array_map( static fn ( string $item ) => self::block( 'list-item', [], "<li>$item</li>" ), $items );
+
+		return self::block(
+			'list',
+			[ 'className' => $class ],
+			'<ul class="' . esc_attr( self::classes( 'wp-block-list', $class ) ) . '">' . implode( "\n\n", $children ) . '</ul>'
+		);
+	}
+
+	/**
+	 * @param array<int, array{href: string, text: string, class: string}> $buttons Buttons.
+	 */
+	public static function buttons( array $buttons, string $class = 'btn-row' ): string {
+		$children = array_map(
+			static fn ( array $button ) => self::block(
+				'button',
+				[ 'className' => $button['class'] ],
+				'<div class="' . esc_attr( self::classes( 'wp-block-button', $button['class'] ) ) . '"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $button['href'] ) . '">' . $button['text'] . '</a></div>'
+			),
+			$buttons
+		);
+
+		return self::block(
+			'buttons',
+			[ 'className' => $class ],
+			'<div class="' . esc_attr( self::classes( 'wp-block-buttons', $class ) ) . '">' . implode( "\n\n", $children ) . '</div>'
+		);
+	}
+
+	public static function details( string $summary, array $children, bool $open, string $class = '' ): string {
+		return self::block(
+			'details',
+			[ 'showContent' => $open ?: null, 'className' => $class ],
+			'<details class="' . esc_attr( self::classes( 'wp-block-details', $class ) ) . '"' . ( $open ? ' open' : '' ) . "><summary>$summary</summary>" . implode( "\n\n", $children ) . '</details>'
+		);
+	}
+}

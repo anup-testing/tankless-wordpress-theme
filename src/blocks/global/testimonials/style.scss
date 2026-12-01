@@ -1,0 +1,213 @@
+.testimonials {
+	position: relative;
+}
+
+.t-track {
+	display: flex;
+	gap: 1.5rem;
+	transition: transform .7s var(--ease);
+}
+
+.t-viewport {
+	overflow: hidden;
+	padding: 1rem .5rem 2rem;
+	margin: -1rem -.5rem -2rem;
+}
+
+.t-card {
+	flex: 0 0 calc((100% - 3rem) / 3);
+	display: flex;
+	flex-direction: column;
+}
+
+// The stars are an image block.
+.t-stars {
+	margin: 0 0 1rem;
+
+	img {
+		display: block;
+		width: auto;
+		height: 18px;
+	}
+}
+
+.t-card .t-quote {
+	margin: 0 0 1.5rem;
+	font-size: 1.0625rem;
+	line-height: 1.75rem;
+	color: var(--ink);
+}
+
+.t-author {
+	display: flex;
+	align-items: center;
+	gap: .85rem;
+	margin-top: auto;
+}
+
+.avatar {
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-family: var(--font-head);
+	font-weight: 700;
+	color: #fff;
+	background: var(--navy-700);
+	flex: none;
+}
+
+.t-author .t-name strong {
+	display: block;
+	color: var(--ink);
+	font-family: var(--font-head);
+}
+
+.t-author .t-name {
+	margin: 0;
+}
+
+.t-author .t-name small {
+	color: var(--muted);
+}
+
+.t-controls {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 2.5rem;
+}
+
+.t-dots {
+	display: flex;
+	gap: .5rem;
+}
+
+.t-dots button {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	border: 0;
+	background: var(--line);
+	padding: 0;
+	transition: width var(--t) var(--ease), background var(--t);
+}
+
+.t-dots button[aria-current="true"] {
+	width: 30px;
+	background: var(--brand);
+}
+
+.t-arrows {
+	display: flex;
+	gap: .5rem;
+}
+
+.icon-btn {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--line);
+	background: var(--surface);
+	display: grid;
+	place-items: center;
+	color: var(--ink);
+	transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.icon-btn:hover {
+	background: var(--ink);
+	color: var(--on-ink);
+	border-color: var(--ink);
+}
+
+.icon-btn svg {
+	width: 20px;
+	height: 20px;
+}
+
+@media (max-width: 960px) {
+
+	.t-card {
+		flex-basis: calc((100% - 1.5rem) / 2);
+	}
+}
+
+@media (max-width: 640px) {
+
+	.t-card {
+		flex-basis: 100%;
+	}
+}
+
+.avatar img {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.t-dots button {
+	position: relative;
+}
+
+.t-dots {
+	gap: .875rem;
+}
+
+.t-dots button::after {
+	content: "";
+	position: absolute;
+	inset: -9px -7px;
+}
+
+.avatar {
+	background: #1b6fa8;
+}
+
+.icon-btn {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--ink);
+	transition: background var(--t-fast);
+}
+
+.icon-btn:hover {
+	background: var(--bar-hover);
+}
+
+.icon-btn svg {
+	width: 22px;
+	height: 22px;
+}
+
+.t-track > * {
+	margin: 0;
+}
+
+// An initial in a paragraph, or a photo in an image block.
+.t-author .avatar {
+	margin: 0;
+	overflow: hidden;
+}
+
+// The arrow buttons are added by view.js and draw their chevron here.
+.t-arrows .icon-btn::before {
+	content: "";
+	width: 20px;
+	height: 20px;
+	background: currentcolor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.t-arrows .icon-btn[data-next]::before {
+	rotate: 180deg;
+}

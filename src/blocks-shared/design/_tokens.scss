@@ -1,0 +1,65 @@
+@font-face {
+	font-family: "Satoshi Fallback";
+	font-weight: 300 500;
+	size-adjust: 99%;
+	src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans"), local("Roboto");
+}
+
+@font-face {
+	font-family: "Satoshi Fallback";
+	font-weight: 600 900;
+	size-adjust: 97.7%;
+	src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+}
+
+:root {
+	--black: #000;
+	--navy-950: #000;
+	--navy-900: #10131a;
+	--navy-800: #1c222b;
+	--navy-700: #2d3643;
+	--charcoal: #1b1b1b;
+	--brand: #1E9BE8;
+	--brand-light: #6cc4ff;
+	--brand-ink: #1E9BE8;
+	--ink: #fff;
+	--on-ink: #000;
+	--body: #c1c1c1;
+	--muted: #a9b3c1;
+	--line: #2a2f38;
+	--surface: #10131a;
+	--bg: #1b1b1b;
+	--bg-alt: #000;
+	--success: #1E9BE8;
+	--warning: #e8a317;
+	--danger: #e0473a;
+	--font-sans: "Satoshi", "Satoshi Fallback", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+	--font-head: var(--font-sans);
+	--font-body: var(--font-sans);
+	--fs-xs: .8125rem;
+	--lh-xs: 1.25rem;
+	--fs-sm: .9375rem;
+	--lh-sm: 1.5rem;
+	--fs-base: 1.0625rem;
+	--lh-base: 1.75rem;
+	--fs-lg: 1.25rem;
+	--lh-lg: 2rem;
+	--fs-h3: 1.5rem;
+	--lh-h3: 2rem;
+	--fs-h2: 3rem;
+	--lh-h2: 3.5rem;
+	--fs-h1: 3.5rem;
+	--lh-h1: 4rem;
+	--radius-sm: 6px;
+	--radius: 10px;
+	--radius-lg: 14px;
+	--shadow-sm: none;
+	--shadow: 0 8px 24px -12px rgba(0, 0, 0, .6);
+	--shadow-lg: 0 20px 40px -20px rgba(0, 0, 0, .4);
+	--grad-dark: #000;
+	--container: 1200px;
+	--header-h: 88px;
+	--ease: cubic-bezier(.2, .7, .2, 1);
+	--t-fast: .2s;
+	--t: .45s;
+}

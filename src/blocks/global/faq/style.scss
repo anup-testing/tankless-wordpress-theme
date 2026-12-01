@@ -1,0 +1,116 @@
+.faq-wrap {
+	display: grid;
+	grid-template-columns: .8fr 1.2fr;
+	gap: clamp(2rem, 1rem + 4vw, 5rem);
+	align-items: start;
+}
+
+.faq-aside {
+	position: sticky;
+	top: calc(var(--header-h) + 2rem);
+}
+
+.faq-list {
+	display: grid;
+	gap: .85rem;
+}
+
+.faq-item {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	transition: border-color var(--t-fast);
+}
+
+.faq-item.is-open {
+	border-color: var(--navy-700);
+}
+
+// Each question is a core Details block.
+.faq-list {
+	interpolate-size: allow-keywords;
+}
+
+.faq-item[open] {
+	border-color: var(--navy-700);
+}
+
+.faq-item > summary {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	padding: 1.35rem 1.5rem;
+	list-style: none;
+	cursor: pointer;
+	font-family: var(--font-head);
+	font-weight: 700;
+	font-size: 1.0625rem;
+	line-height: 1.75rem;
+	color: var(--ink);
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	// The plus sign, which becomes a minus when the answer is open.
+	&::after {
+		content: "";
+		flex: none;
+		width: 32px;
+		height: 32px;
+		border-radius: var(--radius-sm);
+		background:
+			linear-gradient(var(--ink), var(--ink)) center / 12px 2px no-repeat,
+			linear-gradient(var(--ink), var(--ink)) center / 2px 12px no-repeat,
+			var(--bg);
+		transition: background var(--t-fast);
+	}
+}
+
+.faq-item[open] > summary::after {
+	background:
+		linear-gradient(var(--on-ink), var(--on-ink)) center / 12px 2px no-repeat,
+		linear-gradient(var(--on-ink), var(--on-ink)) center / 2px 0 no-repeat,
+		var(--ink);
+}
+
+.faq-item::details-content {
+	block-size: 0;
+	overflow: hidden;
+	transition: block-size var(--t) var(--ease), content-visibility var(--t) allow-discrete;
+}
+
+.faq-item[open]::details-content {
+	block-size: auto;
+}
+
+.faq-item > p {
+	padding: 0 1.5rem 1.4rem;
+	margin: 0;
+	color: var(--body);
+}
+
+@media (max-width: 960px) {
+
+	.faq-wrap {
+		grid-template-columns: 1fr;
+	}
+
+	.faq-aside {
+		position: static;
+	}
+
+	.faq-wrap {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+html[data-theme="light"] main .faq-item {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}

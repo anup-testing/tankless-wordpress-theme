@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tankless/faq",
+	"title": "FAQ",
+	"category": "tankless",
+	"icon": "editor-help",
+	"description": "Questions and answers; one answer open at a time.",
+	"keywords": [
+		"tankless",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "aktheme",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"tankless": {
+		"tagName": "section",
+		"className": "section faq-section",
+		"anchor": "faq",
+		"defaultClassName": "section--white"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"tankless-base",
+		"file:./style-index.css"
+	],
+	"viewScript": "file:./view.js"
+}

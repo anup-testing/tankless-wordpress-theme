@@ -1,0 +1,68 @@
+.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+	padding: .4rem;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	width: fit-content;
+	margin-bottom: 2.5rem;
+}
+
+.tab {
+	border: 0;
+	background: transparent;
+	padding: .7rem 1.25rem;
+	border-radius: var(--radius-sm);
+	font-family: var(--font-head);
+	font-weight: 700;
+	color: var(--muted);
+	transition: background var(--t-fast), color var(--t-fast);
+}
+
+.tab:hover {
+	color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+	background: var(--ink);
+	color: var(--on-ink);
+}
+
+html[data-theme="light"] .tabs {
+	background: var(--bg);
+}
+
+html[data-theme="light"] main .tabs {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}
+
+html[data-theme="light"] main .tab[aria-selected="true"] {
+	background: var(--brand);
+	border-color: var(--brand);
+	color: #fff;
+}
+
+.tab-panel .split {
+	align-items: start;
+}
+
+// view.js shows one panel at a time; only the first shows while it loads.
+.reveal-ready .tabs-group:not(.tabs-ready) > .tab-panel ~ .tab-panel,
+.tabs-ready > .tab-panel[hidden] {
+	display: none;
+}
+
+.tab-panel .split h3 {
+	margin: 0 0 .5em;
+}
+
+.tab-panel .split p {
+	margin: 0 0 1em;
+}

@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tankless/sub-hero",
+	"title": "Page Hero",
+	"category": "tankless",
+	"icon": "cover-image",
+	"description": "Inner page hero: breadcrumb, title, lead text, buttons and a product image.",
+	"keywords": [
+		"tankless",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "aktheme",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"tankless": {
+		"tagName": "section",
+		"className": "hero hero--sub",
+		"anchor": ""
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"tankless-base",
+		"file:./style-index.css"
+	]
+}

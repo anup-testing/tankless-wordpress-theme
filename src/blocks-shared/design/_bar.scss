@@ -1,0 +1,41 @@
+:root {
+	--bar-bg: rgba(14, 18, 24, .72);
+	--bar-bg-top: rgba(14, 18, 24, .5);
+	--bar-solid: #10131a;
+	--menu-bg: rgba(14, 18, 24, .92);
+	--bar-edge: rgba(255, 255, 255, .14);
+	--bar-hover: rgba(255, 255, 255, .1);
+	--bar-shadow: 0 14px 34px -16px rgba(0, 0, 0, .65);
+	--bar-blur: saturate(180%) blur(18px);
+	--on-brand: #04121c;
+	--footer-base: #000;
+}
+
+html[data-theme="light"] {
+	--bar-bg: rgba(255, 255, 255, .66);
+	--bar-bg-top: rgba(255, 255, 255, .46);
+	--bar-solid: #fff;
+	--menu-bg: rgba(255, 255, 255, .94);
+	--bar-edge: rgba(255, 255, 255, .9);
+	--bar-hover: rgba(16, 40, 70, .07);
+	--bar-shadow: 0 14px 34px -18px rgba(18, 70, 120, .36), 0 0 0 1px rgba(16, 40, 70, .08);
+	--footer-base: #eef7fd;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+	html:root {
+		--bar-bg: var(--bar-solid);
+		--bar-bg-top: var(--bar-solid);
+		--menu-bg: var(--bar-solid);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+
+	html:root {
+		--bar-bg: var(--bar-solid);
+		--bar-bg-top: var(--bar-solid);
+		--menu-bg: var(--bar-solid);
+	}
+}

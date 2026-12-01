@@ -1,0 +1,160 @@
+.steps {
+	counter-reset: step;
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 1.25rem;
+	position: relative;
+}
+
+.steps--4 {
+	grid-template-columns: repeat(4, 1fr);
+}
+
+.steps::before {
+	content: "";
+	position: absolute;
+	top: 28px;
+	left: 8%;
+	right: 8%;
+	height: 1px;
+	background: var(--line);
+}
+
+.step {
+	position: relative;
+	text-align: left;
+}
+
+.step::before {
+	content: counter(step, decimal-leading-zero);
+	counter-increment: step;
+	position: relative;
+	z-index: 1;
+	width: 56px;
+	height: 56px;
+	border-radius: var(--radius);
+	display: grid;
+	place-items: center;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	margin-bottom: 1.25rem;
+	font-family: var(--font-head);
+	font-weight: 700;
+	color: var(--ink);
+	transition: background var(--t), color var(--t), border-color var(--t), transform var(--t) var(--ease);
+}
+
+.step.is-visible::before {
+	background: var(--brand);
+	color: var(--on-ink);
+	border-color: var(--brand);
+}
+
+.step h3 {
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+}
+
+.step p {
+	font-size: var(--fs-sm);
+	line-height: var(--lh-sm);
+	color: var(--muted);
+}
+
+:where(.section--dark) .step::before {
+	background: var(--navy-900);
+	border-color: rgba(255, 255, 255, .15);
+	color: #fff;
+}
+
+.section--dark .step p {
+	color: #c1c1c1;
+}
+
+@media (max-width: 1100px) {
+
+	.steps {
+		grid-template-columns: repeat(3, 1fr);
+		row-gap: 2.5rem;
+	}
+
+	.steps::before {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+
+	.steps,
+	.steps--4 {
+		grid-template-columns: 1fr;
+	}
+
+	.step {
+		display: grid;
+		grid-template-columns: 56px 1fr;
+		column-gap: 1rem;
+	}
+
+	.step::before {
+		grid-row: span 2;
+		margin: 0;
+	}
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+
+	.steps.steps--4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+html[data-theme="light"] main .section--dark .step p {
+	color: var(--body);
+}
+
+html[data-theme="light"] main .section--dark .step::before {
+	background: #fff;
+	border-color: var(--line);
+	color: var(--ink);
+}
+
+html[data-theme="light"] main .section--dark .step.is-visible::before {
+	background: var(--brand);
+	border-color: var(--brand);
+	color: #04121c;
+}
+
+html[data-theme="light"] main .steps .step {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}
+
+html[data-theme="light"] main .steps .step {
+	padding: 1.25rem;
+}
+
+html[data-theme="light"] main .steps::before {
+	display: none;
+}
+
+// Layout that core blocks do not carry over.
+.steps > .step {
+	margin: 0;
+}
+
+.steps .step > h3 {
+	margin: 0 0 .5em;
+}
+
+.steps .step > p {
+	margin: 0 0 1em;
+}
+
+.steps + .wp-block-buttons {
+	margin-top: 3.5rem;
+}

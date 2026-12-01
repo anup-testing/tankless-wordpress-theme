@@ -429,6 +429,9 @@ def main() -> None:
             capture_output=True,
             text=True,
         ).stdout
+        if "<!-- wp:tankless/" in existing:
+            print(f"{slug}: skipped, the page is built from section blocks.")
+            continue
         if existing.strip() and not args.force:
             raise RuntimeError(f"Page '{slug}' already has content; rerun with --force after backing it up.")
 
