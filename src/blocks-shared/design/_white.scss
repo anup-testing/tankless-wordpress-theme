@@ -49,10 +49,6 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .video-points div
 	color: var(--body);
 }
 
-html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info small {
-	color: var(--muted);
-}
-
 html[data-theme="light"] :is(main, :where(.is-root-container)) .hero-trust {
 	border-color: var(--line);
 }
@@ -79,23 +75,6 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .service-card--fe
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .service-card--featured h3 {
 	color: var(--ink);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info a,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info div {
-	background: #fff;
-	border: 1px solid var(--line);
-	color: var(--ink);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info a:hover {
-	border-color: var(--brand);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card {
-	background: #fff;
-	border: 1px solid var(--line);
-	box-shadow: var(--shadow);
 }
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band {

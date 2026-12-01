@@ -6,6 +6,8 @@
  *
  *   wp eval-file bin/migrate-content.php installation
  *   wp eval-file bin/migrate-content.php installation write
+ *   wp eval-file bin/migrate-content.php cta-free-quote write            (a synced pattern)
+ *   wp eval-file bin/migrate-content.php how-do-tankless-water-heaters-work write   (a blog post)
  *   wp eval-file bin/migrate-content.php installation out=/tmp/preview   (writes the result to <dir>/<slug>.html)
  *
  * Sections already converted are left as they are, so it is safe to run again. A revision of each page is kept; export
@@ -43,15 +45,19 @@ if ( ! $slugs ) {
 kses_remove_filters();
 
 foreach ( $slugs as $slug ) {
-	$page = get_page_by_path( $slug );
+	// A page, a synced pattern (such as `cta-free-quote`) or a blog post.
+	$page = get_page_by_path( $slug, OBJECT, [ 'page', 'wp_block', 'post' ] );
 
 	if ( ! $page ) {
-		WP_CLI::warning( "No page named '$slug'." );
+		WP_CLI::warning( "No page or synced pattern named '$slug'." );
 		continue;
 	}
 
 	$migrator = new SectionMigrator();
-	$content  = $migrator->migrate( $page->post_content );
+	// A blog post keeps its blocks; only the class of its cover image is renamed to the design's.
+	$content = 'post' === $page->post_type
+		? str_replace( 'tk-post-cover', 'post-cover', $page->post_content )
+		: $migrator->migrate( $page->post_content );
 
 	foreach ( $migrator->log as $line ) {
 		WP_CLI::log( "$slug: $line" );
@@ -77,7 +83,9 @@ foreach ( $slugs as $slug ) {
 		continue;
 	}
 
-	wp_save_post_revision( $page->ID );
+	if ( post_type_supports( $page->post_type, 'revisions' ) ) {
+		wp_save_post_revision( $page->ID );
+	}
 	$result = wp_update_post( wp_slash( [ 'ID' => $page->ID, 'post_content' => $content ] ), true );
 
 	if ( is_wp_error( $result ) ) {

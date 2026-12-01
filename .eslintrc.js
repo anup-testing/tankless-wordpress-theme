@@ -10,6 +10,7 @@ module.exports = {
 			'@wordpress/compose',
 			'@wordpress/data',
 			'@wordpress/element',
+			'@wordpress/hooks',
 		],
 	},
 	overrides: [

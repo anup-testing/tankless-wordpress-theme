@@ -1,0 +1,102 @@
+// WordPress blocks in the article and post card layouts (patterns/tk-single.php).
+
+.breadcrumb > * {
+	margin: 0;
+}
+
+// The paragraph's links and slashes line up with the category that follows it.
+.breadcrumb > p {
+	display: contents;
+}
+
+.breadcrumb .wp-block-post-terms a {
+	color: inherit;
+}
+
+.post-meta > * {
+	margin: 0;
+}
+
+// A dot between the category, date and reading time.
+.post-meta > * + *::before {
+	content: "\00b7";
+	margin-right: .5rem;
+}
+
+.post-meta a {
+	color: inherit;
+}
+
+.post-layout > *,
+.post-card > *,
+.post-grid > li,
+.post-card-body > .post-meta {
+	margin-block: 0;
+}
+
+.post-card-body > .post-meta {
+	margin-bottom: .75rem;
+}
+
+.prose figure.post-cover {
+	position: relative;
+	margin: 0 0 2.5rem;
+
+	a,
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.prose h3 {
+	margin: 1.5rem 0 .5em;
+}
+
+.prose ol {
+	margin: 0 0 1.25rem;
+}
+
+.post-cta .wp-block-buttons .wp-block-button {
+	width: 100%;
+}
+
+.post-card-media {
+	margin: 0;
+
+	a {
+		display: block;
+		height: 100%;
+	}
+}
+
+.post-card:not(:has(.post-card-media)) {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.post-card .wp-block-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.post-card .wp-block-post-excerpt__excerpt {
+	margin-bottom: 1em;
+}
+
+.post-cta > h3 {
+	margin: 0 0 .5em;
+}
+
+.post-cta > p {
+	margin: 0 0 1em;
+}
+
+.post-card .wp-block-post-title {
+	margin: 0 0 .5em;
+}
+
+.post-card .wp-block-post-excerpt {
+	margin-bottom: 1em;
+}

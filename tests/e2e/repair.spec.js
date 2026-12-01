@@ -44,7 +44,9 @@ test( 'the list sits beside the panel on wide screens', async ( { page } ) => {
 } );
 
 test( 'every card icon is drawn', async ( { page } ) => {
-	const icons = page.locator( '.has-icon' );
+	const icons = page.locator(
+		'.icon-cards-section .has-icon, .versus .has-icon'
+	);
 
 	await expect( icons ).toHaveCount( 9 );
 

@@ -1,0 +1,142 @@
+// A photo card beside three feature cards.
+.contact-bento {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
+
+	> * {
+		margin-block: 0;
+	}
+}
+
+.canada-card {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: 360px;
+	padding: 2.5rem;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	background-color: #0c1a3a;
+	background-position: center;
+
+	// Darkens the photo behind the white text.
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(180deg, rgba(8, 20, 48, .35), rgba(2, 6, 18, .78));
+	}
+
+	.wp-block-spacer.has-icon {
+		width: 44px;
+		margin: 0 0 .75rem;
+		color: #d52b1e;
+
+		&::after {
+			width: 44px;
+			height: 44px;
+		}
+	}
+}
+
+.section .canada-card.canada-card h2 {
+	margin: 0 0 .35rem;
+	font-size: var(--fs-h3);
+	line-height: var(--lh-h3);
+	color: #fff;
+}
+
+.section .canada-card.canada-card p {
+	margin: 0;
+	color: #e4e4e4;
+}
+
+.contact-features,
+.contact-cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+
+	> .card {
+		margin: 0;
+		padding: 1.5rem 1.75rem;
+	}
+
+	.icon-tile {
+		width: 48px;
+		margin: 0 0 1rem;
+
+		&::after {
+			width: 24px;
+			height: 24px;
+		}
+	}
+}
+
+.contact-features > .card:first-child {
+	grid-column: 1 / -1;
+}
+
+.contact-features {
+
+	h2 {
+		margin: 0 0 .5rem;
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+	}
+
+	p {
+		margin: 0;
+		font-size: var(--fs-sm);
+		line-height: var(--lh-sm);
+		color: var(--muted);
+	}
+}
+
+// Two centred cards on their own.
+.contact-cards {
+	max-width: 900px;
+	text-align: center;
+
+	.icon-tile {
+		margin-inline: auto;
+	}
+
+	p {
+		margin: 0 0 .5rem;
+		overflow-wrap: anywhere;
+	}
+
+	a {
+		color: var(--brand-ink);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+@media (max-width: 960px) {
+
+	.contact-bento {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+
+	.contact-features,
+	.contact-cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.canada-card {
+		min-height: 260px;
+		padding: 1.5rem;
+	}
+}

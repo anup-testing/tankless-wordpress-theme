@@ -902,7 +902,7 @@ html[data-theme="light"] .tk-stats--after .tk-stat small { color: #5d6877; }
 
 .wp-site-blocks > main { padding-top: 0; }
 
-.wp-site-blocks > main:not(:has(.tk-hero, .vhero, .hx)) { padding-top: calc(var(--header-h) + 2rem); }
+.wp-site-blocks > main:not(:has(.hero, .tk-hero, .vhero, .hx)) { padding-top: calc(var(--header-h) + 2rem); }
 
 .tk-section[id], .tk-compare { scroll-margin-top: calc(var(--header-h) + 12px); }
 

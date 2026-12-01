@@ -1,0 +1,31 @@
+// The card around the quote form, in the quote section and on the Contact page.
+
+.form-card {
+	background: var(--surface);
+	border-radius: var(--radius-lg);
+	padding: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+	color: var(--body);
+}
+
+.form-card h3 {
+	margin-bottom: 1.5rem;
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card {
+	background: #fff;
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card {
+	border-radius: var(--radius-lg);
+}

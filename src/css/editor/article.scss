@@ -1,0 +1,41 @@
+// Blog article typography in the post editor (the front end gets it from the `.prose` rules).
+// Added by inc/Modules/Blog/SinglePost.php; WordPress scopes these selectors to the editor canvas.
+
+// The root container's class outweighs the layout rule that removes block margins.
+.is-root-container.is-root-container {
+
+	> p,
+	> ul,
+	> ol {
+		margin: 0 0 1.25rem;
+	}
+
+	> ul,
+	> ol {
+		padding-left: 1.25rem;
+	}
+
+	> h2 {
+		margin: 2.5rem 0 .75rem;
+		font-size: 1.75rem;
+		line-height: 2.25rem;
+	}
+
+	> h3 {
+		margin: 1.5rem 0 .5em;
+		font-size: var(--fs-h3);
+		line-height: var(--lh-h3);
+	}
+
+	> figure.post-cover {
+		margin: 0 0 2.5rem;
+	}
+
+	@media (max-width: 640px) {
+
+		> h2 {
+			font-size: 1.5rem;
+			line-height: 2rem;
+		}
+	}
+}

@@ -16,10 +16,11 @@ $force = in_array( 'force', $args, true );
 $done  = [];
 
 foreach ( array_diff( $args, [ 'force' ] ) as $slug ) {
-	$page = get_page_by_path( $slug );
+	// A page, or a synced pattern.
+	$page = get_page_by_path( $slug, OBJECT, [ 'page', 'wp_block' ] );
 
 	if ( ! $page ) {
-		WP_CLI::warning( "No page named '$slug'." );
+		WP_CLI::warning( "No page or synced pattern named '$slug'." );
 		continue;
 	}
 

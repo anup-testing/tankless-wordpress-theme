@@ -20,7 +20,6 @@ import {
 } from '@wordpress/block-editor';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { useEffect } from '@wordpress/element';
-import { useRefEffect } from '@wordpress/compose';
 
 export function registerSectionBlock( metadata, settings = {} ) {
 	const {
@@ -68,16 +67,8 @@ export function registerSectionBlock( metadata, settings = {} ) {
 			// eslint-disable-next-line react-hooks/exhaustive-deps
 		}, [] );
 
-		// The editor canvas shows the light design, which is what a visitor sees first.
-		const ref = useRefEffect( ( node ) => {
-			// On both elements: WordPress rewrites `html` selectors of editor styles to the canvas body.
-			const { documentElement, body } = node.ownerDocument;
-			documentElement.setAttribute( 'data-theme', 'light' );
-			body.setAttribute( 'data-theme', 'light' );
-		}, [] );
-
 		const innerBlocksProps = useInnerBlocksProps(
-			useBlockProps( { ref, className } )
+			useBlockProps( { className } )
 		);
 
 		return <Tag { ...innerBlocksProps } />;

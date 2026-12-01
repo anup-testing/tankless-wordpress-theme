@@ -1,0 +1,110 @@
+.contact-grid {
+	display: grid;
+	grid-template-columns: .85fr 1.15fr;
+	gap: clamp(2rem, 1rem + 4vw, 4rem);
+	align-items: start;
+}
+
+.contact-info {
+	display: grid;
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+// Each contact detail is a Group block holding an icon and a text.
+.contact-info > div:where(.contact-item) {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	padding: 1rem 1.25rem;
+	border-radius: var(--radius);
+	background: rgba(255, 255, 255, .05);
+	border: 1px solid rgba(255, 255, 255, .12);
+	color: #fff;
+	transition: background var(--t-fast);
+}
+
+.contact-info > div:where(.contact-item):hover {
+	background: rgba(255, 255, 255, .09);
+}
+
+.contact-info .wp-block-spacer.has-icon {
+	flex: none;
+	width: 22px;
+	margin: 0;
+	color: var(--brand-light);
+
+	&::after {
+		width: 22px;
+		height: 22px;
+	}
+}
+
+.contact-info small {
+	display: block;
+	color: #a0a0a0;
+	font-size: 0.8125rem;
+	line-height: 1.25rem;
+}
+
+@media (max-width: 960px) {
+
+	.contact-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.contact-grid > * {
+	min-width: 0;
+}
+
+@media (max-width: 960px) {
+
+	.contact-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info small {
+	color: var(--muted);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info > div:where(.contact-item) {
+	background: #fff;
+	border: 1px solid var(--line);
+	color: var(--ink);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info > div:where(.contact-item):hover {
+	border-color: var(--brand);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info > div:where(.contact-item) {
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid var(--glass-edge);
+	box-shadow: var(--glass-shadow);
+	border-radius: var(--radius);
+}
+
+.contact-info > .contact-item {
+	margin: 0;
+}
+
+.contact-item p {
+	margin: 0;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+.contact-grid > * {
+	margin-block: 0;
+}
+
+.quote-cta .contact-grid h2 {
+	margin-bottom: .5em;
+}

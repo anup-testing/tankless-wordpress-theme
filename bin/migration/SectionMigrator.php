@@ -32,7 +32,7 @@ final class SectionMigrator {
 	public function migrate( string $content ): string {
 		$output = [];
 
-		foreach ( parse_blocks( $content ) as $block ) {
+		foreach ( parse_blocks( $this->expand( $content ) ) as $block ) {
 			if ( null === $block['blockName'] && '' === trim( $block['innerHTML'] ) ) {
 				continue;
 			}
@@ -73,6 +73,23 @@ final class SectionMigrator {
 		);
 	}
 
+	/** The Contact page showed its pattern by reference; its blocks become the page's own. */
+	private function expand( string $content ): string {
+		$blocks = parse_blocks( $content );
+
+		foreach ( $blocks as $index => $block ) {
+			if ( 'core/pattern' === $block['blockName'] && 'aktheme/tk-page-contact' === ( $block['attrs']['slug'] ?? '' ) ) {
+				$pattern = \WP_Block_Patterns_Registry::get_instance()->get_registered( 'aktheme/tk-page-contact' );
+
+				if ( $pattern ) {
+					$blocks[ $index ] = [ 'blockName' => null, 'attrs' => [], 'innerBlocks' => [], 'innerHTML' => '', 'innerContent' => [ $pattern['content'] ] ];
+				}
+			}
+		}
+
+		return serialize_blocks( $blocks );
+	}
+
 	private function load( string $html ): DOMElement {
 		$this->document = new DOMDocument();
 		libxml_use_internal_errors( true );
@@ -86,6 +103,9 @@ final class SectionMigrator {
 	private function converter( DOMElement $section ): ?string {
 		$rules = [
 			'sub_hero'      => $this->is( $section, 'hero--sub' ) && ! $this->is( $section, 'about-hero' ),
+			'quote_cta'     => $this->is( $section, 'tk-cta' ),
+			'contact_hero'  => (bool) $this->find( 'tk-contact-narrow', $section ),
+			'contact_cards' => (bool) $this->find( 'tk-contact-bento', $section ) || (bool) $this->find( 'tk-contact-cards', $section ),
 			'video_hero'    => $this->is( $section, 'vhero' ),
 			'stats'         => (bool) $this->find( 'stats-inner', $section ),
 			'hardness_map'  => (bool) $this->find( 'hardness-grid', $section ),
@@ -319,6 +339,127 @@ final class SectionMigrator {
 			$this->variants( $section ),
 			$section->getAttribute( 'id' ),
 			[ Markup::group( 'container', [ $this->section_head( $section ), Markup::group( 'grid ' . ( $columns[0] ?? 'grid-2' ), $cards ) ] ) ]
+		);
+	}
+
+	private function quote_cta( DOMElement $section ): string {
+		[ $text, $form ] = $this->elements( $this->find( 'tk-contact-grid', $section ) );
+		$copy            = [];
+		$icons           = [ 'tk-i-mail' => 'mail', 'tk-i-pin' => 'pin', 'tk-i-clock' => 'clock' ];
+
+		foreach ( $this->elements( $text ) as $child ) {
+			if ( $this->is( $child, 'tk-eyebrow' ) ) {
+				$copy[] = Markup::paragraph( '<span class="eyebrow">' . $this->inner( $child ) . '</span>' );
+			} elseif ( 'h2' === $child->tagName ) {
+				$copy[] = Markup::heading( 2, $this->inner( $child ) );
+			} elseif ( 'p' === $child->tagName ) {
+				$copy[] = Markup::paragraph( $this->inner( $child ), 'hero-lead' );
+			} elseif ( 'ul' === $child->tagName ) {
+				$details = [];
+
+				foreach ( $this->xpath->query( './li', $child ) as $item ) {
+					$icon = $icons[ $this->semantic( $item ) ] ?? 'pin';
+					// "Label<br>value" becomes a small label above the value.
+					$parts     = preg_split( '/<br\s*\/?>/', $this->inner( $item ), 2 );
+					$line      = isset( $parts[1] ) ? '<small>' . trim( $parts[0] ) . '</small>' . trim( $parts[1] ) : $parts[0];
+					$details[] = Markup::group( 'contact-item', [ Markup::icon( $icon, 'contact-icon', '22px' ), Markup::paragraph( $line ) ] );
+				}
+
+				$copy[] = Markup::group( 'contact-info', $details );
+			}
+		}
+
+		return Markup::section(
+			'quote-cta',
+			'section section--dark quote-cta',
+			'',
+			$section->getAttribute( 'id' ),
+			[
+				Markup::group(
+					'container contact-grid',
+					[
+						Markup::group( 'reveal reveal--left', $copy ),
+						Markup::group( 'form-card reveal reveal--right', [ Markup::block( 'shortcode', [], trim( $form->textContent ) ) ] ),
+					]
+				),
+			]
+		);
+	}
+
+	private function contact_hero( DOMElement $section ): string {
+		$column = $this->find( 'tk-contact-narrow', $section );
+		$copy   = [];
+
+		foreach ( $this->elements( $column ) as $child ) {
+			if ( $this->is( $child, 'tk-breadcrumb' ) ) {
+				$trail  = preg_replace( '/<span class="tk-sep">\/<\/span>/', '<span>/</span>', $this->inner( $child ) );
+				$copy[] = Markup::group( 'breadcrumb', [ Markup::paragraph( preg_replace( '/>\s+</', '><', $trail ) ) ] );
+			} elseif ( 'h1' === $child->tagName ) {
+				$copy[] = Markup::heading( 1, $this->inner( $child ) );
+			} elseif ( $this->is( $child, 'tk-form-card' ) ) {
+				$copy[] = Markup::group( 'form-card', [ Markup::block( 'shortcode', [], trim( $child->textContent ) ) ] );
+			} else {
+				$copy[] = Markup::paragraph( $this->inner( $child ), 'hero-lead' );
+			}
+		}
+
+		return Markup::section( 'sub-hero', 'hero hero--sub', 'hero--plain', $section->getAttribute( 'id' ), [ Markup::group( 'container contact-narrow', $copy ) ] );
+	}
+
+	private function contact_cards( DOMElement $section ): string {
+		$icons = [
+			'tk-i-headset'           => 'headset',
+			'tk-i-shield'            => 'shield',
+			'tk-i-predictable-costs' => 'dollar',
+			'tk-i-mail'              => 'mail',
+			'tk-i-chat'              => 'chat',
+		];
+		$card  = function ( DOMElement $element ) use ( $icons ): string {
+			$icon = '';
+
+			foreach ( $icons as $class => $name ) {
+				$icon = $this->is( $element, $class ) ? $name : $icon;
+			}
+
+			return Markup::group( 'card', array_merge( [ Markup::icon( $icon, 'icon-tile', '48px' ) ], $this->column( $element ) ) );
+		};
+
+		$grid = $this->find( 'tk-contact-cards', $section );
+
+		if ( $grid ) {
+			$children = Markup::group( 'container contact-cards', array_map( $card, $this->elements( $grid ) ) );
+
+			return Markup::section( 'contact-cards', 'section contact-section', '', $section->getAttribute( 'id' ), [ $children ] );
+		}
+
+		$canada = $this->find( 'tk-canada-card', $section );
+		$photo  = get_theme_file_uri( 'assets/images/tankless/contact-skyline.webp' );
+		$title  = Markup::block(
+			'group',
+			[
+				'className' => 'canada-card',
+				'style'     => [
+					'background' => [
+						'backgroundImage' => [
+							'url'    => $photo,
+							'source' => 'file',
+							'title'  => 'Toronto skyline',
+						],
+						'backgroundSize'  => 'cover',
+					],
+				],
+				'layout'    => [ 'type' => 'default' ],
+			],
+			'<div class="wp-block-group canada-card">' . implode( "\n\n", array_merge( [ Markup::icon( 'maple', 'maple-icon', '44px' ) ], $this->column( $canada ) ) ) . '</div>'
+		);
+		$features = Markup::group( 'contact-features', array_map( $card, $this->elements( $this->find( 'tk-contact-features', $section ) ) ) );
+
+		return Markup::section(
+			'contact-cards',
+			'section contact-section',
+			'section--alt',
+			$section->getAttribute( 'id' ),
+			[ Markup::group( 'container contact-bento', [ $title, $features ] ) ]
 		);
 	}
 

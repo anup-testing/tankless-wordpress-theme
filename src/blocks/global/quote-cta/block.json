@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tankless/quote-cta",
+	"title": "Free Quote",
+	"category": "tankless",
+	"icon": "email-alt",
+	"description": "Contact details beside the free quote form.",
+	"keywords": [
+		"tankless",
+		"section",
+		"contact"
+	],
+	"version": "1.0.0",
+	"textdomain": "aktheme",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"tankless": {
+		"tagName": "section",
+		"className": "section section--dark quote-cta",
+		"anchor": "contact"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"tankless-base",
+		"file:./style-index.css"
+	]
+}

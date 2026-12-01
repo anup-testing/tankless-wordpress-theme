@@ -318,31 +318,6 @@
 		update();
 	}
 
-	/* Article: table of contents from the H2s */
-	function toc() {
-		const mount = $( '.tk-toc' );
-		const heads = $$( '.tk-prose h2' );
-		if ( ! mount || heads.length < 2 ) {
-			return;
-		}
-		const details = document.createElement( 'details' );
-		const summary = document.createElement( 'summary' );
-		const list = document.createElement( 'ol' );
-		summary.textContent = 'On this page';
-		details.open = window.matchMedia( '(min-width: 961px)' ).matches;
-		heads.forEach( ( h, i ) => {
-			h.id = h.id || `section-${ i + 1 }`;
-			const li = document.createElement( 'li' );
-			const a = document.createElement( 'a' );
-			a.href = `#${ h.id }`;
-			a.textContent = h.textContent;
-			li.append( a );
-			list.append( li );
-		} );
-		details.append( summary, list );
-		mount.append( details );
-	}
-
 	/* Looping videos stay paused for visitors who ask for less motion */
 	function videos() {
 		if ( ! reduced ) {
@@ -362,7 +337,6 @@
 		tabs,
 		faq,
 		calculator,
-		toc,
 		videos,
 	].forEach( ( init ) => init() );
 } )();

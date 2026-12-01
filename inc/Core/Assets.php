@@ -116,6 +116,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	public function register_assets(): void {
 		$this->register_script( $this->handle( 'header-scroll' ), 'js/frontend/header-scroll' );
 		$this->register_script( $this->handle( 'site' ), 'js/frontend/site' );
+		$this->register_script( $this->handle( 'article' ), 'js/frontend/article' );
 		$this->register_style( $this->handle( 'styles' ), 'css/frontend/styles' );
 
 		if ( $this->is_tailwind_enabled() ) {
@@ -134,6 +135,11 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		wp_enqueue_style( $this->handle( 'styles' ) );
 		wp_enqueue_script( $this->handle( 'site' ) );
 		wp_enqueue_script( $this->handle( 'header-scroll' ) );
+
+		// The table of contents of a blog article.
+		if ( is_singular( 'post' ) ) {
+			wp_enqueue_script( $this->handle( 'article' ) );
+		}
 
 		if ( $this->is_tailwind_enabled() ) {
 			wp_enqueue_style( $this->handle( 'tailwind' ) );

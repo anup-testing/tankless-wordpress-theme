@@ -84,11 +84,8 @@ html[data-theme="light"] body :is(main, :where(.is-root-container)) .hero {
 }
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .card,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info a,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info div,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .about-usps li,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .table-wrap,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
@@ -101,8 +98,7 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
 }
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission {
 	border-radius: var(--radius-lg);
 }
 

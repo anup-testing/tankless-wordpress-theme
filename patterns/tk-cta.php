@@ -15,34 +15,58 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"tk-section tk-section\u002d\u002ddark tk-cta","layout":{"type":"default"}} -->
-<section id="contact" class="wp-block-group alignfull tk-section tk-section--dark tk-cta"><!-- wp:group {"className":"tk-container tk-contact-grid","layout":{"type":"default"}} -->
-<div class="wp-block-group tk-container tk-contact-grid"><!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"className":"tk-eyebrow"} -->
-<p class="tk-eyebrow">Free consultation</p>
+<!-- wp:tankless/quote-cta -->
+<section class="wp-block-tankless-quote-cta alignfull section section--dark quote-cta" id="contact"><!-- wp:group {"className":"container contact-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group container contact-grid"><!-- wp:group {"className":"reveal reveal\u002d\u002dleft","layout":{"type":"default"}} -->
+<div class="wp-block-group reveal reveal--left"><!-- wp:paragraph -->
+<p><span class="eyebrow">Free consultation</span></p>
 <!-- /wp:paragraph -->
+
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Ready to Go Tankless?</h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"className":"tk-hero-lead"} -->
-<p class="tk-hero-lead">Tell us a little about your home and we'll come back with a clear, no-pressure quote.</p>
+
+<!-- wp:paragraph {"className":"hero-lead"} -->
+<p class="hero-lead">Tell us a little about your home and we'll come back with a clear, no-pressure quote.</p>
 <!-- /wp:paragraph -->
-<!-- wp:list {"className":"tk-contact-info"} -->
-<ul class="wp-block-list tk-contact-info"><!-- wp:list-item {"className":"tk-i-mail"} -->
-<li class="tk-i-mail">Email<br><a href="mailto:support@thetankless.ca">support@thetankless.ca</a></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item {"className":"tk-i-pin"} -->
-<li class="tk-i-pin">Head office<br>301 Bradwick Drive, Vaughan, ON L4K 1K5</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item {"className":"tk-i-clock"} -->
-<li class="tk-i-clock">Support<br>24/7/365 support</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list --></div>
+
+<!-- wp:group {"className":"contact-info","layout":{"type":"default"}} -->
+<div class="wp-block-group contact-info"><!-- wp:group {"className":"contact-item","layout":{"type":"default"}} -->
+<div class="wp-block-group contact-item"><!-- wp:spacer {"height":"22px","className":"contact-icon has-icon icon\u002d\u002dmail"} -->
+<div style="height:22px" aria-hidden="true" class="wp-block-spacer contact-icon has-icon icon--mail"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:paragraph -->
+<p><small>Email</small><a href="mailto:support@thetankless.ca">support@thetankless.ca</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"tk-form-card","layout":{"type":"default"}} -->
-<div class="wp-block-group tk-form-card"><!-- wp:shortcode -->
+
+<!-- wp:group {"className":"contact-item","layout":{"type":"default"}} -->
+<div class="wp-block-group contact-item"><!-- wp:spacer {"height":"22px","className":"contact-icon has-icon icon\u002d\u002dpin"} -->
+<div style="height:22px" aria-hidden="true" class="wp-block-spacer contact-icon has-icon icon--pin"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:paragraph -->
+<p><small>Head office</small>301 Bradwick Drive, Vaughan, ON L4K 1K5</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"contact-item","layout":{"type":"default"}} -->
+<div class="wp-block-group contact-item"><!-- wp:spacer {"height":"22px","className":"contact-icon has-icon icon\u002d\u002dclock"} -->
+<div style="height:22px" aria-hidden="true" class="wp-block-spacer contact-icon has-icon icon--clock"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:paragraph -->
+<p><small>Support</small>24/7/365 support</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"form-card reveal reveal\u002d\u002dright","layout":{"type":"default"}} -->
+<div class="wp-block-group form-card reveal reveal--right"><!-- wp:shortcode -->
 [tankless_quote_form]
 <!-- /wp:shortcode --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:group -->
+<!-- /wp:tankless/quote-cta -->

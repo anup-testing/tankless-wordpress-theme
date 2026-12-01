@@ -15,8 +15,12 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 /**
  * Class SinglePost
  *
- * A Query Loop whose `query` attribute has `"akRelated": true` ("Keep reading" on a blog article) lists posts from the
- * current post's categories, without the post itself (the latest posts when no other post shares a category).
+ * The parts of the blog templates a block template can't express on its own:
+ * - A Query Loop whose `query` attribute has `"akRelated": true` ("Keep reading" on a blog article) lists posts from
+ *   the current post's categories, without the post itself (the latest posts when no other post shares a category).
+ * - A post card whose post has no featured image shows the first image of its content instead.
+ * - The reading time reads "7 min read".
+ * - The post editor shows the article typography of the front end.
  *
  * @since 1.1.18
  */
@@ -29,6 +33,9 @@ class SinglePost implements Registrable {
 	 */
 	public function register_hooks(): void {
 		add_filter( 'query_loop_block_query_vars', [ $this, 'related_query_vars' ], 10, 2 );
+		add_filter( 'render_block_core/post-featured-image', [ $this, 'card_cover' ], 10, 3 );
+		add_filter( 'render_block_core/post-time-to-read', [ $this, 'reading_time' ] );
+		add_filter( 'block_editor_settings_all', [ $this, 'editor_typography' ], 10, 2 );
 	}
 
 	/**
@@ -81,5 +88,80 @@ class SinglePost implements Registrable {
 		}
 
 		return $query;
+	}
+
+	/**
+	 * The first image of the content as the card's cover, for a post without a featured image.
+	 *
+	 * @param string               $content  The rendered Featured Image block.
+	 * @param array<string, mixed> $block    The parsed block.
+	 * @param WP_Block             $instance The block.
+	 *
+	 * @return string Block markup.
+	 */
+	public function card_cover( string $content, array $block, WP_Block $instance ): string {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+
+		if ( '' !== trim( $content ) || ! str_contains( $class, 'post-card-media' ) ) {
+			return $content;
+		}
+
+		$post_id = (int) ( $instance->context['postId'] ?? 0 );
+		$tags    = new \WP_HTML_Tag_Processor( (string) get_post_field( 'post_content', $post_id ) );
+
+		if ( ! $post_id || ! $tags->next_tag( [ 'tag_name' => 'IMG' ] ) ) {
+			return $content;
+		}
+
+		$source = (string) $tags->get_attribute( 'src' );
+
+		if ( '' === $source ) {
+			return $content;
+		}
+
+		// The picture repeats the title link beside it, so it is hidden from screen readers and the Tab key.
+		return sprintf(
+			'<figure class="wp-block-post-featured-image %1$s"><a href="%2$s" tabindex="-1" aria-hidden="true"><img src="%3$s" alt="" loading="lazy"/></a></figure>',
+			esc_attr( $class ),
+			esc_url( (string) get_permalink( $post_id ) ),
+			esc_url( $source )
+		);
+	}
+
+	/**
+	 * Show the reading time as "7 min read".
+	 *
+	 * @param string $content The rendered Time to Read block.
+	 *
+	 * @return string Block markup.
+	 */
+	public function reading_time( string $content ): string {
+		return (string) preg_replace_callback(
+			'/>\s*(\d+)\s+minutes?\s*</',
+			/* translators: %s: number of minutes. */
+			static fn ( array $found ): string => '>' . esc_html( sprintf( __( '%s min read', 'aktheme' ), $found[1] ) ) . '<',
+			$content
+		);
+	}
+
+	/**
+	 * Give the post editor the article typography.
+	 *
+	 * @param array<string, mixed>     $settings Editor settings.
+	 * @param \WP_Block_Editor_Context $context  What is being edited.
+	 *
+	 * @return array<string, mixed> Editor settings.
+	 */
+	public function editor_typography( array $settings, \WP_Block_Editor_Context $context ): array {
+		$file = AKTHEME_PATH . '/assets/build/css/editor/article.css';
+
+		if ( 'post' !== ( $context->post->post_type ?? '' ) || ! is_readable( $file ) ) {
+			return $settings;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents, WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown -- Local theme file.
+		$settings['styles'][] = [ 'css' => (string) file_get_contents( $file ) ];
+
+		return $settings;
 	}
 }

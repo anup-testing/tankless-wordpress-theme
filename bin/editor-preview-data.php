@@ -11,7 +11,7 @@ defined( 'WP_CLI' ) || exit;
 
 require_once ABSPATH . 'wp-admin/includes/admin.php';
 
-$page = get_page_by_path( $args[0] ?? '' );
+$page = get_page_by_path( $args[0] ?? '', OBJECT, [ 'page', 'post', 'wp_block' ] );
 
 if ( ! $page ) {
 	WP_CLI::error( 'No such page.' );
@@ -38,6 +38,10 @@ wp_scripts()->do_items( [ 'wp-polyfill', 'wp-blocks', 'wp-block-editor', 'wp-blo
 $scripts = ob_get_clean();
 
 $theme_scripts = [];
+
+if ( wp_script_is( 'tankless-blocks-editor', 'enqueued' ) ) {
+	$theme_scripts[] = wp_scripts()->registered['tankless-blocks-editor']->src;
+}
 
 foreach ( WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $type ) {
 	if ( str_starts_with( $name, 'tankless/' ) ) {

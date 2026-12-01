@@ -38,7 +38,7 @@ class Blocks implements Registrable {
 	/**
 	 * Sub-folders that group blocks: `global` for the ones used on several pages, the rest are named after their page.
 	 */
-	private const GROUPS = [ 'global', 'home', 'homev2', 'installation', 'repair', 'maintenance', 'about' ];
+	private const GROUPS = [ 'global', 'home', 'homev2', 'installation', 'repair', 'maintenance', 'about', 'contact' ];
 
 	/**
 	 * Folder of one built block: inside one of the groups, or at the root of the blocks directory.

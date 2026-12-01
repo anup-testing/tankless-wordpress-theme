@@ -120,7 +120,7 @@ test( 'the phone menu opens and closes', async ( { page } ) => {
 test( 'the quote form is present, protected and validated', async ( {
 	page,
 } ) => {
-	const form = page.locator( 'form.tk-form' );
+	const form = page.locator( 'form.quote-form' );
 
 	await expect( form.locator( 'input[name="tk_nonce"]' ) ).toHaveCount( 1 );
 	await expect( form.locator( 'select[name="service"]' ) ).toHaveValue(

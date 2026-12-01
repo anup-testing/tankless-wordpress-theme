@@ -125,6 +125,20 @@ html[data-theme="light"] body :is(main, :where(.is-root-container)) .hero.hero--
 	max-width: 880px;
 }
 
+// The Contact page: the quote form under the title, in a narrow column.
+.hero--sub .contact-narrow {
+	max-width: 970px;
+
+	h1 {
+		max-width: none;
+	}
+
+	.form-card {
+		margin-top: 2rem;
+		text-align: left;
+	}
+}
+
 .hero--sub.hero--wide-title h1 {
 	max-width: 900px;
 }
