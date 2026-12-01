@@ -105,3 +105,13 @@ test( 'the page does not scroll sideways on a phone', async ( { page } ) => {
 		await page.evaluate( () => document.documentElement.scrollWidth )
 	).toBeLessThanOrEqual( 390 );
 } );
+
+test( 'the header stays dark while the video is behind it', async ( {
+	page,
+} ) => {
+	const header = page.locator( '.tk-header' );
+
+	await expect( header ).toHaveClass( /is-over-video/ );
+	await page.mouse.wheel( 0, 3000 );
+	await expect( header ).not.toHaveClass( /is-over-video/ );
+} );

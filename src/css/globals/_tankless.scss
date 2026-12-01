@@ -917,11 +917,22 @@ html[data-theme="light"] .tk-stats--after .tk-stat small { color: #5d6877; }
 :root :is(.tk-hero, .tk-section--dark) p.tk-eyebrow { color: var(--brand-light); }
 
 /* Header */
-.tk-header { width: min(100% - 1.5rem, 1360px); height: 64px; margin: .75rem auto 0; padding: 0 .625rem 0 1.5rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; background: rgba(14, 18, 24, .42); box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .65); display: flex; align-items: center; color: #fff; pointer-events: auto; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: background var(--t); }
+.tk-header { position: relative; isolation: isolate; width: min(100% - 1.5rem, 1360px); height: 64px; margin: .75rem auto 0; padding: 0 .625rem 0 1.5rem; display: flex; align-items: center; color: var(--ink); pointer-events: auto; }
 
-.tk-header.is-scrolled, .admin-bar .tk-header.is-scrolled { background: rgba(14, 18, 24, .72); }
+/* The glass sits on a pseudo-element, so the phone menu inside the header still covers the whole screen. */
+.tk-header::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--bar-bg-top); border: 1px solid var(--bar-edge); box-shadow: var(--bar-shadow); backdrop-filter: var(--bar-blur); -webkit-backdrop-filter: var(--bar-blur); transition: background var(--t-fast); }
 
-html.has-modal-open .tk-header { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.tk-header.is-scrolled::before { background: var(--bar-bg); }
+
+/* Over the Home video the header stays dark in the light design too. */
+html[data-theme="light"] .tk-header.is-over-video { --ink: #fff; --brand-ink: var(--brand-light); --bar-bg: rgba(14, 18, 24, .72); --bar-bg-top: rgba(14, 18, 24, .42); --menu-bg: rgba(14, 18, 24, .94); --bar-edge: rgba(255, 255, 255, .16); --bar-hover: rgba(255, 255, 255, .12); --bar-shadow: 0 14px 34px -16px rgba(0, 0, 0, .65); }
+
+/* The logo file is white, so it is darkened on light glass. */
+html[data-theme="light"] :is(.tk-header, .tk-footer) .tk-logo img { filter: brightness(0); opacity: .88; }
+
+html[data-theme="light"] .tk-header.is-over-video .tk-logo img { filter: none; opacity: 1; }
+
+html.has-modal-open .tk-header::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 .tk-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; width: 100%; height: 100%; max-width: none; margin: 0; }
 
@@ -929,23 +940,23 @@ html.has-modal-open .tk-header { backdrop-filter: none; -webkit-backdrop-filter:
 
 .tk-logo img { height: 36px; width: auto; }
 
-.tk-nav .wp-block-navigation-item__content { display: inline-flex; align-items: center; height: 44px; padding: 0 1.1rem; border-radius: 999px; color: #fff; font-weight: 500; font-size: .9375rem; line-height: 1.5rem; text-decoration: none; white-space: nowrap; }
+.tk-nav .wp-block-navigation-item__content { display: inline-flex; align-items: center; height: 44px; padding: 0 1.1rem; border-radius: 999px; color: var(--ink); font-weight: 500; font-size: .9375rem; line-height: 1.5rem; text-decoration: none; white-space: nowrap; }
 
-.tk-nav .wp-block-navigation-item__content:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.tk-nav .wp-block-navigation-item__content:hover { color: var(--ink); background: var(--bar-hover); }
 
-.tk-nav [aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .08); box-shadow: none; border-radius: 999px; font-weight: 700; }
+.tk-nav [aria-current="page"] { color: var(--ink); background: var(--bar-hover); box-shadow: none; border-radius: 999px; font-weight: 700; }
 
-.tk-nav .wp-block-navigation-item:last-child .wp-block-navigation-item__content { margin-left: .5rem; padding-inline: 1.5rem; background: var(--brand); color: #000; font-weight: 700; }
+.tk-nav .wp-block-navigation-item:last-child .wp-block-navigation-item__content { margin-left: .5rem; padding-inline: 1.5rem; background: var(--brand); color: var(--on-brand); font-weight: 700; }
 
 .tk-nav .wp-block-navigation-item:last-child .wp-block-navigation-item__content:hover { background: var(--brand-light); }
 
 .tk-header-cta.tk-header-cta { flex: none; margin: 0; }
 
-.tk-nav .wp-block-navigation__responsive-container.is-menu-open { background: #000; color: #fff; padding: 1.5rem; }
+.tk-nav .wp-block-navigation__responsive-container.is-menu-open { padding: 1.5rem; }
 
 .tk-nav .is-menu-open .wp-block-navigation__responsive-container-content, .tk-nav .is-menu-open .wp-block-navigation__container { flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: .5rem; }
 
-.tk-nav .is-menu-open .wp-block-navigation-item__content { font-size: 1.375rem; line-height: 2rem; }
+.tk-nav .is-menu-open .wp-block-navigation-item__content { height: 48px; padding-inline: 1.5rem; font-size: 1.375rem; line-height: 2rem; }
 
 @media (max-width: 1100px) {
 
@@ -1389,15 +1400,17 @@ html[data-theme="light"] .tk-form-card { --ink: #fff; }
  .tk-form-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Footer */
-.tk-footer { background: #000; color: #a0a0a0; padding: 5rem 0 2rem; font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.tk-footer { padding: clamp(2rem, 1rem + 3vw, 4rem) 0 1.5rem; color: var(--body); font-size: var(--fs-sm); line-height: var(--lh-sm); background: radial-gradient(40rem 18rem at 10% 90%, rgba(30, 155, 232, .3), transparent 70%), radial-gradient(38rem 16rem at 90% 72%, rgba(124, 200, 245, .24), transparent 70%), var(--footer-base); }
+
+.tk-footer > .tk-container.tk-container { width: min(100% - 1.5rem, 1360px); max-width: none; margin-inline: auto; padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem); border-radius: 32px; background: var(--bar-bg-top); border: 1px solid var(--bar-edge); box-shadow: var(--bar-shadow); backdrop-filter: var(--bar-blur); -webkit-backdrop-filter: var(--bar-blur); box-sizing: border-box; }
 
 .tk-footer a { color: inherit; text-decoration: none; }
 
-.tk-footer a:hover { color: #fff; }
+.tk-footer a:hover { color: var(--brand-ink); }
 
-.tk-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.tk-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
 
-.tk-footer h2.tk-footer-h { color: #fff; font-size: 1rem; line-height: 1.5rem; margin: 0 0 1.1rem; }
+.tk-footer h2.tk-footer-h { color: var(--ink); font-size: 1rem; line-height: 1.5rem; margin: 0 0 1.1rem; }
 
 .tk-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
 
@@ -1413,9 +1426,11 @@ html[data-theme="light"] .tk-form-card { --ink: #fff; }
 
 .tk-footer-end ul { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 
-.tk-theme-toggle { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .85rem .45rem .5rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .05); color: #d6d6d6; font-size: var(--fs-xs); cursor: pointer; }
+.tk-theme-toggle { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .85rem .45rem .5rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bar-hover); color: var(--ink); font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: 500; cursor: pointer; }
 
-.tk-tt-track { position: relative; width: 38px; height: 22px; border-radius: 999px; background: #2d3643; }
+.tk-theme-toggle:hover { border-color: var(--brand); }
+
+.tk-tt-track { position: relative; width: 38px; height: 22px; border-radius: 999px; background: #5d6877; }
 
 .tk-tt-thumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform var(--t-fast) var(--ease); }
 
@@ -1441,11 +1456,11 @@ html[data-theme="light"] .tk-tt-thumb { transform: translateX(16px); }
 
   .tk-footer-grid { grid-template-columns: 1fr; }
 
-  .tk-mobile-cta { display: flex; position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 95; padding: .5rem; border-radius: var(--radius); background: #000; visibility: hidden; }
+  .tk-mobile-cta { display: flex; position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 95; padding: .5rem; border-radius: 999px; background: var(--bar-bg); border: 1px solid var(--bar-edge); box-shadow: var(--bar-shadow); backdrop-filter: var(--bar-blur); -webkit-backdrop-filter: var(--bar-blur); visibility: hidden; }
 
   .tk-mobile-cta.is-shown { visibility: visible; }
 
-  .tk-mobile-cta a { flex: 1; color: #000; }
+  .tk-mobile-cta a { flex: 1; border-radius: 999px; color: var(--on-brand); }
 
   .tk-to-top { bottom: 5.5rem; }
 }
@@ -1503,7 +1518,7 @@ html[data-theme="light"] .tk-tt-thumb { transform: translateX(16px); }
 /* Phones */
 @media (max-width: 960px) {
 
-  .tk-header .tk-nav .wp-block-navigation__responsive-container-open { width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; background: transparent; color: #fff; }
+  .tk-header .tk-nav .wp-block-navigation__responsive-container-open { width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; background: transparent; color: var(--ink); }
 }
 
 @media (max-width: 640px) {
@@ -1522,7 +1537,7 @@ html[data-theme="light"] .tk-tt-thumb { transform: translateX(16px); }
 
 .tk-btn.tk-btn--arrow.wp-block-button .wp-block-button__link::after { content: "\2192"; position: static; inset: auto; width: auto; height: auto; background: none; opacity: 1; transform: none; }
 
-.tk-header .tk-header-inner .tk-nav.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open { background: #000; color: #fff; }
+.tk-header .tk-header-inner .tk-nav.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open { background: var(--menu-bg); color: var(--ink); backdrop-filter: var(--bar-blur); -webkit-backdrop-filter: var(--bar-blur); }
 
 /* Icons */
 :root { --tk-i-check: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231ea7ff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22/%3E%3C/svg%3E); --tk-i-tick: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012l5%205L20%207%22/%3E%3C/svg%3E); --tk-i-cross: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%206l12%2012M18%206L6%2018%22/%3E%3C/svg%3E); }
@@ -1595,8 +1610,6 @@ html[data-theme="light"] .tk-tt-thumb { transform: translateX(16px); }
 html:not([data-theme="light"]) :is(.tk-section--white, .tk-section--alt):has(+ .tk-cta) { background: #1b1b1b; }
 
 .tk-cta .tk-form-card { border: 1px solid #2a2f38; }
-
-.tk-footer { background: #000; border-top: 1px solid #2a2f38; }
 
 /* Contact Us page */
 .tk-contact-narrow.tk-contact-narrow { max-width: 970px; }

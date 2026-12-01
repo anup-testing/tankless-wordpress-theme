@@ -1,4 +1,6 @@
 // Loaded on every page: WordPress markup, then the header, footer and shared parts.
+// The glass of the header and footer, shared with the section blocks.
+@use "../../blocks-shared/design/bar";
 @use "../globals/wordpress";
 @use "../globals/tankless";
 @use "../globals/buttons";

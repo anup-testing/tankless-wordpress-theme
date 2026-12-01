@@ -22,9 +22,17 @@
 		const header = $( '.tk-header' );
 		const toTop = $( '.tk-to-top' );
 		const bar = $( '.tk-mobile-cta' );
+		const video = $( '.vhero' );
 		const update = () => {
 			const y = window.scrollY;
 			header?.classList.toggle( 'is-scrolled', y > 30 );
+			// The header stays dark while the Home video is behind it.
+			header?.classList.toggle(
+				'is-over-video',
+				!! video &&
+					video.getBoundingClientRect().bottom >
+						header.offsetHeight + 12
+			);
 			toTop?.classList.toggle( 'is-shown', y > 700 );
 			bar?.classList.toggle( 'is-shown', y > 500 );
 		};
