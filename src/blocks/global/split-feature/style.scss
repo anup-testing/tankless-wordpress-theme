@@ -73,3 +73,58 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .x-list li {
 .split-section .check-list > li {
 	margin-bottom: 1em;
 }
+
+.q-list {
+	counter-reset: q;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem 2rem;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.q-list li {
+	counter-increment: q;
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	padding: 1.1rem 0;
+	border-bottom: 1px solid rgba(255, 255, 255, .1);
+	color: #d6d6d6;
+	font-weight: 500;
+}
+
+.q-list li::before {
+	content: counter(q, decimal-leading-zero);
+	font-family: var(--font-head);
+	font-weight: 700;
+	color: var(--brand-light);
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+	min-width: 2ch;
+}
+
+@media (max-width: 640px) {
+
+	.q-list {
+		grid-template-columns: 1fr;
+	}
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .q-list li {
+	color: var(--body);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .q-list li {
+	border-color: var(--line);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .q-list li::before {
+	color: var(--brand-ink);
+}
+
+.split-section .q-list > li {
+	margin: 0;
+	padding-bottom: calc(1.1rem + 1em);
+}

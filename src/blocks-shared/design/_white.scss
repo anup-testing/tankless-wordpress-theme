@@ -57,7 +57,6 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .accent-text {
 html[data-theme="light"] :is(main, :where(.is-root-container)) .hero-lead,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .section--dark .section-head p,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band p,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .q-list li,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .hero-trust div,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .pin b,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .video-points div {
@@ -70,13 +69,8 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .gauge-value smal
 	color: var(--muted);
 }
 
-html[data-theme="light"] :is(main, :where(.is-root-container)) .hero-trust,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .q-list li {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .hero-trust {
 	border-color: var(--line);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .q-list li::before {
-	color: var(--brand-ink);
 }
 
 html[data-theme="light"] :is(main, :where(.is-root-container)) .btn--ghost:where(:not(.wp-block-button)),
@@ -152,68 +146,8 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .hero-product .me
 	border-color: var(--line);
 }
 
-html[data-theme="light"] :is(main, :where(.is-root-container)) .cause-list li {
-	color: var(--brand-ink);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .warning-card {
-	background: #fff;
-	color: var(--body);
-	border: 1px solid var(--line);
-	border-left: 4px solid var(--brand);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .warning-card .icon-tile {
-	background: rgba(30, 155, 232, .12);
-	color: var(--brand-ink);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card {
-	background: #fff;
-	border-color: var(--line);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card--replace {
-	--tone: #17212b;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card--repair {
-	--tone: var(--brand);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card h3 small,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card h3 .versus-sense,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-list {
-	color: var(--ink);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card--repair h3 strong {
-	color: var(--brand-ink);
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-icon {
-	box-shadow: none;
-	background: #fff;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card--replace .versus-list li::before {
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card--replace .versus-btn {
-	--btn-bg: #17212b;
-	--btn-fg: #fff;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card--repair .versus-btn {
-	--btn-bg: var(--brand);
-	--btn-fg: #04121c;
-	background-image: none;
-}
-
 html[data-theme="light"] :is(main, :where(.is-root-container)) .hardness-kicker,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .eyebrow,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-kicker {
+html[data-theme="light"] :is(main, :where(.is-root-container)) .eyebrow {
 	color: var(--brand-ink);
 }
 

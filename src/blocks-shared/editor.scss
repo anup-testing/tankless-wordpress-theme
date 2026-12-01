@@ -15,3 +15,19 @@ body.editor-styles-wrapper .section .steps .step.step::before {
 	border-color: var(--brand) !important;
 	color: #04121c !important;
 }
+
+// The symptom panels are stacked in the editor.
+.editor-styles-wrapper .symptom-panels > .tab-panel + .tab-panel {
+	margin-top: 1rem;
+}
+
+// The editor puts a resize handle inside a Spacer, which would push a CSS icon off centre.
+.editor-styles-wrapper .wp-block-spacer.has-icon > *,
+.editor-styles-wrapper .wp-block-spacer.has-icon::before {
+	position: absolute !important;
+}
+
+// The editor keeps the spaces between the three lines of these headings, which would add empty lines.
+.editor-styles-wrapper .versus-head h3 {
+	white-space: normal !important;
+}

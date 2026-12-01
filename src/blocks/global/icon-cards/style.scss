@@ -1,0 +1,43 @@
+.check-card {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+}
+
+.check-card .icon-tile {
+	margin: 0;
+	flex: none;
+}
+
+.warning-card {
+	background: #2a1608;
+	border-color: transparent;
+	color: #f3d6bf;
+}
+
+.warning-card h3 {
+	color: #fff;
+}
+
+.warning-card .icon-tile {
+	background: rgba(232, 163, 23, .2);
+	color: var(--warning);
+}
+
+// In the light design the warning card keeps the glass surface of the other cards.
+html[data-theme="light"] :is(main, :where(.is-root-container)) .warning-card {
+	color: var(--body);
+}
+
+html[data-theme="light"] :is(main, :where(.is-root-container)) .warning-card .icon-tile {
+	background: rgba(30, 155, 232, .12);
+	color: var(--brand-ink);
+}
+
+.check-card > .wp-block-spacer {
+	margin-block: 0;
+}
+
+.grid + .warning-card {
+	margin-top: 1.5rem;
+}

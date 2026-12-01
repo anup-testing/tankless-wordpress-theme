@@ -124,3 +124,7 @@ html[data-theme="light"] body :is(main, :where(.is-root-container)) .hero.hero--
 .hero--sub h1 {
 	max-width: 880px;
 }
+
+.hero--sub.hero--wide-title h1 {
+	max-width: 900px;
+}

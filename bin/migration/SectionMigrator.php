@@ -75,9 +75,13 @@ final class SectionMigrator {
 
 	private function converter( DOMElement $section ): ?string {
 		$rules = [
-			'sub_hero'      => $this->has( $section, '.' ) && $this->is( $section, 'hero--sub' ) && ! $this->is( $section, 'about-hero' ),
+			'sub_hero'      => $this->is( $section, 'hero--sub' ) && ! $this->is( $section, 'about-hero' ),
 			'process'       => (bool) $this->find( 'steps', $section ),
-			'home_setups'   => (bool) $this->xpath->query( './/*[@data-tabs]', $section )->length && (bool) $this->find( 'tab-panel', $section ) && ! $this->find( 'symptoms', $section ),
+			'symptoms'      => (bool) $this->find( 'symptoms', $section ),
+			'icon_cards'    => (bool) $this->find( 'check-card', $section ),
+			'versus'        => (bool) $this->find( 'versus-grid', $section ),
+			'services'      => (bool) $this->find( 'card-media', $section ),
+			'home_setups'   => (bool) $this->xpath->query( './/*[@data-tabs]', $section )->length && (bool) $this->find( 'tab-panel', $section ),
 			'testimonials'  => (bool) $this->find( 'testimonials', $section ),
 			'faq'           => (bool) $this->find( 'faq-list', $section ),
 			'split_feature' => (bool) $this->find( 'split', $section ) && ! $this->find( 'about-two', $section ),
@@ -89,23 +93,23 @@ final class SectionMigrator {
 	/* ---------- Sections ---------- */
 
 	private function sub_hero( DOMElement $section ): string {
-		$copy   = [];
-		$crumbs = $this->find( 'breadcrumb', $section );
+		$grid  = $this->find( 'hero-grid', $section );
+		$copy  = [];
+		$title = '';
 
-		if ( $crumbs ) {
-			$copy[] = Markup::group( 'breadcrumb', [ Markup::paragraph( $this->inner( $this->one( './/p', $crumbs ) ) ) ] );
-		}
-
-		$copy[] = Markup::heading( 1, $this->inner( $this->one( './/h1', $section ) ) );
-
-		foreach ( $this->all( 'hero-lead', $section ) as $lead ) {
-			$copy[] = Markup::paragraph( $this->inner( $lead ), 'hero-lead' );
-		}
-
-		$links = iterator_to_array( $this->xpath->query( './/div[contains(concat(" ", @class, " "), " wp-block-button ")]/a', $section ) );
-
-		if ( $links ) {
-			$copy[] = Markup::buttons( array_map( [ $this, 'button' ], $links ) );
+		foreach ( $this->elements( $this->elements( $grid )[0] ) as $child ) {
+			if ( $this->is( $child, 'breadcrumb' ) ) {
+				$copy[] = Markup::group( 'breadcrumb', [ Markup::paragraph( $this->inner( $this->one( './/p', $child ) ) ) ] );
+			} elseif ( 'h1' === $child->tagName ) {
+				$copy[] = Markup::heading( 1, $this->inner( $child ) );
+				$title  = $child->getAttribute( 'class' ) . ' ' . $child->getAttribute( 'style' );
+				$title .= ' ' . implode( ' ', array_map( [ $this, 'decode' ], explode( ' ', $child->getAttribute( 'class' ) ) ) );
+			} elseif ( 'p' === $child->tagName ) {
+				$copy[] = Markup::paragraph( $this->inner( $child ), $this->is( $child, 'hero-lead' ) ? 'hero-lead' : '' );
+			} elseif ( $this->is( $child, 'wp-block-buttons' ) ) {
+				$links  = iterator_to_array( $this->xpath->query( './div/a', $child ), false );
+				$copy[] = Markup::buttons( array_map( [ $this, 'button' ], $links ) );
+			}
 		}
 
 		$children = [ Markup::group( '', $copy ) ];
@@ -115,7 +119,13 @@ final class SectionMigrator {
 			$children[] = $this->image( $unit, 'hero-unit' );
 		}
 
-		return Markup::section( 'sub-hero', 'hero hero--sub', '', $section->getAttribute( 'id' ), [ Markup::group( 'container hero-grid', $children ) ] );
+		return Markup::section(
+			'sub-hero',
+			'hero hero--sub',
+			str_contains( $title, 'max-width:900px' ) ? 'hero--wide-title' : '',
+			$section->getAttribute( 'id' ),
+			[ Markup::group( 'container hero-grid', $children ) ]
+		);
 	}
 
 	private function process( DOMElement $section ): string {
@@ -135,11 +145,162 @@ final class SectionMigrator {
 		$variant  = str_contains( $list->getAttribute( 'class' ), 'steps--4' ) ? ' steps--4' : '';
 		$children = [ $this->section_head( $section ), Markup::group( 'steps' . $variant, $steps ) ];
 
+		$strip = $this->find( 'image-strip', $section );
+
+		if ( $strip ) {
+			$images = array_map(
+				fn ( DOMElement $figure ) => $this->image( $figure, $this->join( 'photo-frame', $this->reveal( $figure ) ) ),
+				$this->elements( $strip )
+			);
+
+			$children[] = Markup::group( 'grid grid-2 image-strip', $images );
+		}
+
 		foreach ( $this->xpath->query( './/a[contains(@class, "btn")]', $section ) as $link ) {
 			$children[] = Markup::buttons( [ $this->button( $link ) ], 'btn-row btn-compact' );
 		}
 
 		return Markup::section( 'process', 'section process-section', $this->variants( $section ), $section->getAttribute( 'id' ), [ Markup::group( 'container', $children ) ] );
+	}
+
+	private function symptoms( DOMElement $section ): string {
+		$panels = [];
+
+		foreach ( $this->all( 'symptom-panel', $section ) as $panel ) {
+			$content = [];
+
+			foreach ( $this->elements( $panel ) as $child ) {
+				if ( 'h3' === $child->tagName ) {
+					$content[] = Markup::heading( 3, $this->inner( $child ) );
+				} elseif ( 'p' === $child->tagName ) {
+					$content[] = Markup::paragraph( $this->inner( $child ) );
+				} elseif ( 'ul' === $child->tagName ) {
+					$content[] = Markup::list( $this->items( $child ), 'cause-list' );
+				} elseif ( 'a' === $child->tagName ) {
+					$content[] = Markup::buttons( [ $this->button( $child ) ], 'btn-row btn-compact' );
+				}
+			}
+
+			$panels[] = Markup::group( 'card symptom-panel tab-panel', $content );
+		}
+
+		return Markup::section(
+			'symptoms',
+			'section symptoms-section',
+			$this->variants( $section ),
+			$section->getAttribute( 'id' ),
+			[ Markup::group( 'container', [ $this->section_head( $section ), Markup::group( 'symptoms reveal', [ Markup::group( 'symptom-panels', $panels ) ] ) ] ) ]
+		);
+	}
+
+	private function icon_cards( DOMElement $section ): string {
+		$icons = [
+			'M13 2 3 14h'  => 'power',
+			'M9 8h6M9 12'  => 'breaker',
+			'M12 2c3 4.5'  => 'gas',
+			'M8 21h8'      => 'display',
+			'M3 12h18M3'   => 'intake',
+			'M10.3 3.9 1'  => 'warning',
+		];
+		$card = function ( DOMElement $element ) use ( $icons ): string {
+			$tile   = $this->find( 'icon-tile', $element );
+			$named  = $this->xpath->query( './/*[@data-icon]', $tile )->item( 0 );
+			$icon   = $named instanceof DOMElement ? $named->getAttribute( 'data-icon' ) : '';
+			$markup = $this->document->saveHTML( $tile );
+
+			foreach ( $icons as $path => $name ) {
+				$icon = '' === $icon && str_contains( $markup, $path ) ? $name : $icon;
+			}
+
+			if ( '' === $icon ) {
+				throw new \RuntimeException( 'Unknown card icon.' );
+			}
+
+			$delays = [ '.05' => 'reveal--delay-1', '.1' => 'reveal--delay-2' ];
+			$delay  = $delays[ $this->data( $element, 'data-delay' ) ?? '' ] ?? '';
+			$class  = $this->join( 'card', $this->is( $element, 'warning-card' ) ? 'warning-card' : '', 'check-card', $this->reveal( $element ), $delay );
+
+			return Markup::group( $class, [ Markup::icon( $icon ), Markup::group( '', $this->column( $this->elements( $element )[1] ) ) ] );
+		};
+
+		$grid     = $this->find( 'grid', $section );
+		$children = [ $this->section_head( $section ), Markup::group( 'grid grid-3', array_map( $card, $this->elements( $grid ) ) ) ];
+		$warning  = $this->find( 'warning-card', $section );
+
+		if ( $warning ) {
+			$children[] = $card( $warning );
+		}
+
+		return Markup::section( 'icon-cards', 'section icon-cards-section', $this->variants( $section ), $section->getAttribute( 'id' ), [ Markup::group( 'container', $children ) ] );
+	}
+
+	private function versus( DOMElement $section ): string {
+		$columns = [];
+
+		foreach ( $this->elements( $this->find( 'versus-grid', $section ) ) as $child ) {
+			if ( 'figure' === $child->tagName ) {
+				$columns[] = $this->image( $child, $this->join( 'versus-unit', $this->reveal( $child ) ) );
+				continue;
+			}
+
+			$content = [];
+
+			foreach ( $this->elements( $child ) as $part ) {
+				if ( $this->is( $part, 'versus-head' ) ) {
+					$icon      = $this->one( './/*[@data-icon]', $part )->getAttribute( 'data-icon' );
+					$content[] = Markup::group(
+						'versus-head',
+						[ Markup::icon( $icon, 'versus-icon' ), Markup::heading( 3, $this->inner( $this->one( './/h3', $part ) ) ) ]
+					);
+				} elseif ( 'ul' === $part->tagName ) {
+					$content[] = Markup::list( $this->items( $part ), 'versus-list' );
+				} else {
+					$link      = $this->xpath->query( './a', $part )->item( 0 );
+					$content[] = $link
+						? Markup::buttons( [ $this->button( $link, 'versus-btn' ) ], 'btn-compact' )
+						: Markup::paragraph( $this->inner( $part ) );
+				}
+			}
+
+			preg_match( '/versus-card--[a-z]+/', $child->getAttribute( 'class' ), $tone );
+			$columns[] = Markup::group( $this->join( 'versus-card', $tone[0] ?? '', $this->reveal( $child ) ), $content );
+		}
+
+		return Markup::section(
+			'replace-vs-repair',
+			'section versus',
+			$this->variants( $section ),
+			$section->getAttribute( 'id' ),
+			[ Markup::group( 'container', [ $this->section_head( $section ), Markup::group( 'versus-grid', $columns ) ] ) ]
+		);
+	}
+
+	private function services( DOMElement $section ): string {
+		$cards = [];
+
+		foreach ( $this->elements( $this->find( 'grid', $section ) ) as $card ) {
+			$content = [];
+
+			foreach ( $this->elements( $card ) as $part ) {
+				if ( $this->is( $part, 'card-media' ) ) {
+					$content[] = Markup::group( 'card-media', [ $this->image( $this->one( './/figure', $part ), '' ) ] );
+				} elseif ( 'h3' === $part->tagName ) {
+					$content[] = Markup::heading( 3, $this->inner( $part ) );
+				} elseif ( 'p' === $part->tagName ) {
+					$content[] = Markup::paragraph( trim( preg_replace( '/\s*<span data-icon="arrow">\s*<\/span>/', '', $this->inner( $part ) ) ) );
+				}
+			}
+
+			$cards[] = Markup::group( $this->join( 'card', $this->reveal( $card ) ), $content );
+		}
+
+		return Markup::section(
+			'services',
+			'section services-section',
+			$this->variants( $section ),
+			$section->getAttribute( 'id' ),
+			[ Markup::group( 'container', [ $this->section_head( $section ), Markup::group( 'grid grid-2', $cards ) ] ) ]
+		);
 	}
 
 	private function home_setups( DOMElement $section ): string {
@@ -252,8 +413,9 @@ final class SectionMigrator {
 		foreach ( $this->elements( $split ) as $child ) {
 			if ( 'figure' === $child->tagName ) {
 				$columns[] = $this->image( $child, $this->join( $this->is( $child, 'photo-frame' ) ? 'photo-frame' : 'media-frame', $this->reveal( $child ) ) );
-			} elseif ( 'ul' === $child->tagName ) {
-				$columns[] = Markup::list( $this->items( $child ), $this->join( 'x-list', $this->reveal( $child ) ) );
+			} elseif ( in_array( $child->tagName, [ 'ul', 'ol' ], true ) ) {
+				$kind      = $this->is( $child, 'q-list' ) ? 'q-list' : 'x-list';
+				$columns[] = Markup::list( $this->items( $child ), $this->join( $kind, $this->reveal( $child ) ), 'ol' === $child->tagName );
 			} else {
 				$columns[] = Markup::group( $this->reveal( $child ), $this->column( $child ) );
 			}
@@ -318,7 +480,7 @@ final class SectionMigrator {
 		return $items;
 	}
 
-	private function button( DOMElement $link ): array {
+	private function button( DOMElement $link, string $extra = '' ): array {
 		$wrapper = $link->parentNode instanceof DOMElement ? $link->parentNode->getAttribute( 'class' ) : '';
 		preg_match_all( '/\bbtn(?:--[a-z]+)?(?![\w-])/', $link->getAttribute( 'class' ) . ' ' . $wrapper, $classes );
 		$classes = array_unique( $classes[0] ?: [ 'btn', 'btn--primary' ] );
@@ -329,7 +491,7 @@ final class SectionMigrator {
 			$text      = preg_replace( '/\s*<span data-icon="arrow">\s*<\/span>/', '', $text );
 		}
 
-		return [ 'href' => $link->getAttribute( 'href' ), 'text' => trim( $text ), 'class' => implode( ' ', $classes ) ];
+		return [ 'href' => $link->getAttribute( 'href' ), 'text' => trim( $text ), 'class' => $this->join( implode( ' ', $classes ), $extra ) ];
 	}
 
 	private function image( DOMElement $figure, string $class ): string {
@@ -345,29 +507,43 @@ final class SectionMigrator {
 		return implode( ' ', $found[0] );
 	}
 
-	/** The `reveal` classes that replace the `data-reveal` attribute the importer hid in a class. */
+	/** The `reveal` classes that replace the `data-reveal` attribute. */
 	private function reveal( ?DOMElement $element ): string {
-		if ( ! $element ) {
-			return '';
-		}
-
-		$value = $element->hasAttribute( 'data-reveal' ) ? $element->getAttribute( 'data-reveal' ) : null;
-
-		foreach ( explode( ' ', $element->getAttribute( 'class' ) ) as $class ) {
-			if ( str_starts_with( $class, 'tkmeta-' ) ) {
-				$decoded = (string) base64_decode( strtr( substr( $class, 7 ), '-_', '+/' ) );
-
-				if ( str_starts_with( $decoded, "data-reveal\0" ) ) {
-					$value = substr( $decoded, 12 );
-				}
-			}
-		}
+		$value = $element ? $this->data( $element, 'data-reveal' ) : null;
 
 		if ( null === $value ) {
 			return '';
 		}
 
 		return '' === $value ? 'reveal' : "reveal reveal--$value";
+	}
+
+	/** An attribute of the old markup: set on the element, or hidden in one of its `tkmeta-*` classes. */
+	private function data( DOMElement $element, string $name ): ?string {
+		if ( $element->hasAttribute( $name ) ) {
+			return $element->getAttribute( $name );
+		}
+
+		foreach ( explode( ' ', $element->getAttribute( 'class' ) ) as $class ) {
+			$decoded = $this->decode( $class );
+
+			if ( str_starts_with( $decoded, "$name=" ) ) {
+				return substr( $decoded, strlen( $name ) + 1 );
+			}
+		}
+
+		return null;
+	}
+
+	/** A `tkmeta-*` class as `name=value`; an empty string for any other class. */
+	private function decode( string $class ): string {
+		if ( ! str_starts_with( $class, 'tkmeta-' ) ) {
+			return '';
+		}
+
+		$decoded = (string) base64_decode( strtr( substr( $class, 7 ), '-_', '+/' ) );
+
+		return str_replace( "\0", '=', $decoded );
 	}
 
 	/* ---------- DOM ---------- */

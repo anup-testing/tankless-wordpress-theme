@@ -118,8 +118,7 @@ video {
 	.split,
 	.hero-grid,
 	.contact-grid,
-	.calc,
-	.symptoms {
+	.calc {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -143,10 +142,6 @@ video {
 		line-height: 1.25rem;
 		max-width: 100%;
 		padding: .9rem 1.25rem;
-	}
-
-	.card-media {
-		margin: -1.5rem -1.5rem 1.25rem !important;
 	}
 
 	.stats--after .stat {
@@ -235,14 +230,6 @@ video {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-}
-
-.service-card .card-media {
-	aspect-ratio: 3 / 2;
-}
-
-.service-card .card-media img {
-	object-position: center;
 }
 
 .feature-tiles,
@@ -514,199 +501,6 @@ video {
 	.about-actions::before,
 	.about-actions::after {
 		content: none;
-	}
-}
-
-.versus {
-	border-bottom: 1px solid var(--line);
-}
-
-.versus h2 em {
-	font-style: italic;
-}
-
-.versus-kicker {
-	display: block;
-	margin-bottom: 1rem;
-	font-size: var(--fs-sm);
-	line-height: var(--lh-sm);
-	font-weight: 700;
-	letter-spacing: .18em;
-	text-transform: uppercase;
-	color: var(--brand);
-}
-
-.versus-grid {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1fr);
-	gap: clamp(1.25rem, 3vw, 2.5rem);
-	align-items: center;
-}
-
-.versus-card {
-	--tone: var(--brand);
-	display: flex;
-	flex-direction: column;
-	align-self: stretch;
-	padding: 2rem;
-	border: 1px solid rgba(255, 255, 255, .45);
-	border-radius: var(--radius-lg);
-}
-
-.versus-card--replace {
-	--tone: #f47a20;
-}
-
-.versus-head {
-	display: flex;
-	align-items: center;
-	gap: 1.1rem;
-	margin-bottom: 1.5rem;
-}
-
-.versus-icon {
-	flex: none;
-	width: 56px;
-	height: 56px;
-	border-radius: 50%;
-	display: grid;
-	place-items: center;
-	color: var(--tone);
-	border: 2px solid var(--tone);
-	background: rgba(255, 255, 255, .04);
-	box-shadow: 0 0 18px -4px var(--tone);
-}
-
-.versus-icon svg {
-	width: 26px;
-	height: 26px;
-}
-
-.versus-card h3 {
-	margin: 0;
-	line-height: 1.2;
-}
-
-.versus-card h3 small,
-.versus-card h3 strong {
-	display: block;
-}
-
-.versus-card h3 small {
-	font-family: var(--font-body);
-	font-size: var(--fs-sm);
-	line-height: var(--lh-sm);
-	font-weight: 500;
-	color: #e4e4e4;
-}
-
-.versus-card h3 .versus-sense {
-	font-weight: 700;
-	color: #fff;
-}
-
-.versus-card h3 strong {
-	font-size: 2.25rem;
-	line-height: 2.75rem;
-	color: var(--tone);
-}
-
-.versus-card p {
-	font-size: var(--fs-sm);
-	line-height: var(--lh-sm);
-}
-
-.versus-list {
-	list-style: none;
-	margin: .5rem 0 0;
-	padding: 0 0 1.5rem;
-	display: grid;
-	gap: .75rem;
-	border-bottom: 1px solid var(--line);
-	font-size: var(--fs-sm);
-	line-height: var(--lh-sm);
-	color: #fff;
-}
-
-.versus-list li {
-	display: flex;
-	gap: .75rem;
-	align-items: flex-start;
-}
-
-.versus-list li::before {
-	content: "";
-	flex: 0 0 20px;
-	height: 20px;
-	margin-top: 2px;
-	border-radius: 50%;
-	background: var(--tone) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat;
-}
-
-.versus-btn {
-	margin-top: auto;
-	justify-content: center;
-	width: 100%;
-	--btn-fg: #fff;
-	--btn-bg: #f47a20;
-}
-
-.versus-list + .versus-btn {
-	margin-top: 1.5rem;
-}
-
-.versus-card--repair .versus-btn {
-	background-image: linear-gradient(90deg, #1565ff, #12b1f5);
-}
-
-.versus-btn:hover {
-	filter: brightness(1.08);
-}
-
-.versus-unit {
-	margin: 0;
-	justify-self: center;
-}
-
-.versus-unit img {
-	display: block;
-	width: 100%;
-	max-width: 288px;
-	height: auto;
-}
-
-@media (max-width: 960px) {
-
-	.versus-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.versus-unit {
-		grid-column: 1 / -1;
-		order: -1;
-	}
-
-	.versus-unit img {
-		max-width: 200px;
-	}
-}
-
-@media (max-width: 640px) {
-
-	.versus-grid {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.versus-card {
-		padding: 1.5rem;
-	}
-}
-
-@media (max-width: 1100px) {
-
-	.versus-card h3 strong {
-		font-size: 1.75rem;
-		line-height: 2.25rem;
 	}
 }
 
@@ -1015,7 +809,6 @@ button {
 }
 
 .eyebrow,
-.versus-kicker,
 .hardness-kicker {
 	font-family: var(--font-sans);
 	font-size: var(--fs-xs);
@@ -1023,13 +816,6 @@ button {
 	font-weight: 700;
 	letter-spacing: .16em;
 	text-transform: uppercase;
-}
-
-.versus-btn {
-	white-space: normal;
-	text-align: center;
-	line-height: 1.25rem;
-	padding: .875rem 1rem;
 }
 
 @media (max-width: 480px) {

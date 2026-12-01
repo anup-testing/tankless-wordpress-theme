@@ -1,0 +1,83 @@
+.service-card {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	overflow: hidden;
+}
+
+.service-card .check-list {
+	margin: 1rem 0 1.75rem;
+	font-size: var(--fs-sm);
+	line-height: var(--lh-sm);
+}
+
+.service-card .link-arrow {
+	margin-top: auto;
+}
+
+.badge-top {
+	position: absolute;
+	top: 1.25rem;
+	right: 1.25rem;
+	font-size: var(--fs-xs);
+	line-height: var(--lh-xs);
+	font-weight: 700;
+	padding: .3rem .65rem;
+	border-radius: var(--radius-sm);
+	background: rgba(255, 162, 74, .16);
+	color: var(--brand-light);
+}
+
+.card-media {
+	position: relative;
+	margin: -2rem -2rem 1.5rem;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: radial-gradient(circle at 50% 40%, #fff, #e4edf4);
+}
+
+.card-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 30%;
+	transition: transform .9s var(--ease);
+}
+
+.card-media--contain img {
+	object-fit: contain;
+	object-position: center;
+	padding: 4%;
+}
+
+.service-card .badge-top {
+	z-index: 2;
+	background: rgba(0, 0, 0,.75);
+}
+
+@media (max-width: 640px) {
+
+	.card-media {
+		margin: -1.5rem -1.5rem 1.25rem;
+	}
+
+	.card-media {
+		margin: -1.5rem -1.5rem 1.25rem !important;
+	}
+}
+
+.service-card .card-media {
+	aspect-ratio: 3 / 2;
+}
+
+.service-card .card-media img {
+	object-position: center;
+}
+
+.card-media {
+	position: relative;
+}
+
+.card-media {
+	border-radius: var(--radius);
+}

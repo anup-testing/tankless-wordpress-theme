@@ -14,3 +14,27 @@
 .btn--arrow > .wp-block-button__link:hover::after {
 	transform: translateX(3px);
 }
+
+// The arrow after a text link.
+.link-arrow::after {
+	content: "";
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background: currentcolor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--t-fast);
+}
+
+.link-arrow:hover::after {
+	transform: translateX(4px);
+}
+
+// Cards that fade in one after the other.
+.reveal--delay-1 {
+	transition-delay: .05s;
+}
+
+.reveal--delay-2 {
+	transition-delay: .1s;
+}

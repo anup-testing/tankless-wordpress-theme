@@ -86,11 +86,9 @@ html[data-theme="light"] body :is(main, :where(.is-root-container)) .hero {
 html[data-theme="light"] :is(main, :where(.is-root-container)) .card,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .about-mission,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .stats--after .stats-inner,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .cta-band,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .calc,
-html[data-theme="light"] :is(main, :where(.is-root-container)) .symptom-btn,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info a,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .contact-info div,
 html[data-theme="light"] :is(main, :where(.is-root-container)) .feature-tiles li,
@@ -166,19 +164,8 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .calc-result {
 	background: rgba(30, 155, 232, .10);
 }
 
-html[data-theme="light"] :is(main, :where(.is-root-container)) .symptom-btn[aria-selected="true"] {
-	background: var(--brand);
-	border-color: var(--brand);
-	color: #fff;
-}
-
-html[data-theme="light"] :is(main, :where(.is-root-container)) .symptom-btn[aria-selected="true"] svg {
-	color: #fff;
-}
-
 html[data-theme="light"] .btn--primary:where(:not(.wp-block-button)),
-html[data-theme="light"] .btn--primary > :where(.wp-block-button__link),
-html[data-theme="light"] :is(main, :where(.is-root-container)) .versus-card--repair .versus-btn {
+html[data-theme="light"] .btn--primary > :where(.wp-block-button__link) {
 	--btn-bg: var(--brand);
 	--btn-fg: #fff;
 }

@@ -79,13 +79,28 @@ final class Markup {
 	/**
 	 * @param string[] $items Rich text of each item.
 	 */
-	public static function list( array $items, string $class = '' ): string {
+	public static function list( array $items, string $class = '', bool $ordered = false ): string {
 		$children = array_map( static fn ( string $item ) => self::block( 'list-item', [], "<li>$item</li>" ), $items );
+
+		$tag = $ordered ? 'ol' : 'ul';
 
 		return self::block(
 			'list',
-			[ 'className' => $class ],
-			'<ul class="' . esc_attr( self::classes( 'wp-block-list', $class ) ) . '">' . implode( "\n\n", $children ) . '</ul>'
+			[ 'ordered' => $ordered ?: null, 'className' => $class ],
+			"<$tag class=\"" . esc_attr( self::classes( 'wp-block-list', $class ) ) . '">' . implode( "\n\n", $children ) . "</$tag>"
+		);
+	}
+
+	/**
+	 * An empty Spacer block that CSS draws an icon on.
+	 */
+	public static function icon( string $name, string $class = 'icon-tile', string $height = '56px' ): string {
+		$class = self::classes( $class, 'has-icon', "icon--$name" );
+
+		return self::block(
+			'spacer',
+			[ 'height' => $height, 'className' => $class ],
+			'<div style="height:' . esc_attr( $height ) . '" aria-hidden="true" class="' . esc_attr( self::classes( 'wp-block-spacer', $class ) ) . '"></div>'
 		);
 	}
 

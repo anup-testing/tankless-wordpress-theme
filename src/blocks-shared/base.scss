@@ -1,3 +1,4 @@
 // The design shared by the section blocks. Loads once, before any block's own style.scss.
 @use "design";
 @use "design/buttons";
+@use "design/icons";
