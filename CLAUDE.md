@@ -39,6 +39,9 @@ Checks: `npm run lint:all`, `npm run test:js`, `npm run test:e2e`, `npm run veri
 
 The theme is a WordPress Full Site Editing theme. Preserve that architecture when translating source pages; use the existing WordPress patterns, helpers, and asset URL conventions rather than turning the theme into a standalone static site.
 
+Where the owner asked for something different from the reference, keep the theme's version: posts are called "blog"
+rather than "guide", and the Home comparison section (`tankless/compare`) follows the owner's own design.
+
 ## Working approach
 
 1. Inspect the reference site's page markup, styles, assets, fonts, and responsive states.

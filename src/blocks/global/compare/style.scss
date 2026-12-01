@@ -1,339 +1,175 @@
-.vs-section {
-	--vs-us: #0f2c42;
-	--vs-them: #22252b;
-	--vs-panel: #121418;
-	--vs-pill: #0a0b0d;
-	--vs-edge: rgba(255, 255, 255, .18);
-	--vs-rule: rgba(108, 196, 255, .45);
-	--vs-muted: #c1c1c1;
-	padding-block: clamp(3.5rem, 2rem + 4vw, 6rem);
+// A tank water heater and the Tankless, point by point, on either side of a picture of both. The section is dark in
+// both colour modes, as designed.
+.section.vs-section {
+	--ink: #fff;
+	--body: #e7e5e4;
 }
 
-html[data-theme="light"] .vs-section {
-	--vs-us: #ddf0fd;
-	--vs-them: #efeff1;
-	--vs-panel: #f8f9fb;
-	--vs-pill: #fff;
-	--vs-edge: #cddbe6;
-	--vs-rule: #9cc6e2;
-	--vs-muted: #515154;
+html:root body :is(main, :where(.is-root-container)) section.section.vs-section:nth-of-type(n) {
+	background: radial-gradient(34rem 24rem at 92% 0, rgba(34, 94, 160, .34), transparent 70%), #171313;
 }
 
-html[data-theme="light"] body :is(main, :where(.is-root-container)) section.section.vs-section:nth-of-type(n) {
-	background: #fff;
-}
-
-.vs-section .section-head {
-	margin-bottom: 2.5rem;
-}
-
-.vs-section .section-head h2 {
-	margin-bottom: .5rem;
-	font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
-	line-height: 1.18;
+.vs-section.vs-section .vs-title {
+	margin: 0 0 clamp(2rem, 1rem + 3vw, 3.75rem);
+	// Small enough to sit on one line across a desktop screen, as designed.
+	font-size: clamp(1.625rem, 2.35vw, 2.125rem);
+	line-height: 1.2;
+	color: #fff;
 	text-wrap: balance;
 }
 
-.vs-section .section-head p {
-	margin: 0;
-}
-
-.vs {
-	position: relative;
-	isolation: isolate;
+.vs-compare {
 	display: grid;
-	grid-template-columns: minmax(12rem, 1fr) minmax(0, 70rem) minmax(12rem, 1fr);
-	align-items: center;
-	width: min(100% - 2.5rem, 106.25rem);
-	margin-inline: auto;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 15rem) minmax(0, 1fr);
+	grid-template-areas: "tank unit tankless";
+	gap: clamp(1.25rem, .5rem + 3vw, 4rem);
+	align-items: start;
+
+	> * {
+		margin: 0;
+	}
 }
 
-.vs::before {
-	content: "";
+.vs-column--tank {
+	grid-area: tank;
+}
+
+// The shorter list starts a little lower, so the two sit around the middle of the picture.
+.vs-column--tankless {
+	grid-area: tankless;
+	padding-top: 1.75rem;
+}
+
+.vs-column > * {
+	margin-block: 0;
+}
+
+// Each column's name is read by screen readers; the picture and icons show it to everyone else.
+.vs-column > h3.screen-reader-text {
 	position: absolute;
-	z-index: -1;
-	inset: 5rem 0 0;
-	border-radius: var(--radius-lg);
-	background: var(--vs-panel);
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
-.vs-unit {
+.vs-combined {
+	grid-area: unit;
 	justify-self: center;
-	width: auto;
-	height: clamp(17rem, 6rem + 18vw, 29rem);
-	margin-top: 5rem;
-	object-fit: contain;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
 }
 
-.vs-table,
-.vs-table thead,
-.vs-table tbody {
-	display: block;
-	width: 100%;
-}
-
-.vs-table {
-	border-collapse: collapse;
-	color: var(--ink);
-	text-align: center;
-}
-
-.vs-table tr {
+.vs-section .vs-points {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 13.5rem minmax(0, 1fr);
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-.vs-table th,
-.vs-table td {
+// The tank's one advantage stands apart from its drawbacks.
+.vs-section .vs-points + .vs-points {
+	margin-top: 1.75rem;
+}
+
+.vs-section.vs-section .vs-points li {
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	min-width: 0;
+	gap: .75rem;
+	min-height: 4.25rem;
 	margin: 0;
-}
-
-.vs-table thead {
-	height: 5rem;
-}
-
-.vs-table thead tr {
-	align-items: center;
-	height: 3.75rem;
-	padding: .25rem;
-	border: 1px solid var(--vs-edge);
-	border-radius: 999px;
-	background: var(--vs-pill);
-}
-
-.vs-table thead th {
-	height: 3.125rem;
-	font-size: 1rem;
-	line-height: 1.25rem;
-	font-weight: 700;
-	letter-spacing: .04em;
-	text-transform: uppercase;
-}
-
-.vs-table thead .vs-us,
-.vs-table thead .vs-them {
-	padding: 0 1rem;
-	border-radius: 999px;
-}
-
-.vs-table thead .vs-us {
-	background: var(--brand);
-	color: var(--on-brand);
-}
-
-.vs-table thead .vs-them {
-	background: var(--vs-them);
-}
-
-.vs-mid {
-	position: relative;
-}
-
-.vs-mid > span[aria-hidden] {
-	position: relative;
-	z-index: 1;
-	display: grid;
-	place-items: center;
-	width: 4rem;
-	height: 4rem;
-	border-radius: 50%;
-	border: 1px solid var(--vs-edge);
-	background: var(--vs-pill);
-	color: var(--brand-ink);
-	font-size: 1.125rem;
-	font-weight: 700;
-}
-
-.vs-mid::after {
-	content: "";
-	position: absolute;
-	top: calc(50% + 2rem);
-	left: calc(50% - 1px);
-	height: 1.875rem;
-	border-left: 2px solid var(--vs-rule);
-}
-
-.vs-table tbody {
-	display: grid;
-	gap: .625rem;
-	padding: 1.25rem 0;
-}
-
-.vs-table tbody .vs-us {
-	background: var(--vs-us);
-	border-radius: 16px 0 0 16px;
+	padding: .875rem 1rem;
+	border: 1px solid rgba(255, 255, 255, .08);
+	border-radius: .75rem;
+	background: rgba(255, 255, 255, .03);
+	font-size: .9375rem;
 	font-weight: 600;
+	line-height: 1.375rem;
+	color: #fff;
+
+	&::before {
+		content: "";
+		flex: none;
+		width: 1.75rem;
+		height: 1.75rem;
+		border: 1px solid var(--mark-edge);
+		border-radius: .5rem;
+		background: var(--mark-fill) var(--mark) center / .875rem no-repeat;
+	}
 }
 
-.vs-table tbody .vs-them {
-	background: var(--vs-them);
-	border-radius: 0 16px 16px 0;
-	color: var(--vs-muted);
+.vs-points--cons {
+	--mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4f' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
+	--mark-edge: rgba(255, 77, 79, .35);
+	--mark-fill: rgba(255, 77, 79, .12);
 }
 
-.vs-table tbody td {
-	min-height: 5rem;
-	padding: 1rem 1.25rem;
-	font-size: 1.0625rem;
-	line-height: 1.5rem;
-	text-wrap: balance;
+.vs-points--pros {
+	--mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2329a8df' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");
+	--mark-edge: rgba(41, 168, 223, .35);
+	--mark-fill: rgba(41, 168, 223, .14);
 }
 
-.vs-label {
-	position: relative;
-	isolation: isolate;
-	padding: 0;
-	background: linear-gradient(90deg, var(--vs-us) 50%, var(--vs-them) 50%);
-}
-
-.vs-label::before {
-	content: "";
-	position: absolute;
-	z-index: -1;
-	top: -.625rem;
-	bottom: 0;
-	left: calc(50% - 1px);
-	border-left: 2px solid var(--vs-rule);
-}
-
-.vs-table tbody tr:last-child .vs-label::before {
-	bottom: 50%;
-}
-
-.vs-label span {
-	width: calc(100% - .5rem);
-	padding: .75rem .5rem;
-	border-radius: 999px;
-	background: var(--vs-pill);
-	box-shadow: 0 4px 14px -6px rgba(15, 45, 70, .25);
-	font-size: .75rem;
-	line-height: 1rem;
-	font-weight: 700;
+// In the editor the column names are shown, so they can be edited.
+.is-root-container .vs-column > h3.screen-reader-text {
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0 0 .75rem;
+	clip-path: none;
+	white-space: normal;
+	font-size: .8125rem;
 	letter-spacing: .08em;
 	text-transform: uppercase;
+	color: #a8a29e;
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 960px) {
 
-	.vs {
-		grid-template-columns: minmax(0, 62rem);
-		justify-content: center;
+	.vs-compare {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-areas:
+			"unit unit"
+			"tank tankless";
 	}
 
-	.vs-unit {
-		display: none;
+	.vs-column--tankless {
+		padding-top: 0;
 	}
 
-	.vs-table {
-		padding-inline: .75rem;
+	.vs-combined {
+		max-width: 12rem;
 	}
 }
 
-@media (max-width: 760px) {
+// One column on phones, where the names help to tell the two lists apart.
+@media (max-width: 640px) {
 
-	.vs {
-		width: min(100% - 2.5rem, var(--container));
+	.vs-compare {
 		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"tank"
+			"unit"
+			"tankless";
 	}
 
-	.vs-table {
-		padding-inline: .5rem;
-	}
-
-	.vs-table tr {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		grid-template-areas: "label label" "us them";
-		column-gap: 2px;
-	}
-
-	.vs-table thead tr {
-		grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr);
-		grid-template-areas: "us mid them";
-		column-gap: 0;
-	}
-
-	.vs-table thead .vs-us {
-		grid-area: us;
-	}
-
-	.vs-mid {
-		grid-area: mid;
-	}
-
-	.vs-table thead .vs-them {
-		grid-area: them;
-	}
-
-	.vs-table thead th {
-		padding: 0 .25rem;
-		font-size: .6875rem;
-		line-height: .875rem;
-		letter-spacing: .02em;
-	}
-
-	.vs-mid > span[aria-hidden] {
-		width: 2.625rem;
-		height: 2.625rem;
-		font-size: .8125rem;
-	}
-
-	.vs-mid::after {
-		display: none;
-	}
-
-	.vs-table tbody {
-		gap: .75rem;
-	}
-
-	.vs-table tbody .vs-us {
-		grid-area: us;
-		border-radius: 0 0 0 16px;
-	}
-
-	.vs-table tbody .vs-them {
-		grid-area: them;
-		border-radius: 0 0 16px 0;
-	}
-
-	.vs-table tbody td {
-		min-height: 4rem;
-		padding: .75rem .625rem;
-		font-size: .875rem;
-		line-height: 1.25rem;
-	}
-
-	.vs-label {
-		grid-area: label;
-		padding: .5rem;
-		margin-bottom: 2px;
-		border-radius: 16px 16px 0 0;
-		background: var(--vs-panel);
-		border: 1px solid var(--vs-edge);
-	}
-
-	.vs-label::before {
-		display: none;
-	}
-
-	.vs-label span {
+	.vs-column > h3.screen-reader-text {
+		position: static;
 		width: auto;
-		padding: 0;
-		background: none;
-		box-shadow: none;
+		height: auto;
+		margin: 0 0 .75rem;
+		clip-path: none;
+		white-space: normal;
+		font-size: .8125rem;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+		color: #a8a29e;
 	}
-}
-
-.vs > * {
-	margin-block-end: 0;
-}
-
-.vs-unit img {
-	display: block;
-	width: auto;
-	height: 100%;
-	object-fit: contain;
 }

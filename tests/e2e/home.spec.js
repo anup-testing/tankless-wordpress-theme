@@ -115,3 +115,43 @@ test( 'the header stays dark while the video is behind it', async ( {
 	await page.mouse.wheel( 0, 3000 );
 	await expect( header ).not.toHaveClass( /is-over-video/ );
 } );
+
+test( 'the comparison puts the picture between the two lists', async ( {
+	page,
+} ) => {
+	const tank = page.locator( '.vs-column--tank li' );
+	const tankless = page.locator( '.vs-column--tankless li' );
+	const picture = page.locator( '.vs-combined img' );
+
+	await expect( tank ).toHaveCount( 6 );
+	await expect( tankless ).toHaveCount( 5 );
+	await picture.scrollIntoViewIfNeeded();
+	await expect
+		.poll( () => picture.evaluate( ( image ) => image.naturalWidth ) )
+		.toBeGreaterThan( 0 );
+
+	const left = await tank.first().boundingBox();
+	const middle = await picture.boundingBox();
+	const right = await tankless.first().boundingBox();
+
+	expect( middle.x ).toBeGreaterThan( left.x + left.width );
+	expect( right.x ).toBeGreaterThan( middle.x + middle.width );
+} );
+
+test( 'the comparison stacks with named lists on a phone', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+
+	const name = page.getByRole( 'heading', {
+		name: 'The Tankless',
+		exact: true,
+	} );
+	await name.scrollIntoViewIfNeeded();
+
+	const picture = await page.locator( '.vs-combined img' ).boundingBox();
+	const heading = await name.boundingBox();
+
+	expect( heading.height ).toBeGreaterThan( 10 );
+	expect( heading.y ).toBeGreaterThan( picture.y + picture.height - 1 );
+} );

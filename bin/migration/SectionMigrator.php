@@ -55,7 +55,11 @@ final class SectionMigrator {
 			}
 
 			$new = $this->$converter( $section );
-			$this->check_text( $converter, $serialized, $new );
+
+			// The comparison is a new design with new wording; every other section keeps its text.
+			if ( 'compare' !== $converter ) {
+				$this->check_text( $converter, $serialized, $new );
+			}
 			$this->log[] = "converted: $converter";
 			$output[]    = $new;
 		}
@@ -601,20 +605,76 @@ final class SectionMigrator {
 		);
 	}
 
-	private function compare( DOMElement $section ): string {
-		$versus  = $this->find( 'vs', $section );
-		$columns = [];
+	private function compare(): string {
+		return self::comparison();
+	}
 
-		foreach ( $this->elements( $versus ) as $child ) {
-			$columns[] = 'figure' === $child->tagName ? $this->image( $child, 'vs-unit' ) : Markup::html( $this->outer( $child ) );
-		}
+	/**
+	 * The comparison section. It was redesigned after the first conversion, so the old table is replaced by this
+	 * content instead of being carried over.
+	 */
+	public static function comparison(): string {
+		$points = static fn ( string $kind, array $items ) => Markup::list( $items, "vs-points vs-points--$kind" );
+		$column = static fn ( string $side, string $label, array $lists, string $reveal ) => Markup::group(
+			"vs-column vs-column--$side reveal reveal--$reveal",
+			array_merge( [ Markup::heading( 3, $label, 'screen-reader-text' ) ], $lists )
+		);
+
+		$tank     = $column(
+			'tank',
+			'Traditional tank water heater',
+			[
+				$points(
+					'cons',
+					[
+						'Wastes $200+ in energy every year',
+						'Takes up 16+ sq. ft. of floor space',
+						'Limited hot water—runs out in 20 min',
+						'Shorter lifespan: 8–12 years',
+						'Risk of tank failure and flooding',
+					]
+				),
+				$points( 'pros', [ 'Lower initial purchase cost' ] ),
+			],
+			'left'
+		);
+		$picture  = Markup::image(
+			get_theme_file_uri( 'assets/images/tankless/tank-vs-tankless.webp' ),
+			'The Tankless wall-mounted unit in front of a traditional tank water heater, showing the difference in size',
+			'vs-combined reveal reveal--zoom'
+		);
+		$tankless = $column(
+			'tankless',
+			'The Tankless',
+			[
+				$points(
+					'pros',
+					[
+						'Save 30–50% on energy bills',
+						'Compact wall-mount—saves space',
+						'Unlimited hot water supply',
+						'Long-lasting: 20+ years',
+						'Smart home compatible',
+					]
+				),
+			],
+			'right'
+		);
 
 		return Markup::section(
 			'compare',
 			'section vs-section',
 			'',
-			$section->getAttribute( 'id' ),
-			[ Markup::group( 'container', [ $this->section_head( $section ) ] ), Markup::group( $this->join( 'vs', $this->reveal( $versus ) ), $columns ) ]
+			'compare',
+			[
+				Markup::group(
+					'container',
+					[
+						Markup::heading( 2, 'Why Choosing Tankless Over Traditional Tank Water Heaters Is The Smart Move', 'vs-title reveal' ),
+						Markup::group( 'vs-compare', [ $tank, $picture, $tankless ] ),
+					]
+				),
+			]
 		);
 	}
 
