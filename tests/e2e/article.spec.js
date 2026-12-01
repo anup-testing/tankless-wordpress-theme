@@ -44,9 +44,7 @@ test( 'the table of contents is collapsed on a phone', async ( { page } ) => {
 	);
 } );
 
-test( 'related guides show other posts with their pictures', async ( {
-	page,
-} ) => {
+test( 'related posts are shown with their pictures', async ( { page } ) => {
 	const cards = page.locator( '.post-card' );
 
 	await expect( cards ).toHaveCount( 2 );
@@ -56,7 +54,7 @@ test( 'related guides show other posts with their pictures', async ( {
 	await expect(
 		cards.filter( { hasText: 'Hot Water Not Hot Enough' } ).locator( 'img' )
 	).toHaveCount( 1 );
-	await expect( cards.first().getByText( 'Read the guide' ) ).toBeVisible();
+	await expect( cards.first().getByText( 'Read the blog' ) ).toBeVisible();
 } );
 
 test( 'the quote form has labelled fields', async ( { page } ) => {

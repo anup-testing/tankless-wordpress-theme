@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <p class="hero-lead"><?php esc_html_e( 'This page could not be found. Try a search, or go back to the home page.', 'aktheme' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search the guides', 'aktheme' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>"} /-->
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search the blog', 'aktheme' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>"} /-->
 
 <!-- wp:buttons {"className":"btn-row btn-compact"} -->
 <div class="wp-block-buttons btn-row btn-compact"><!-- wp:button {"className":"btn btn\u002d\u002dprimary"} -->

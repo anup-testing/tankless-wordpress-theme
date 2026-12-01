@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading"><?php esc_html_e( 'Tankless water heater guides', 'aktheme' ); ?></h1>
+<h1 class="wp-block-heading"><?php esc_html_e( 'Tankless water heater blog', 'aktheme' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"hero-lead"} -->
@@ -54,7 +54,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( "Have a question these guides don't answer?", 'aktheme' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( "Have a question our blog doesn't answer?", 'aktheme' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"hero-lead"} -->

@@ -44,12 +44,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:post-template -->
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p>No guides yet.</p>
+<p>No blogs yet.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query -->
 <!-- wp:paragraph {"className":"tk-link-arrow tk-all-guides"} -->
-<p class="tk-link-arrow tk-all-guides"><a href="<?php echo esc_url( Site::url( 'blog' ) ); ?>">All guides</a></p>
+<p class="tk-link-arrow tk-all-guides"><a href="<?php echo esc_url( Site::url( 'blog' ) ); ?>">All blogs</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

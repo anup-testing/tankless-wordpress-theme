@@ -246,7 +246,7 @@ function postCard(p) {
       <p class="post-meta">${metaLine(p)}</p>
       <h3><a href="${postUrl(p)}">${p.title}</a></h3>
       <p>${p.excerpt}</p>
-      <a class="link-arrow" href="${postUrl(p)}">Read the guide <span data-icon="arrow"></span></a>
+      <a class="link-arrow" href="${postUrl(p)}">Read the blog <span data-icon="arrow"></span></a>
     </div>
   </article>`;
 }
@@ -262,7 +262,7 @@ function renderBlogIndex() {
       <p class="post-meta">${metaLine(first)}</p>
       <h2><a href="${postUrl(first)}">${first.title}</a></h2>
       <p class="post-feature-lead">${first.excerpt}</p>
-      <a class="btn btn--primary" href="${postUrl(first)}">Read the guide <span data-icon="arrow"></span></a>
+      <a class="btn btn--primary" href="${postUrl(first)}">Read the blog <span data-icon="arrow"></span></a>
     </div>
   </article>
   <div class="grid grid-2 post-grid">${rest.map(postCard).join("")}</div>`;
@@ -277,11 +277,11 @@ function renderBlogPost() {
   if (!p) {
     mount.innerHTML = `
     <section class="section alignfull"><div class="container section-head">
-      <h1>We couldn't find that guide</h1>
-      <p>The link may be out of date. All of our guides are on the blog.</p>
+      <h1>We couldn't find that blog</h1>
+      <p>The link may be out of date. All of our posts are on the blog.</p>
       <a class="btn btn--primary" href="${window.TANKLESS_BLOG_URL || "blog.html"}">Back to the blog</a>
     </div></section>`;
-    document.title = "Guide not found | The Tankless";
+    document.title = "Blog not found | The Tankless";
     return;
   }
   document.title = `${stripTags(p.title)} | The Tankless`;

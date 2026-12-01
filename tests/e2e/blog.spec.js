@@ -8,7 +8,7 @@ test( 'the blog lists posts as cards, the newest one across the page', async ( {
 	await page.goto( 'blog/' );
 
 	await expect( page.getByRole( 'heading', { level: 1 } ) ).toHaveText(
-		'Tankless water heater guides'
+		'Tankless water heater blog'
 	);
 
 	const cards = page.locator( '.blog-grid > li' );

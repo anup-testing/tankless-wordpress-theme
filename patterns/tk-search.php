@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- wp:query-title {"type":"search","level":1} /-->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search the guides', 'aktheme' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>"} /--></div>
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search the blog', 'aktheme' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
 <!-- /wp:tankless/sub-hero -->

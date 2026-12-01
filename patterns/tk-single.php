@@ -2,7 +2,7 @@
 /**
  * Title: Tankless: Article
  * Slug: aktheme/tk-single
- * Description: The single post layout: hero, article with its table of contents, related guides and the free quote.
+ * Description: The single post layout: hero, article with its table of contents, related posts and the free quote.
  * Categories: tankless
  * Inserter: no
  * Viewport Width: 1440
@@ -105,14 +105,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- wp:post-excerpt {"excerptLength":40} /-->
 
-<!-- wp:read-more {"content":"<?php esc_html_e( 'Read the guide', 'aktheme' ); ?>","className":"link-arrow"} /--></div>
+<!-- wp:read-more {"content":"<?php esc_html_e( 'Read the blog', 'aktheme' ); ?>","className":"link-arrow"} /--></div>
 <!-- /wp:group --></article>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'More guides are on the way.', 'aktheme' ); ?></p>
+<p><?php esc_html_e( 'More blogs are on the way.', 'aktheme' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query --></div>

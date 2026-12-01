@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- wp:post-excerpt {"excerptLength":40} /-->
 
-<!-- wp:read-more {"content":"<?php esc_html_e( 'Read the guide', 'aktheme' ); ?>","className":"link-arrow"} /--></div>
+<!-- wp:read-more {"content":"<?php esc_html_e( 'Read the blog', 'aktheme' ); ?>","className":"link-arrow"} /--></div>
 <!-- /wp:group --></article>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
