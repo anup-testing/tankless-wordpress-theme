@@ -1,6 +1,6 @@
 <?php
 /**
- * AK section blocks.
+ * Tankless section blocks.
  *
  * @package AK\Theme
  */
@@ -14,30 +14,37 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 /**
  * Class Blocks
  *
- * Registers the `ak/*` section blocks from the built manifest
- * (assets/build/blocks/blocks-manifest.php, made by `npm run build:blocks`).
- * They are static InnerBlocks wrappers: the saved markup is the content, so
- * there is nothing to render in PHP.
+ * Registers the `tankless/*` section blocks from the built manifest (assets/build/blocks/blocks-manifest.php, made by
+ * `npm run build:blocks`). They are static InnerBlocks wrappers: the saved markup is the content, so there is nothing
+ * to render in PHP.
+ *
+ * Every block's stylesheet depends on `tankless-base` (src/blocks-shared/base.scss, the design shared by the sections),
+ * so it loads once, and only on pages that use a section block.
  *
  * @since 1.0.0
  */
 class Blocks implements Registrable {
 
 	/**
+	 * Block name prefix.
+	 */
+	public const PREFIX = 'tankless/';
+
+	/**
 	 * Built blocks directory, relative to the theme root.
 	 */
-	private const BLOCKS_PATH = 'blocks';
+	private const BLOCKS_PATH = 'assets/build/blocks';
 
 	/**
-	 * Sub-folders that group blocks: `home` for the Home page sections, `global` for the ones reused on any page.
+	 * Sub-folders that group blocks: `global` for the ones used on several pages, the rest are named after their page.
 	 */
-	private const GROUPS = [ 'home', 'global' ];
+	private const GROUPS = [ 'global', 'home', 'homev2', 'installation', 'repair', 'maintenance', 'about' ];
 
 	/**
-	 * Folder of one built block: at the root of the blocks directory, or inside one of the groups.
+	 * Folder of one built block: inside one of the groups, or at the root of the blocks directory.
 	 *
 	 * @param string $blocks_dir Built blocks directory, no trailing slash.
-	 * @param string $slug       Block slug, e.g. `hero`.
+	 * @param string $slug       Block slug, e.g. `faq`.
 	 *
 	 * @return string The block's folder (the root path when it is in no group).
 	 */
@@ -61,47 +68,61 @@ class Blocks implements Registrable {
 	public function register_hooks(): void {
 		add_action( 'init', [ $this, 'register_blocks' ] );
 		add_filter( 'block_categories_all', [ $this, 'add_category' ] );
-		add_filter( 'render_block', [ $this, 'add_alignfull' ], 10, 2 );
+		add_filter( 'render_block', [ $this, 'enqueue_effects' ], 10, 2 );
+		add_action( 'wp_enqueue_scripts', [ $this, 'print_after_global_styles' ], 100 );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_editor_assets' ] );
+		add_action( 'enqueue_block_assets', [ $this, 'enqueue_editor_styles' ] );
 		add_filter( 'style_loader_src', [ $this, 'version_asset' ] );
 		add_filter( 'script_loader_src', [ $this, 'version_asset' ] );
 	}
 
 	/**
-	 * Register the shared stylesheet and every block in the manifest.
+	 * Register the shared assets and every block in the manifest.
 	 *
 	 * @since 1.0.0
 	 */
 	public function register_blocks(): void {
-		$file = AKTHEME_PATH . '/assets/build/blocks/shared/base-end.css';
+		$blocks_dir = get_theme_file_path( self::BLOCKS_PATH );
+		$manifest   = $blocks_dir . '/blocks-manifest.php';
 
-		// Shared section styles: a dependency of every block's style, so it loads once and only on pages that use an AK block.
-		// The handle is the last of the shared parts; its dependencies print the others first, with the page-only styles
-		// between them where a page uses them (PageStyles sets the final order).
-		wp_register_style(
-			'ak-base',
-			get_theme_file_uri( 'assets/build/blocks/shared/base-end.css' ),
-			PageStyles::base_handles(),
-			file_exists( $file ) ? (string) filemtime( $file ) : null
-		);
-		wp_style_add_data( 'ak-base', 'path', $file );
-
-		// Not built yet (a fresh clone, or CI without a build): there is nothing to register, and the loader would complain.
-		if ( ! file_exists( get_theme_file_path( 'assets/build/blocks/blocks-manifest.php' ) ) ) {
+		// Not built yet (a fresh clone, or CI without a build): there is nothing to register.
+		if ( ! file_exists( $manifest ) ) {
 			return;
 		}
 
-		// The manifest keys every block by its bare name, but the grouped ones (home/, global/) live one level down.
-		$blocks_dir = get_theme_file_path( 'assets/build/' . self::BLOCKS_PATH );
-		$manifest   = require $blocks_dir . '/blocks-manifest.php';
+		$base = $blocks_dir . '/shared/base.css';
 
-		foreach ( array_keys( is_array( $manifest ) ? $manifest : [] ) as $name ) {
-			register_block_type( self::block_dir( $blocks_dir, (string) $name ) );
+		wp_register_style(
+			'tankless-base',
+			get_theme_file_uri( self::BLOCKS_PATH . '/shared/base.css' ),
+			[ 'ak-styles' ],
+			file_exists( $base ) ? (string) filemtime( $base ) : null
+		);
+		wp_style_add_data( 'tankless-base', 'path', $base );
+
+		$effects = AKTHEME_PATH . '/assets/build/js/frontend/effects.js';
+
+		wp_register_script(
+			'tankless-effects',
+			get_theme_file_uri( 'assets/build/js/frontend/effects.js' ),
+			[],
+			file_exists( $effects ) ? (string) filemtime( $effects ) : null,
+			[
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			]
+		);
+
+		// The manifest keys every block by its folder name; the grouped ones live one level down.
+		$blocks = require $manifest; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- Built file.
+
+		foreach ( array_keys( is_array( $blocks ) ? $blocks : [] ) as $name ) {
+			register_block_type( self::block_dir( $blocks_dir, basename( (string) $name ) ) );
 		}
 	}
 
 	/**
-	 * Add the "AK" inserter category, first in the list.
+	 * Add the "Tankless" inserter category, first in the list.
 	 *
 	 * @param array<int, array<string, mixed>> $categories Block categories.
 	 *
@@ -111,8 +132,8 @@ class Blocks implements Registrable {
 		array_unshift(
 			$categories,
 			[
-				'slug'  => 'ak',
-				'title' => __( 'AK', 'aktheme' ),
+				'slug'  => 'tankless',
+				'title' => __( 'Tankless', 'aktheme' ),
 				'icon'  => null,
 			]
 		);
@@ -121,61 +142,57 @@ class Blocks implements Registrable {
 	}
 
 	/**
-	 * Add `alignfull` to sections saved before the blocks supported full width.
-	 *
-	 * Their stored markup has no `alignfull` class, so inside the theme's
-	 * constrained page layout they would stay at content width until someone
-	 * edits and saves the page (the editor upgrades the markup on save).
+	 * Load the shared front-end effects (reveal on scroll, image borders, videos) on pages with a section block.
 	 *
 	 * @param string               $html  Block markup.
 	 * @param array<string, mixed> $block Parsed block.
 	 *
-	 * @return string Block markup.
+	 * @return string Block markup, unchanged.
 	 */
-	public function add_alignfull( string $html, array $block ): string {
-		$name = (string) ( $block['blockName'] ?? '' );
-
-		if ( ! str_starts_with( $name, 'ak/' ) || ! empty( $block['attrs']['align'] ) ) {
-			return $html;
+	public function enqueue_effects( string $html, array $block ): string {
+		if ( str_starts_with( (string) ( $block['blockName'] ?? '' ), self::PREFIX ) ) {
+			wp_enqueue_script( 'tankless-effects' );
 		}
 
-		$registered = \WP_Block_Type_Registry::get_instance()->get_registered( $name );
-		$supports   = $registered->supports['align'] ?? null;
+		return $html;
+	}
 
-		// Only blocks that support full width; the boxed ones keep their own width. Unregistered (tests) falls back to the name check above.
-		if ( null !== $registered && empty( $supports ) ) {
-			return $html;
-		}
+	/**
+	 * Print the site's stylesheets after WordPress's global styles.
+	 *
+	 * A block theme renders its blocks before `wp_enqueue_scripts`, so the section styles are queued first and the
+	 * theme.json element styles (headings, buttons) would override them. This moves the theme's stylesheets, in their
+	 * queued order, to the end of the queue.
+	 */
+	public function print_after_global_styles(): void {
+		$styles = wp_styles();
+		$theme  = array_filter(
+			$styles->queue,
+			static fn ( string $handle ): bool => 'ak-styles' === $handle || str_starts_with( $handle, 'tankless-' )
+		);
 
-		$tags = new \WP_HTML_Tag_Processor( $html );
-
-		if ( $tags->next_tag() ) {
-			$tags->add_class( 'alignfull' );
-		}
-
-		return $tags->get_updated_html();
+		$styles->queue = array_values( array_merge( array_diff( $styles->queue, $theme ), $theme ) );
 	}
 
 	/**
 	 * Version a built block asset by its file time.
 	 *
-	 * Blocks registered from block.json get that file's `version` ("1.0.0") as the cache key of their CSS and JS, which
-	 * never changes between releases: the CDN and browsers keep serving the first copy for a year. Keying the URL on
-	 * the built file makes every deploy deliver the new assets.
+	 * Blocks registered from block.json get that file's `version` as the cache key of their CSS and JS, which does not
+	 * change between releases. Keying the URL on the built file makes every deploy deliver the new assets.
 	 *
 	 * @param string $src Style or script URL.
 	 *
 	 * @return string URL with `ver` set to the file's modification time, or unchanged for anything else.
 	 */
 	public function version_asset( string $src ): string {
-		$base = get_theme_file_uri( 'assets/build/blocks/' );
+		$base = get_theme_file_uri( self::BLOCKS_PATH . '/' );
 
 		if ( ! str_starts_with( $src, $base ) ) {
 			return $src;
 		}
 
 		$relative = (string) strtok( substr( $src, strlen( $base ) ), '?' );
-		$file     = get_theme_file_path( 'assets/build/blocks/' . $relative );
+		$file     = get_theme_file_path( self::BLOCKS_PATH . '/' . $relative );
 
 		if ( '' === $relative || ! is_file( $file ) ) {
 			return $src;
@@ -185,20 +202,36 @@ class Blocks implements Registrable {
 	}
 
 	/**
-	 * Editor: the "AK button" panel and the default content for newly inserted blocks.
+	 * Editor canvas only: styles that make the sections easy to edit.
+	 */
+	public function enqueue_editor_styles(): void {
+		$file = AKTHEME_PATH . '/' . self::BLOCKS_PATH . '/shared/editor.css';
+
+		if ( is_admin() && file_exists( $file ) ) {
+			wp_enqueue_style(
+				'tankless-blocks-editor',
+				get_theme_file_uri( self::BLOCKS_PATH . '/shared/editor.css' ),
+				[],
+				(string) filemtime( $file )
+			);
+		}
+	}
+
+	/**
+	 * Editor: the shared editor script and the default content of newly inserted blocks.
 	 *
 	 * @since 1.0.0
 	 */
 	public function enqueue_editor_assets(): void {
 		// A function call (not a constant path) because this is build output that is not in the repo.
-		$asset_file = get_theme_file_path( 'assets/build/blocks/editor/index.asset.php' );
+		$asset_file = get_theme_file_path( self::BLOCKS_PATH . '/shared/editor.asset.php' );
 
 		if ( file_exists( $asset_file ) ) {
 			$asset = require $asset_file; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- Built file.
 
 			wp_enqueue_script(
-				'ak-blocks-editor',
-				get_theme_file_uri( 'assets/build/blocks/editor/index.js' ),
+				'tankless-blocks-editor',
+				get_theme_file_uri( self::BLOCKS_PATH . '/shared/editor.js' ),
 				$asset['dependencies'],
 				$asset['version'],
 				true
@@ -207,12 +240,12 @@ class Blocks implements Registrable {
 
 		$names = array_filter(
 			array_keys( \WP_Block_Type_Registry::get_instance()->get_all_registered() ),
-			static fn ( string $name ): bool => str_starts_with( $name, 'ak/' )
+			static fn ( string $name ): bool => str_starts_with( $name, self::PREFIX )
 		);
 
 		wp_add_inline_script(
 			'wp-blocks',
-			'window.akBlocks = ' . wp_json_encode( [ 'defaults' => ( new Defaults() )->all( $names ) ] ) . ';',
+			'window.tanklessBlocks = ' . wp_json_encode( [ 'defaults' => ( new Defaults() )->all( $names ) ] ) . ';',
 			'before'
 		);
 	}

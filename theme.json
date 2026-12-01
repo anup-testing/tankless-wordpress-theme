@@ -1020,7 +1020,7 @@
 			"lineHeight": "1.65",
 			"letterSpacing": "normal"
 		},
-		"css": "/* Header, content and footer sit flush: the page is built from full-width AK sections that carry their own spacing. */\n.wp-site-blocks > * { margin-block: 0; }"
+		"css": "/* Header, content and footer sit flush: the page is built from full-width sections that carry their own spacing. */\n.wp-site-blocks > * { margin-block: 0; }"
 	},
 	"templateParts": [
 		{
@@ -1032,11 +1032,6 @@
 			"name": "footer",
 			"title": "Footer",
 			"area": "footer"
-		},
-		{
-			"name": "promo-bar",
-			"title": "Offer Bar (global)",
-			"area": "uncategorized"
 		}
 	]
 }

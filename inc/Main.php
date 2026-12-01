@@ -12,9 +12,8 @@ namespace AK\Theme;
 use rtCamp\WPPrimitives\Contracts\Traits\{Singleton, Loader};
 use AK\Theme\Core\{Assets, Components, FeatureRegistry, Logger, Menu, Templates, ThemeSetup};
 
-use AK\Theme\Modules\Blocks\{Blocks, PageStyles};
-
-use AK\Theme\Modules\Media\{Images, Video};
+use AK\Theme\Modules\Blocks\Blocks;
+use AK\Theme\Modules\Media\Images;
 
 /**
  * Class Main
@@ -38,17 +37,13 @@ class Main {
 		FeatureRegistry::class,
 		Logger::class,
 		Blocks::class,
-		PageStyles::class,
 		Images::class,
-		Video::class,
 		Modules\Shortcodes\CurrentYear::class,
 		Modules\Shortcodes\ShortcodeBlock::class,
 		Modules\Patterns\SyncedSections::class,
 		Modules\Typography\LineBreaks::class,
-		Modules\Menus\MenuSeeder::class,
 		Modules\Menus\MenuRenderer::class,
 		Modules\Blog\SinglePost::class,
-		Modules\Blog\AuthorProfile::class,
 		Modules\Tankless\Site::class,
 		Modules\Tankless\QuoteForm::class,
 	];

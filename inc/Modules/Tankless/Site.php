@@ -1,6 +1,6 @@
 <?php
 /**
- * The Tankless site: assets, menu locations and link helper.
+ * The Tankless site: font, legacy page assets and link helpers.
  *
  * @package AK\Theme
  */
@@ -14,8 +14,8 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 /**
  * Class Site
  *
- * Loads `assets/tankless/` on the front end and in the editor, and registers the header and footer menu locations.
- * With no menu assigned to a location the header and footer print the links saved in their blocks.
+ * Loads the site font, applies the light/dark choice and provides URL helpers. Pages that are not yet built from
+ * section blocks also get the old stylesheet and scripts in assets/tankless/.
  *
  * @since 1.3.0
  */
@@ -32,7 +32,6 @@ class Site implements Registrable {
 	 * @since 1.3.0
 	 */
 	public function register_hooks(): void {
-		add_action( 'after_setup_theme', [ $this, 'register_menus' ] );
 		add_action( 'after_setup_theme', [ $this, 'editor_styles' ], 20 );
 		add_action( 'init', [ $this, 'register_pattern_category' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue' ], 30 );
@@ -78,7 +77,7 @@ class Site implements Registrable {
 	}
 
 	/**
-	 * URL of an image in assets/tankless/images/.
+	 * URL of an image in assets/images/tankless/.
 	 *
 	 * @since 1.3.0
 	 *
@@ -88,7 +87,7 @@ class Site implements Registrable {
 	 */
 	public static function image( string $file ): string {
 		return set_url_scheme(
-			get_theme_file_uri( 'assets/tankless/images/' . $file ),
+			get_theme_file_uri( 'assets/images/tankless/' . $file ),
 			wp_parse_url( home_url(), PHP_URL_SCHEME ) ?: 'https'
 		);
 	}
@@ -115,8 +114,6 @@ class Site implements Registrable {
 	 *
 	 * @param string              $block_content Rendered block markup.
 	 * @param array<string,mixed> $block         Parsed block.
-	 *
-	 * @return string
 	 */
 	public function restore_editor_block_attributes( string $block_content, array $block ): string {
 		$block_name = $block['blockName'] ?? '';
@@ -130,8 +127,8 @@ class Site implements Registrable {
 		}
 
 		$is_source_button = 'core/button' === $block_name && in_array( 'tkmeta-button', $classes, true );
-		$source_classes = [];
-		$attributes     = [];
+		$source_classes   = [];
+		$attributes       = [];
 
 		foreach ( $classes as $class ) {
 			if ( 'tkmeta-button' === $class ) {
@@ -162,7 +159,7 @@ class Site implements Registrable {
 			return $block_content;
 		}
 
-		$tags = new \WP_HTML_Tag_Processor( $block_content );
+		$tags   = new \WP_HTML_Tag_Processor( $block_content );
 		$target = match ( $block_name ) {
 			'core/button' => 'A',
 			'core/image'  => 'IMG',
@@ -184,7 +181,7 @@ class Site implements Registrable {
 			}
 		}
 
-		if ( $target && ! $tags->next_tag( $target ) ) {
+		if ( $target && ! $tags->next_tag( [ 'tag_name' => $target ] ) ) {
 			return $tags->get_updated_html();
 		}
 
@@ -231,7 +228,7 @@ class Site implements Registrable {
 		$markup = $matches[1];
 
 		if ( in_array( $file, [ 'installation.html', 'repair.html', 'maintenance.html', 'about.html' ], true ) ) {
-			$tags = new \WP_HTML_Tag_Processor( $markup );
+			$tags          = new \WP_HTML_Tag_Processor( $markup );
 			$found_section = false;
 
 			while ( $tags->next_tag( [ 'tag_name' => 'SECTION' ] ) ) {
@@ -307,22 +304,6 @@ class Site implements Registrable {
 	}
 
 	/**
-	 * Menu locations used by the header and footer.
-	 *
-	 * @since 1.3.0
-	 */
-	public function register_menus(): void {
-		register_nav_menus(
-			[
-				'tk-header'   => esc_html__( 'Tankless: Header', 'aktheme' ),
-				'tk-services' => esc_html__( 'Tankless: Footer services', 'aktheme' ),
-				'tk-company'  => esc_html__( 'Tankless: Footer company', 'aktheme' ),
-				'tk-legal'    => esc_html__( 'Tankless: Footer legal links', 'aktheme' ),
-			]
-		);
-	}
-
-	/**
 	 * Pattern category for the site's page patterns.
 	 *
 	 * @since 1.3.0
@@ -332,33 +313,26 @@ class Site implements Registrable {
 	}
 
 	/**
-	 * Show the site styles in the editors.
+	 * Load the site font in the editors.
 	 *
 	 * @since 1.3.0
 	 */
 	public function editor_styles(): void {
-		add_editor_style( [ self::FONT_URL, 'assets/tankless/tankless.css' ] );
+		add_editor_style( self::FONT_URL );
 	}
 
 	/**
-	 * Front-end styles and script.
+	 * The font, and the old static-site stylesheet and scripts for pages not yet built from section blocks.
 	 *
 	 * @since 1.3.0
 	 */
 	public function enqueue(): void {
 		// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Remote font stylesheet.
 		wp_enqueue_style( 'tankless-font', self::FONT_URL, [], null );
-		wp_enqueue_style( 'tankless', get_theme_file_uri( 'assets/tankless/tankless.css' ), [ 'ak-base' ], $this->version( 'tankless.css' ) );
-		wp_enqueue_script(
-			'tankless',
-			get_theme_file_uri( 'assets/tankless/tankless.js' ),
-			[],
-			$this->version( 'tankless.js' ),
-			[
-				'strategy'  => 'defer',
-				'in_footer' => true,
-			]
-		);
+
+		if ( $this->uses_section_blocks() ) {
+			return;
+		}
 
 		$is_homev2      = $this->is_homev2_page();
 		$is_source_blog = is_home() || is_page( 'blog-post' );
@@ -389,7 +363,7 @@ class Site implements Registrable {
 			wp_enqueue_style(
 				'tankless-source',
 				get_theme_file_uri( 'assets/tankless/homev2/style.css' ),
-				[ 'tankless' ],
+				[ 'ak-styles' ],
 				$this->version( 'homev2/style.css' )
 			);
 			wp_enqueue_script(
@@ -430,6 +404,13 @@ class Site implements Registrable {
 	}
 
 	/**
+	 * Whether the current page's content is built from section blocks.
+	 */
+	private function uses_section_blocks(): bool {
+		return is_page() && str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), '<!-- wp:tankless/' );
+	}
+
+	/**
 	 * Map published post slugs to their editable WordPress post permalinks.
 	 *
 	 * @return array<string, string>
@@ -437,7 +418,13 @@ class Site implements Registrable {
 	private function published_post_urls(): array {
 		$urls = [];
 
-		foreach ( get_posts( [ 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1 ] ) as $post ) {
+		foreach ( get_posts(
+			[
+				'post_type'   => 'post',
+				'post_status' => 'publish',
+				'numberposts' => -1,
+			]
+		) as $post ) {
 			$urls[ $post->post_name ] = (string) get_permalink( $post );
 		}
 
@@ -469,13 +456,16 @@ class Site implements Registrable {
 	 * @since 1.3.0
 	 */
 	public function color_mode_script(): void {
+		// Elements with the `reveal` class are hidden only when this script runs, so they stay visible without it.
+		$reveal = 'document.documentElement.classList.add("reveal-ready");';
+
 		if ( $this->is_homev2_page() ) {
-			wp_print_inline_script_tag( 'document.documentElement.setAttribute("data-theme","dark");' );
+			wp_print_inline_script_tag( $reveal . 'document.documentElement.setAttribute("data-theme","dark");' );
 
 			return;
 		}
 
-		wp_print_inline_script_tag( 'try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}' );
+		wp_print_inline_script_tag( $reveal . 'try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Default inner content of the AK section blocks.
+ * Default inner content of the Tankless section blocks.
  *
  * @package AK\Theme
  */
@@ -9,12 +9,13 @@ declare( strict_types = 1 );
 
 namespace AK\Theme\Modules\Blocks;
 
+use AK\Theme\Modules\Tankless\Site;
+
 /**
  * Class Defaults
  *
- * Reads each block's `default.html` (copied next to its built block.json) and
- * points its images at the theme's copies. The editor inserts this content when
- * a section block is first added.
+ * Reads each block's `default.html` (copied next to its built block.json). The editor inserts this content when a
+ * section block is first added.
  *
  * @since 1.0.0
  */
@@ -39,12 +40,12 @@ class Defaults {
 	/**
 	 * Default content of one block.
 	 *
-	 * @param string $block_name Block name, e.g. `ak/hero`.
+	 * @param string $block_name Block name, e.g. `tankless/faq`.
 	 *
 	 * @return string Block markup, or an empty string when the block has none.
 	 */
 	public function get( string $block_name ): string {
-		$file = Blocks::block_dir( rtrim( $this->blocks_dir, '/' ), substr( $block_name, strlen( 'ak/' ) ) ) . '/default.html';
+		$file = Blocks::block_dir( rtrim( $this->blocks_dir, '/' ), substr( $block_name, strlen( Blocks::PREFIX ) ) ) . '/default.html';
 
 		if ( ! is_readable( $file ) ) {
 			return '';
@@ -72,24 +73,23 @@ class Defaults {
 	}
 
 	/**
-	 * Replace `{{URL:file}}` with the theme image URL and drop `{{ID:file}}`.
-	 *
-	 * The images are theme files, not Media Library items, so there is no
-	 * attachment id: the image block's `id` attribute and `wp-image-` class go.
+	 * Replace `{{URL:file}}` with the URL of a theme image (assets/images/tankless/) and `{{PAGE:slug}}` with the
+	 * address of a page of the site (empty slug: the home page).
 	 *
 	 * @param string $html Block markup with tokens.
 	 *
 	 * @return string Block markup.
 	 */
 	public function resolve_tokens( string $html ): string {
-		$html = (string) preg_replace( '/"id":\{\{ID:[^}]*\}\},/', '', $html );
-		$html = (string) preg_replace( '/,"id":\{\{ID:[^}]*\}\}/', '', $html );
-		$html = (string) preg_replace( '/ class="wp-image-\{\{ID:[^}]*\}\}"/', '', $html );
-		$html = (string) preg_replace( '/ ?wp-image-\{\{ID:[^}]*\}\}/', '', $html );
+		$html = (string) preg_replace_callback(
+			'/\{\{URL:([^}]*)\}\}/',
+			static fn ( array $token ): string => esc_url( Site::image( $token[1] ) ),
+			$html
+		);
 
 		return (string) preg_replace_callback(
-			'/\{\{URL:([^}]*)\}\}/',
-			static fn ( array $token ): string => esc_url( get_theme_file_uri( 'assets/images/theme/' . $token[1] ) ),
+			'/\{\{PAGE:([^}]*)\}\}/',
+			static fn ( array $token ): string => esc_url( Site::url( $token[1] ) ),
 			$html
 		);
 	}

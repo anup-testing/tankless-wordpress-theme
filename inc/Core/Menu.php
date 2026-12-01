@@ -28,22 +28,17 @@ class Menu implements Registrable {
 	}
 
 	/**
-	 * Register navigation menus.
+	 * Menu locations of the header and footer. With no menu assigned they print the links saved in their blocks.
 	 *
 	 * @since 1.0.0
 	 */
 	public function register_menus(): void {
 		register_nav_menus(
 			[
-				'primary'         => esc_html__( 'Header menu', 'aktheme' ),
-				'footer-main'     => esc_html__( 'Footer: Column 1', 'aktheme' ),
-				'footer-col-2'    => esc_html__( 'Footer: Column 2', 'aktheme' ),
-				'footer-col-3'    => esc_html__( 'Footer: Column 3', 'aktheme' ),
-				'footer-col-4'    => esc_html__( 'Footer: Column 4', 'aktheme' ),
-				'footer-region-1' => esc_html__( 'Footer: Region 1', 'aktheme' ),
-				'footer-region-2' => esc_html__( 'Footer: Region 2', 'aktheme' ),
-				'footer-region-3' => esc_html__( 'Footer: Region 3', 'aktheme' ),
-				'blog'            => esc_html__( 'Blog: Category bar (single articles)', 'aktheme' ),
+				'tk-header'   => esc_html__( 'Tankless: Header', 'aktheme' ),
+				'tk-services' => esc_html__( 'Tankless: Footer services', 'aktheme' ),
+				'tk-company'  => esc_html__( 'Tankless: Footer company', 'aktheme' ),
+				'tk-legal'    => esc_html__( 'Tankless: Footer legal links', 'aktheme' ),
 			]
 		);
 	}

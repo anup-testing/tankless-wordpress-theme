@@ -1,0 +1,33 @@
+// Sizing of core Button blocks inside page content. Selectors weigh three classes, so they win over the `.btn` rules.
+// A Buttons block with the class `btn-compact` keeps the smaller `.btn` size.
+
+.wp-block-buttons.btn-row {
+	gap: .9rem;
+}
+
+:where(.wp-block-post-content, .is-root-container) .wp-block-buttons:where(:not(.btn-compact)) .wp-block-button .wp-block-button__link {
+	align-items: center;
+	box-sizing: border-box;
+	cursor: pointer;
+	display: inline-flex;
+	font-size: var(--wp--custom--button--medium--size);
+	gap: var(--wp--preset--spacing--10);
+	justify-content: center;
+	letter-spacing: normal;
+	min-height: var(--wp--custom--button--medium--height);
+	overflow: hidden;
+	padding-inline: var(--wp--custom--button--medium--padding-x);
+	position: relative;
+	text-align: center;
+	text-decoration: none;
+	text-transform: none;
+}
+
+@media (max-width: 640px) {
+
+	:where(.wp-block-post-content, .is-root-container) .wp-block-buttons:where(:not(.btn-compact)) .wp-block-button .wp-block-button__link {
+		font-size: var(--wp--custom--button--medium-mobile--size);
+		min-height: var(--wp--custom--button--medium-mobile--height);
+		padding-inline: var(--wp--custom--button--medium-mobile--padding-x);
+	}
+}

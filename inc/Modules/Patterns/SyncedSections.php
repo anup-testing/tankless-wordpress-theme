@@ -15,11 +15,9 @@ use WP_Block_Patterns_Registry;
 /**
  * Class SyncedSections
  *
- * The sections that several pages share (offer banner, client testimonials, the closing call to action, achievements,
- * the career table, and every photo with labels on it) live in WordPress as synced patterns (Patterns > My patterns).
- * Every page shows the same one, so an edit made on any page, or in the pattern itself, changes all of them. The photo
- * sections ("photo-*") let each page override the photo and the label text (pattern overrides); their layout and
- * design stay shared.
+ * The sections that several pages share (reviews, recent updates and the closing call to action) live in WordPress as
+ * synced patterns (Patterns > My patterns). Every page shows the same one, so an edit made on any page, or in the
+ * pattern itself, changes all of them.
  *
  * The first time an administrator opens wp-admin, this creates each one from the theme's hidden source pattern. It
  * never updates or duplicates them afterwards (the team owns them from then on), and only recreates one that was
@@ -80,35 +78,15 @@ class SyncedSections implements Registrable {
 	 * @var array<string, array{title: string, pattern: string, copy?: string, replace?: array<string, string>, was?: string}>
 	 */
 	public const SECTIONS = [
-		'offer-banner'         => [
-			'title'   => 'Offer Banner',
-			'pattern' => 'aktheme/offer-banner',
-		],
-		'clients-testimonials' => [
-			'title'   => 'Testimonials – Global',
-			'pattern' => 'aktheme/clients-testimonials',
-		],
-		'cta-next-chapter'     => [
-			'title'   => 'CTA: Next Step',
-			'pattern' => 'aktheme/cta-next-chapter',
-		],
-		'achievements'         => [
-			'title'   => 'Our Achievements',
-			'pattern' => 'aktheme/achievements',
-		],
-		'photo-why-1'          => [
-			'title'   => 'Photo: Feature 1',
-			'pattern' => 'aktheme/photo-why-1',
-		],
-		'tk-reviews'           => [
+		'tk-reviews' => [
 			'title'   => 'Trusted Reviews',
 			'pattern' => 'aktheme/tk-reviews',
 		],
-		'tk-updates'           => [
+		'tk-updates' => [
 			'title'   => 'Recent Updates',
 			'pattern' => 'aktheme/tk-updates',
 		],
-		'tk-cta'               => [
+		'tk-cta'     => [
 			'title'   => 'CTA: Free Quote',
 			'pattern' => 'aktheme/tk-cta',
 		],
