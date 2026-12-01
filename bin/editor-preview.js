@@ -1,6 +1,7 @@
 /**
  * Screenshot of a page in the block editor's canvas, without signing in: WordPress's block editor components render
- * the page's blocks, with the editor's styles, inside a blank page.
+ * the page's blocks, with the editor's styles, inside a blank page. Like the post editor, it lays the page out as its
+ * template's Post Content block does and puts WordPress's global styles after the theme's.
  *
  *   npm run build && node bin/editor-preview.js <page-slug> <output.png> [width] [insert]
  *
@@ -49,8 +50,9 @@ const data = JSON.parse(
 	await page.goto( url, { waitUntil: 'load' } );
 
 	await page.evaluate(
-		async ( { content, settings, insert } ) => {
+		async ( { content, settings, insert, postContent } ) => {
 			const { element, blocks, blockEditor, blockLibrary } = window.wp;
+			const wpData = window.wp.data;
 			blockLibrary.registerCoreBlocks();
 
 			for ( const src of window.themeScripts ) {
@@ -73,6 +75,39 @@ const data = JSON.parse(
 						.map( ( type ) => blocks.createBlock( type.name ) )
 				: blocks.parse( content );
 
+			// As the post editor's global styles renderer does, then lets the theme's script react.
+			wpData.dispatch( 'core/editor' ).updateEditorSettings( {
+				...settings,
+				styles: [
+					...settings.styles.filter( ( s ) => ! s.isGlobalStyles ),
+					...settings.styles.filter( ( s ) => s.isGlobalStyles ),
+				],
+			} );
+			await new Promise( ( done ) => setTimeout( done, 100 ) );
+			const styles = wpData
+				.select( 'core/editor' )
+				.getEditorSettings().styles;
+
+			// The post editor's layout rules, from the template's Post Content block.
+			const sizes = settings.__experimentalFeatures?.layout || {};
+			const own = postContent?.layout || {};
+			const constrained =
+				! postContent ||
+				own.type === 'constrained' ||
+				own.inherit ||
+				own.contentSize ||
+				own.wideSize;
+			const layout = {
+				...sizes,
+				...own,
+				type: constrained ? 'constrained' : 'default',
+			};
+			// A default layout inside a group still gets the content width, but offers no full width.
+			const limited = constrained || ! postContent.atRoot;
+			const rootCss = limited
+				? `.is-root-container > :where(:not(.alignleft):not(.alignright):not(.alignfull)) { max-width: ${ sizes.contentSize }; margin-left: auto !important; margin-right: auto !important; } .is-root-container > .alignwide { max-width: ${ sizes.wideSize }; } .is-root-container > .alignfull { max-width: none; }`
+				: '';
+
 			function Editor() {
 				const [ value, setValue ] = element.useState( initial );
 				window.editorBlocks = value;
@@ -87,15 +122,15 @@ const data = JSON.parse(
 					},
 					h(
 						blockEditor.BlockCanvas,
-						{ height: '900px', styles: settings.styles },
+						{ height: '900px', styles },
+						h( 'style', null, rootCss ),
 						h( blockEditor.BlockList, {
-							className:
-								'wp-block-post-content is-layout-constrained has-global-padding',
-							// The theme's content and wide widths, so blocks can be wide or full width.
-							layout: {
-								type: 'constrained',
-								...settings.__experimentalFeatures?.layout,
-							},
+							className: `${
+								constrained
+									? 'is-layout-constrained'
+									: 'is-layout-flow'
+							} wp-block-post-content has-global-padding`,
+							layout,
 						} )
 					)
 				);
@@ -109,6 +144,7 @@ const data = JSON.parse(
 			content: data.content,
 			settings: data.settings,
 			insert: mode === 'insert',
+			postContent: data.postContent,
 		}
 	);
 
@@ -159,7 +195,24 @@ const data = JSON.parse(
 		} )
 	);
 
+	const widths = await frame.evaluate( () => {
+		const sections = [
+			...document.querySelectorAll( '.is-root-container > section' ),
+		];
+		const button = document.querySelector( '.btn .wp-block-button__link' );
+
+		return {
+			narrowSections: sections.filter(
+				( s ) =>
+					s.clientWidth < document.documentElement.clientWidth - 1
+			).length,
+			sections: sections.length,
+			button: button && getComputedStyle( button ).borderRadius,
+		};
+	} );
+
 	await browser.close();
+	console.log( JSON.stringify( widths ) );
 	inserted.forEach( ( line ) => console.log( line ) );
 	console.log( JSON.stringify( report ) );
 	errors.forEach( ( error ) => console.log( `script error: ${ error }` ) );

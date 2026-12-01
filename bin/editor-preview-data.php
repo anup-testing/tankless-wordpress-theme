@@ -33,8 +33,38 @@ $content = preg_replace_callback(
 	$page->post_content
 );
 
+/**
+ * The Post Content block of the template that shows this page: the editor lays the page out like it.
+ */
+$slug = get_page_template_slug( $page );
+
+if ( ! $slug ) {
+	$slug = (int) get_option( 'page_on_front' ) === $page->ID ? 'front-page' : ( 'post' === $page->post_type ? 'single' : 'page' );
+}
+
+$find = static function ( array $blocks, bool $top ) use ( &$find ): ?array {
+	foreach ( $blocks as $block ) {
+		if ( 'core/post-content' === $block['blockName'] ) {
+			return [ 'layout' => $block['attrs']['layout'] ?? (object) [], 'atRoot' => $top ];
+		}
+
+		$inner = 'core/pattern' === $block['blockName']
+			? parse_blocks( WP_Block_Patterns_Registry::get_instance()->get_registered( $block['attrs']['slug'] )['content'] ?? '' )
+			: $block['innerBlocks'];
+		$found = $find( $inner, false );
+
+		if ( $found ) {
+			return $found;
+		}
+	}
+
+	return null;
+};
+$template     = 'wp_block' === $page->post_type ? null : get_block_template( get_stylesheet() . '//' . $slug );
+$post_content = $template ? $find( parse_blocks( $template->content ), true ) : null;
+
 ob_start();
-wp_scripts()->do_items( [ 'wp-polyfill', 'wp-blocks', 'wp-block-editor', 'wp-block-library', 'wp-format-library', 'wp-components' ] );
+wp_scripts()->do_items( [ 'wp-polyfill', 'wp-blocks', 'wp-block-editor', 'wp-block-library', 'wp-format-library', 'wp-components', 'wp-data', 'wp-editor' ] );
 $scripts = ob_get_clean();
 
 $theme_scripts = [];
@@ -57,5 +87,6 @@ echo wp_json_encode(
 		'scripts'  => $scripts . '<script>window.themeScripts = ' . wp_json_encode( $theme_scripts ) . ';</script>',
 		'settings' => $settings,
 		'content'  => $content,
+		'postContent' => $post_content,
 	]
 );
