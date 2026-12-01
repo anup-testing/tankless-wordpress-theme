@@ -272,3 +272,12 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
 html[data-theme="light"] :is(main, :where(.is-root-container)) .benefit {
 	padding: 1.25rem;
 }
+
+// A picture shown whole, in its own shape, instead of being cropped to the frame.
+.photo-frame.photo-frame--whole {
+	aspect-ratio: auto;
+
+	img {
+		height: auto;
+	}
+}

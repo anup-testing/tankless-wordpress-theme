@@ -40,8 +40,8 @@ Checks: `npm run lint:all`, `npm run test:js`, `npm run test:e2e`, `npm run veri
 The theme is a WordPress Full Site Editing theme. Preserve that architecture when translating source pages; use the existing WordPress patterns, helpers, and asset URL conventions rather than turning the theme into a standalone static site.
 
 Where the owner asked for something different from the reference, keep the theme's version: posts are called "blog"
-rather than "guide", and the Home comparison section (`tankless/compare`) and the offer banner after it
-(`tankless/offer-banner`) follow the owner's own designs.
+rather than "guide". On the Home page the comparison section (`tankless/compare`), the offer banner after it
+(`tankless/offer-banner`) and the "Why go tankless" picture follow the owner's own designs.
 
 ## Working approach
 

@@ -4,7 +4,7 @@
 }
 
 // The editor gives images an inline `height: auto`; framed photos fill their frame, as on the site.
-.editor-styles-wrapper .photo-frame img {
+.editor-styles-wrapper .photo-frame:not(.photo-frame--whole) img {
 	height: 100% !important;
 	object-fit: cover;
 }

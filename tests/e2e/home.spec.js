@@ -188,3 +188,24 @@ test( 'the offer banner spans the whole screen', async ( { page } ) => {
 		expect( banner.width ).toBe( pageWidth );
 	}
 } );
+
+test( 'the "Why go tankless" picture is shown whole', async ( { page } ) => {
+	const picture = page.locator( '#why-tankless .photo-frame img' );
+
+	await picture.scrollIntoViewIfNeeded();
+	await expect
+		.poll( () => picture.evaluate( ( image ) => image.naturalWidth ) )
+		.toBeGreaterThan( 0 );
+
+	for ( const width of [ 1440, 390 ] ) {
+		await page.setViewportSize( { width, height: 800 } );
+
+		const difference = await picture.evaluate(
+			( image ) =>
+				image.clientWidth / image.clientHeight -
+				image.naturalWidth / image.naturalHeight
+		);
+
+		expect( Math.abs( difference ) ).toBeLessThan( 0.02 );
+	}
+} );
