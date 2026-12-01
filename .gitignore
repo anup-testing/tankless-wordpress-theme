@@ -1,0 +1,7 @@
+/node_modules/
+/vendor/
+/assets/build/
+.env.local
+.phpunit.result.cache
+/tests/e2e/results/
+__pycache__/

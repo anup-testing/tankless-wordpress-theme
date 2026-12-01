@@ -1,0 +1,41 @@
+{
+	"name": "aktheme",
+	"version": "1.0.0",
+	"description": "Tankless block theme",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+	},
+	"scripts": {
+		"build": "npm run build:assets && npm run build:blocks",
+		"build:assets": "wp-scripts build --config webpack.config.js",
+		"build:blocks": "wp-scripts build --config webpack.blocks.config.js --webpack-src-dir=src/blocks --output-path=assets/build/blocks --blocks-manifest",
+		"start": "npm-run-all --parallel start:assets start:blocks",
+		"start:assets": "wp-scripts start --config webpack.config.js",
+		"start:blocks": "wp-scripts start --config webpack.blocks.config.js --webpack-src-dir=src/blocks --output-path=assets/build/blocks --blocks-manifest",
+		"lint:all": "npm-run-all --continue-on-error lint:css lint:js lint:php",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+		"lint:js": "wp-scripts lint-js ./src ./tests ./bin",
+		"lint:php": "composer phpcs",
+		"lint:php:fix": "composer phpcs:fix",
+		"test": "npm-run-all test:js test:php",
+		"test:js": "wp-scripts test-unit-js --config=tests/js/jest.config.js",
+		"test:php": "composer phpunit",
+		"test:e2e": "playwright test --config=tests/e2e/playwright.config.js",
+		"verify:blocks": "node bin/verify-blocks.js",
+		"screenshots": "node bin/screenshots.js"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.63.0",
+		"@wordpress/scripts": "^31.8.0",
+		"@wordpress/stylelint-config": "^23.0.0",
+		"copy-webpack-plugin": "^13.0.0",
+		"mini-css-extract-plugin": "^2.10.2",
+		"npm-run-all": "^4.1.5",
+		"pixelmatch": "^5.3.0",
+		"pngjs": "^7.0.0",
+		"typescript": "^5.9.3",
+		"webpack-remove-empty-scripts": "^1.1.0"
+	}
+}

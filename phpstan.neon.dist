@@ -1,0 +1,9 @@
+includes:
+	- vendor/rtcamp/wp-phpstan/phpstan.neon.dist
+parameters:
+	bootstrapFiles:
+		- tests/php/phpstan-bootstrap.php
+	level: 5
+	paths:
+		- functions.php
+		- inc

@@ -1,0 +1,11 @@
+{
+  "extends": "@wordpress/stylelint-config/scss",
+  "ignoreFiles": [ "assets/**", "vendor/**", "node_modules/**" ],
+  "rules": {
+    "declaration-property-value-no-unknown": null,
+    "no-descending-specificity": null,
+    "selector-class-pattern": null,
+    "no-duplicate-selectors": null,
+    "declaration-property-unit-allowed-list": null
+  }
+}
