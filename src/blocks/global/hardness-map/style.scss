@@ -368,3 +368,8 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) ul.hardness-list 
 	height: 100%;
 	margin: 0;
 }
+
+// The map keeps its space below, which the layout's last-child rule would otherwise remove.
+.hardness-grid .wp-block-group > .hardness-map {
+	margin-bottom: 2rem;
+}
