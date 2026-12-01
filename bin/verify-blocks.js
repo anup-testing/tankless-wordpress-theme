@@ -3,7 +3,7 @@
  *
  * Parses, with WordPress's own block library and the built Tankless blocks:
  * - every block's default content,
- * - every published page, post and synced pattern,
+ * - every theme pattern, published page, post and synced pattern,
  * - or, when files are named, only those files.
  *
  * Needs a local WordPress with the theme active, WP-CLI and Playwright's Chromium. No login: the editor scripts are

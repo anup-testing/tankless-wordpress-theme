@@ -335,7 +335,7 @@ class Site implements Registrable {
 		}
 
 		$is_homev2      = $this->is_homev2_page();
-		$is_source_blog = is_home() || is_page( 'blog-post' );
+		$is_source_blog = is_page( 'blog-post' );
 		$is_source_page = is_page( [ 'installation', 'repair', 'maintenance', 'about' ] ) || $is_source_blog;
 
 		if ( $is_source_blog ) {

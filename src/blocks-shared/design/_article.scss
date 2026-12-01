@@ -100,3 +100,105 @@
 .post-card .wp-block-post-excerpt {
 	margin-bottom: 1em;
 }
+
+// Post listings (patterns/tk-post-grid.php).
+.post-card h2 {
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+
+	a:hover {
+		color: var(--brand-ink);
+	}
+}
+
+.section .wp-block-query-pagination {
+	margin-top: 2.5rem;
+}
+
+// The newest post leads the first page.
+body:not(.paged) .blog-grid > li:first-child {
+	grid-column: 1 / -1;
+	margin-bottom: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+
+	.card.post-card.post-card {
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+		align-items: center;
+		padding: 0;
+		border: 0;
+		background: none;
+		box-shadow: none;
+		backdrop-filter: none;
+	}
+
+	.post-card-media {
+		border-radius: var(--radius-lg);
+	}
+
+	h2.wp-block-post-title {
+		font-size: var(--fs-h2);
+		line-height: var(--lh-h2);
+	}
+
+	.wp-block-post-excerpt p {
+		font-size: var(--fs-lg);
+		line-height: var(--lh-lg);
+		color: var(--muted);
+	}
+
+	.wp-block-read-more {
+		padding: .95rem 1.6rem;
+		border-radius: 980px;
+		background: var(--brand);
+		color: #fff;
+		line-height: 1rem;
+		margin-top: .75rem;
+	}
+}
+
+html[data-theme="dark"] body:not(.paged) .blog-grid > li:first-child .wp-block-read-more {
+	color: #000;
+}
+
+@media (max-width: 960px) {
+
+	body:not(.paged) .blog-grid > li:first-child .card.post-card.post-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+// Search field of the search results and 404 pages.
+.hero .wp-block-search {
+	max-width: 36rem;
+	margin: 0 0 1.5rem;
+
+	.wp-block-search__inside-wrapper {
+		gap: .5rem;
+	}
+
+	.wp-block-search__input {
+		padding: .85rem 1.25rem;
+		border: 1px solid var(--line);
+		border-radius: 980px;
+		background: var(--surface);
+		color: var(--ink);
+	}
+
+	.wp-block-search__button {
+		margin: 0;
+		padding: .85rem 1.4rem;
+		border: 0;
+		border-radius: 980px;
+		background: var(--brand);
+		color: #fff;
+		font-weight: 600;
+		cursor: pointer;
+	}
+}
+
+@media (max-width: 960px) {
+
+	.hero .contact-narrow .wp-block-search {
+		margin-inline: auto;
+	}
+}

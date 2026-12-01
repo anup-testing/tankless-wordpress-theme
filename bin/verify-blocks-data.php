@@ -40,6 +40,12 @@ foreach ( ( new Defaults() )->all( $names ) as $name => $markup ) {
 }
 
 if ( 'all' === ( $args[0] ?? '' ) ) {
+	foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
+		if ( str_starts_with( $pattern['name'], 'aktheme/' ) ) {
+			$contents[ "pattern: {$pattern['name']}" ] = $pattern['content'];
+		}
+	}
+
 	foreach ( get_posts( [ 'post_type' => [ 'page', 'post', 'wp_block' ], 'numberposts' => -1, 'post_status' => 'publish' ] ) as $post ) {
 		$contents[ "$post->post_type: $post->post_name" ] = $post->post_content;
 	}
