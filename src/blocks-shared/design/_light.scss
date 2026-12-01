@@ -182,7 +182,8 @@ video {
 	align-items: start;
 }
 
-.about-two > * {
+// Columns line up at the top; a heading placed directly in the grid keeps its own space.
+.about-two > .wp-block-group {
 	margin-block: 0;
 }
 
