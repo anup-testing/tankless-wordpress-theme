@@ -3,8 +3,9 @@
  * the page's blocks, with the editor's styles, inside a blank page. Like the post editor, it lays the page out as its
  * template's Post Content block does and puts WordPress's global styles after the theme's.
  *
- *   npm run build && node bin/editor-preview.js <page-slug> <output.png> [width] [insert]
+ *   npm run build && node bin/editor-preview.js <page-slug> <output.png> [width] [insert|dark]
  *
+ * With `dark`, the site's light/dark switch is set to dark first.
  * With `insert`, a new copy of every section block is inserted instead of showing the page's content (the page still
  * supplies the editor's settings). Prints each top-level block with the number of blocks inside it, and any element
  * wider than the canvas.
@@ -41,6 +42,13 @@ const data = JSON.parse(
 	const errors = [];
 
 	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+
+	if ( mode === 'dark' ) {
+		await page.addInitScript( () =>
+			window.localStorage.setItem( 'theme', 'dark' )
+		);
+	}
+
 	await page.route( url, ( route ) =>
 		route.fulfill( {
 			contentType: 'text/html',

@@ -30,7 +30,8 @@ blocks, one page at a time.
 - `bin/migrate-content.php` converts a page's saved sections to blocks. Back up the database first.
 - To look right in the editor, templates that show page content use a constrained Post Content block (otherwise
   sections are boxed to the content width), and `src/blocks-shared/editor.js` puts WordPress's global styles before the
-  theme's, as on the site. `bin/editor-preview.js` reproduces both editor behaviours.
+  theme's, as on the site. `bin/editor-preview.js` reproduces both editor behaviours. The editor canvas follows the site's light/dark
+  switch (`localStorage.theme`); add `dark` to the preview command to see it dark.
 - `patterns/tk-header.php` and `patterns/tk-footer.php` provide the header and footer.
 - Blog articles are native WordPress posts rendered by `templates/single.html` (`patterns/tk-single.php`). A post
   without a featured image uses its first content image on cards (`inc/Modules/Blog/SinglePost.php`).

@@ -33,26 +33,44 @@ subscribe( () => {
 }, 'core/editor' );
 
 /**
- * The editor canvas shows the light design, which is what a visitor sees first.
+ * The colour mode chosen with the site's light/dark switch, which this browser remembers. Without a choice it is the
+ * light design, as on a first visit.
  */
-const withLightCanvas = createHigherOrderComponent(
-	( BlockEdit ) =>
-		function LightCanvas( props ) {
-			useEffect( () => {
-				const frame = document.querySelector(
-					'iframe[name="editor-canvas"]'
-				);
-				const canvas = frame?.contentDocument || document;
+function colourMode() {
+	try {
+		return window.localStorage.getItem( 'theme' ) || 'light';
+	} catch {
+		return 'light';
+	}
+}
 
-				// On both elements: WordPress rewrites `html` selectors of editor styles to the canvas body.
-				[ canvas.documentElement, canvas.body ].forEach( ( element ) =>
-					element?.setAttribute( 'data-theme', 'light' )
-				);
-			}, [] );
+/** Shows the chosen colour mode in the editor canvas. */
+function paintCanvas() {
+	const frame = document.querySelector( 'iframe[name="editor-canvas"]' );
+	const canvas = frame?.contentDocument || document;
+
+	// On both elements: WordPress rewrites `html` selectors of editor styles to the canvas body.
+	[ canvas.documentElement, canvas.body ].forEach( ( element ) =>
+		element?.setAttribute( 'data-theme', colourMode() )
+	);
+}
+
+// The switch used on the site in another tab changes the editor at once.
+window.addEventListener( 'storage', ( event ) => {
+	if ( 'theme' === event.key ) {
+		paintCanvas();
+	}
+} );
+
+const withColourMode = createHigherOrderComponent(
+	( BlockEdit ) =>
+		function ColourMode( props ) {
+			// The canvas exists once its blocks are shown.
+			useEffect( paintCanvas, [] );
 
 			return <BlockEdit { ...props } />;
 		},
-	'withLightCanvas'
+	'withColourMode'
 );
 
-addFilter( 'editor.BlockEdit', 'tankless/light-canvas', withLightCanvas );
+addFilter( 'editor.BlockEdit', 'tankless/colour-mode', withColourMode );
