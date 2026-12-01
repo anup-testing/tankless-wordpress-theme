@@ -15,6 +15,14 @@ html:root body :is(main, :where(.is-root-container)) section.section.offer-secti
 	padding-top: 4.5rem;
 }
 
+// The banner runs from one edge of the screen to the other.
+.offer-section.offer-section > .container {
+	width: 100%;
+	max-width: none;
+	margin-inline: 0;
+	padding-inline: 0;
+}
+
 .offer-banner {
 	position: relative;
 	display: grid;
@@ -23,7 +31,8 @@ html:root body :is(main, :where(.is-root-container)) section.section.offer-secti
 	gap: 2rem;
 	align-items: center;
 	min-height: 16rem;
-	padding: 2.5rem clamp(1.5rem, 4vw, 4.375rem);
+	// Its text stays in line with the page content.
+	padding: 2.5rem max(1.5rem, (100% - 75rem) / 2);
 	background: linear-gradient(120deg, #29aae2, #007bff);
 
 	> * {

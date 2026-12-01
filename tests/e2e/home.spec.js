@@ -174,3 +174,17 @@ test( 'the offer product reaches past the banner above and below', async ( {
 	expect( unit.y ).toBeLessThan( banner.y );
 	expect( unit.y + unit.height ).toBeGreaterThan( banner.y + banner.height );
 } );
+
+test( 'the offer banner spans the whole screen', async ( { page } ) => {
+	for ( const width of [ 1920, 1280, 390 ] ) {
+		await page.setViewportSize( { width, height: 800 } );
+
+		const banner = await page.locator( '.offer-banner' ).boundingBox();
+		const pageWidth = await page.evaluate(
+			() => document.documentElement.clientWidth
+		);
+
+		expect( banner.x ).toBe( 0 );
+		expect( banner.width ).toBe( pageWidth );
+	}
+} );
