@@ -12,7 +12,7 @@
 		"contact"
 	],
 	"version": "1.0.0",
-	"textdomain": "aktheme",
+	"textdomain": "tankless",
 	"supports": {
 		"anchor": true,
 		"html": false,

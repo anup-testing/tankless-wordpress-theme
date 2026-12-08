@@ -1,17 +1,17 @@
 <?php
 /**
  * Title: Tankless Page: Contact Us
- * Slug: aktheme/tk-page-contact
+ * Slug: tankless/tk-page-contact
  * Description: The whole Contact Us page. Insert it into an empty page.
- * Categories: ak-pages, tankless
+ * Categories: tankless-pages, tankless
  * Block Types: core/post-content
  * Post Types: page
  * Viewport Width: 1440
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
-use AK\Theme\Modules\Tankless\Site;
+use Tankless\Theme\Modules\Tankless\Site;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

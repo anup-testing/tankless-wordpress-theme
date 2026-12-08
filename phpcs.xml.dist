@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="AK Theme">
+<ruleset name="Tankless">
 	<description>PHPCS rules for the theme.</description>
 
 	<file>.</file>
@@ -21,7 +21,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="aktheme"/>
+				<element value="tankless"/>
 			</property>
 		</properties>
 	</rule>
@@ -29,9 +29,9 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="aktheme"/>
-				<element value="AKTHEME"/>
-				<element value="AK\Theme"/>
+				<element value="tankless"/>
+				<element value="TANKLESS"/>
+				<element value="Tankless\Theme"/>
 			</property>
 		</properties>
 	</rule>

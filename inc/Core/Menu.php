@@ -2,12 +2,12 @@
 /**
  * Menu registration.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Core;
+namespace Tankless\Theme\Core;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -35,10 +35,10 @@ class Menu implements Registrable {
 	public function register_menus(): void {
 		register_nav_menus(
 			[
-				'tk-header'   => esc_html__( 'Tankless: Header', 'aktheme' ),
-				'tk-services' => esc_html__( 'Tankless: Footer services', 'aktheme' ),
-				'tk-company'  => esc_html__( 'Tankless: Footer company', 'aktheme' ),
-				'tk-legal'    => esc_html__( 'Tankless: Footer legal links', 'aktheme' ),
+				'tk-header'   => esc_html__( 'Tankless: Header', 'tankless' ),
+				'tk-services' => esc_html__( 'Tankless: Footer services', 'tankless' ),
+				'tk-company'  => esc_html__( 'Tankless: Footer company', 'tankless' ),
+				'tk-legal'    => esc_html__( 'Tankless: Footer legal links', 'tankless' ),
 			]
 		);
 	}

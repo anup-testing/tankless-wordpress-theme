@@ -1,10 +1,11 @@
 /**
- * Sizing estimator. Peak flow = sum of the fixtures running at once (GPM). Required BTU = GPM x 500 x temperature
- * rise (F) / efficiency.
+ * Sizing estimator. Peak flow = sum of the fixtures running at once (GPM, shown as L/min first). Required BTU/h = GPM x 500
+ * x temperature rise (F) / efficiency.
  */
 import { $, $$ } from '../../../blocks-shared/view-helpers';
 
 const TARGET_C = 41; // About 105F delivered temperature, usual for showers and faucets.
+const LITRES_PER_GALLON = 3.785;
 const EFFICIENCY = 0.95; // Condensing gas unit.
 const CIRCUMFERENCE = 2 * Math.PI * 80;
 const MAX_PER_FIXTURE = 6;
@@ -17,12 +18,12 @@ const SIZES = [
 	[
 		160000,
 		'Mid-size',
-		'A mid-capacity whole-home unit (roughly 150–160k BTU) is a typical fit.',
+		'A mid-capacity whole-home unit (roughly 150,000–160,000 BTU/h) is a typical fit.',
 	],
 	[
 		199000,
 		'Whole-home',
-		'A full-capacity residential unit (about 199k BTU) is likely needed. Gas line and meter capacity should be checked.',
+		'A full-capacity residential unit (about 199,000 BTU/h) is likely needed. Gas line and meter capacity should be checked.',
 	],
 	[
 		Infinity,
@@ -63,13 +64,15 @@ function initCalculator( root ) {
 			0
 		);
 		const inlet = parseInt( temperature.value, 10 );
-		const rise = Math.round( ( TARGET_C - inlet ) * 1.8 );
+		const riseC = TARGET_C - inlet;
+		const rise = Math.round( riseC * 1.8 );
 		const btu = ( flow * 500 * rise ) / EFFICIENCY;
 		const [ , size, description ] =
 			flow === 0 ? NOTHING : SIZES.find( ( [ max ] ) => btu <= max );
 
+		output( 'lpm', ( flow * LITRES_PER_GALLON ).toFixed( 1 ) );
 		output( 'gpm', flow.toFixed( 1 ) );
-		output( 'rise', rise );
+		output( 'rise', `${ riseC }°C (${ rise }°F) to reach ${ TARGET_C }°C` );
 		output( 'size', size );
 		output( 'desc', description );
 		output( 'inlet', `${ inlet }°C` );

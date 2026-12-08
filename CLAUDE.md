@@ -44,8 +44,16 @@ Checks: `npm run lint:all`, `npm run test:js`, `npm run test:e2e`, `npm run veri
 The theme is a WordPress Full Site Editing theme. Preserve that architecture when translating source pages; use the existing WordPress patterns, helpers, and asset URL conventions rather than turning the theme into a standalone static site.
 
 Where the owner asked for something different from the reference, keep the theme's version: posts are called "blog"
-rather than "guide". On the Home page the comparison section (`tankless/compare`), the offer banner after it
-(`tankless/offer-banner`) and the "Why go tankless" picture follow the owner's own designs.
+rather than "guide". On the Home page the comparison section (`tankless/compare`), the offer banner
+(`tankless/offer-banner`), the "Why Choose The Tankless" cards (`tankless/why-choose`) and the "Why go tankless"
+picture follow the owner's own designs. So do the Home page's alternating section colours and moving corner light
+(`src/blocks-shared/design/_home.scss`). The footer has a plain background, without the
+reference's blue glows. The site opens in dark mode, not the reference's light; Appearance → Theme Settings can turn
+the visitor's light switch off (`inc/Modules/Tankless/ColorMode.php`). The blog page
+follows the live thetankless.ca/blog: no hero, an "Our Blog" heading with its introduction, then three equal cards
+(picture, author, title) (`patterns/blog-page.php`). On an
+article, the post's featured image sits beside the title, as on the live site, instead of the reference's product
+picture (`patterns/tk-single.php`).
 
 ## Working approach
 

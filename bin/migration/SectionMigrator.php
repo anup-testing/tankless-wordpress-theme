@@ -2,12 +2,12 @@
 /**
  * Turns the imported Group sections of a page into tankless/* section blocks.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 // phpcs:ignoreFile -- One-off command line tool.
 
-namespace AK\Theme\Bin;
+namespace Tankless\Theme\Bin;
 
 use DOMDocument;
 use DOMElement;
@@ -89,8 +89,8 @@ final class SectionMigrator {
 		$blocks = parse_blocks( $content );
 
 		foreach ( $blocks as $index => $block ) {
-			if ( 'core/pattern' === $block['blockName'] && 'aktheme/tk-page-contact' === ( $block['attrs']['slug'] ?? '' ) ) {
-				$pattern = \WP_Block_Patterns_Registry::get_instance()->get_registered( 'aktheme/tk-page-contact' );
+			if ( 'core/pattern' === $block['blockName'] && 'tankless/tk-page-contact' === ( $block['attrs']['slug'] ?? '' ) ) {
+				$pattern = \WP_Block_Patterns_Registry::get_instance()->get_registered( 'tankless/tk-page-contact' );
 
 				if ( $pattern ) {
 					$blocks[ $index ] = [ 'blockName' => null, 'attrs' => [], 'innerBlocks' => [], 'innerHTML' => '', 'innerContent' => [ $pattern['content'] ] ];

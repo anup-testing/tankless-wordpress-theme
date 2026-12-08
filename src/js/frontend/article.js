@@ -13,7 +13,7 @@ function buildToc( mount, headings ) {
 	const navigation = document.createElement( 'nav' );
 
 	navigation.setAttribute( 'aria-label', 'Table of contents' );
-	summary.textContent = 'On this page';
+	summary.textContent = 'In this article';
 	details.open = ! window.matchMedia( NARROW ).matches;
 
 	headings.forEach( ( heading, i ) => {

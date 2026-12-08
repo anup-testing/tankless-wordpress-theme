@@ -1,17 +1,17 @@
 <?php
 /**
  * Title: Tankless: Article
- * Slug: aktheme/tk-single
+ * Slug: tankless/tk-single
  * Description: The single post layout: hero, article with its table of contents, related posts and the free quote.
  * Categories: tankless
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
-use AK\Theme\Modules\Patterns\SyncedSections;
-use AK\Theme\Modules\Tankless\Site;
+use Tankless\Theme\Modules\Patterns\SyncedSections;
+use Tankless\Theme\Modules\Tankless\Site;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -22,37 +22,43 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group container post-hero hero-grid"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:group {"className":"breadcrumb","layout":{"type":"default"}} -->
 <div class="wp-block-group breadcrumb"><!-- wp:paragraph -->
-<p><a href="<?php echo esc_url( Site::url() ); ?>"><?php esc_html_e( 'Home', 'aktheme' ); ?></a><span>/</span><a href="<?php echo esc_url( Site::url( 'blog' ) ); ?>"><?php esc_html_e( 'Blog', 'aktheme' ); ?></a><span>/</span></p>
+<p><a href="<?php echo esc_url( Site::url() ); ?>"><?php esc_html_e( 'Home', 'tankless' ); ?></a><span>/</span><a href="<?php echo esc_url( Site::url( 'blog' ) ); ?>"><?php esc_html_e( 'Blog', 'tankless' ); ?></a><span>/</span></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:post-terms {"term":"category"} /--></div>
+<!-- wp:post-title {"level":0,"isLink":false} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"post-meta post-meta--dark","layout":{"type":"default"}} -->
-<div class="wp-block-group post-meta post-meta--dark"><!-- wp:post-terms {"term":"category"} /-->
-
-<!-- wp:post-date {"format":"M j, Y"} /-->
-
-<!-- wp:post-time-to-read {"displayAsRange":false} /--></div>
-<!-- /wp:group -->
+<!-- wp:post-terms {"term":"category","className":"post-eyebrow"} /-->
 
 <!-- wp:post-title {"level":1} /-->
 
-<!-- wp:post-excerpt {"className":"hero-lead","excerptLength":100} /--></div>
+<!-- wp:post-excerpt {"className":"hero-lead","excerptLength":100} /-->
+
+<!-- wp:buttons {"className":"btn-row post-hero-actions"} -->
+<div class="wp-block-buttons btn-row post-hero-actions"><!-- wp:button {"className":"btn btn--primary"} -->
+<div class="wp-block-button btn btn--primary"><a class="wp-block-button__link wp-element-button" href="#contact"><?php esc_html_e( 'Book a Consultation', 'tankless' ); ?></a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"btn btn--outline"} -->
+<div class="wp-block-button btn btn--outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( Site::url( 'contact-us' ) ); ?>"><?php esc_html_e( 'Find Dealer Nearby', 'tankless' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:group {"className":"post-meta post-meta--dark","layout":{"type":"default"}} -->
+<div class="wp-block-group post-meta post-meta--dark"><!-- wp:post-date {"format":"M j, Y"} /-->
+
+<!-- wp:post-time-to-read {"displayAsRange":false} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"hero-unit"} -->
-<figure class="wp-block-image size-full hero-unit"><img src="<?php echo esc_url( Site::image( 'tankless-unit.png' ) ); ?>" alt="<?php esc_attr_e( 'The Tankless wall-mounted water heater', 'aktheme' ); ?>"/></figure>
-<!-- /wp:image --></div>
+<!-- wp:post-featured-image {"className":"post-cover hero-cover"} /--></div>
 <!-- /wp:group --></section>
 <!-- /wp:tankless/sub-hero -->
 
 <!-- wp:group {"tagName":"section","align":"full","className":"section section--white post-section","layout":{"type":"default"}} -->
 <section class="wp-block-group alignfull section section--white post-section"><!-- wp:group {"className":"container post-layout","layout":{"type":"default"}} -->
 <div class="wp-block-group container post-layout"><!-- wp:group {"tagName":"article","className":"prose","layout":{"type":"default"}} -->
-<article class="wp-block-group prose"><!-- wp:post-featured-image {"className":"post-cover"} /-->
-
-<!-- wp:post-content {"layout":{"type":"default"}} /--></article>
+<article class="wp-block-group prose"><!-- wp:post-content {"layout":{"type":"default"}} /--></article>
 <!-- /wp:group -->
 
 <!-- wp:group {"tagName":"aside","className":"post-aside","layout":{"type":"default"}} -->
@@ -62,16 +68,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- wp:group {"className":"card post-cta","layout":{"type":"default"}} -->
 <div class="wp-block-group card post-cta"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Not sure what fits your home?', 'aktheme' ); ?></h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Free Consultations', 'tankless' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( "Tell us about your home and we'll come back with a clear, no-pressure quote.", 'aktheme' ); ?></p>
+<p><?php esc_html_e( "Endless hot water, engineered on demand. Professionally installed across Ontario.", 'tankless' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"className":"btn-row btn-compact"} -->
 <div class="wp-block-buttons btn-row btn-compact"><!-- wp:button {"className":"btn btn--primary btn--block"} -->
-<div class="wp-block-button btn btn--primary btn--block"><a class="wp-block-button__link wp-element-button" href="#contact"><?php esc_html_e( 'Get a free consultation', 'aktheme' ); ?></a></div>
+<div class="wp-block-button btn btn--primary btn--block"><a class="wp-block-button__link wp-element-button" href="#contact"><?php esc_html_e( 'Book a Consultation', 'tankless' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></aside>
@@ -83,7 +89,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <section class="wp-block-group alignfull section section--alt"><!-- wp:group {"className":"container","layout":{"type":"default"}} -->
 <div class="wp-block-group container"><!-- wp:group {"className":"section-head","layout":{"type":"default"}} -->
 <div class="wp-block-group section-head"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Keep reading', 'aktheme' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Keep reading', 'tankless' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
@@ -105,14 +111,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- wp:post-excerpt {"excerptLength":40} /-->
 
-<!-- wp:read-more {"content":"<?php esc_html_e( 'Read the blog', 'aktheme' ); ?>","className":"link-arrow"} /--></div>
+<!-- wp:read-more {"content":"<?php esc_html_e( 'Read the blog', 'tankless' ); ?>","className":"link-arrow"} /--></div>
 <!-- /wp:group --></article>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'More blogs are on the way.', 'aktheme' ); ?></p>
+<p><?php esc_html_e( 'More blogs are on the way.', 'tankless' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query --></div>

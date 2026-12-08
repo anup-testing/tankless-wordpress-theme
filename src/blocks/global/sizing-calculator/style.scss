@@ -160,6 +160,8 @@
 }
 
 .gauge-value small {
+	max-width: 8.5rem;
+	margin-inline: auto;
 	font-size: 0.8125rem;
 	line-height: 1.25rem;
 	color: #a0a0a0;

@@ -1,12 +1,12 @@
 <?php
 /**
  * Title: Tankless Sizing Calculator
- * Slug: aktheme/tk-calculator
+ * Slug: tankless/tk-calculator
  * Description: Estimates peak flow and unit size from the fixtures running at once.
  * Categories: tankless
  * Viewport Width: 1440
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 

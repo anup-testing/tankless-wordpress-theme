@@ -34,13 +34,19 @@ subscribe( () => {
 
 /**
  * The colour mode chosen with the site's light/dark switch, which this browser remembers. Without a choice it is the
- * light design, as on a first visit.
+ * dark design, as on a first visit. window.tanklessDarkOnly is set when the theme setting turns the switch off.
  */
 function colourMode() {
+	if ( window.tanklessDarkOnly ) {
+		return 'dark';
+	}
+
 	try {
-		return window.localStorage.getItem( 'theme' ) || 'light';
+		return window.localStorage.getItem( 'theme' ) === 'light'
+			? 'light'
+			: 'dark';
 	} catch {
-		return 'light';
+		return 'dark';
 	}
 }
 

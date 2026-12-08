@@ -2,12 +2,12 @@
 /**
  * Serialized block markup, exactly as the block editor saves it.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 // phpcs:ignoreFile -- One-off command line tool.
 
-namespace AK\Theme\Bin;
+namespace Tankless\Theme\Bin;
 
 /**
  * Builders for the few blocks the sections are made of.

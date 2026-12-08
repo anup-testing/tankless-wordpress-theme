@@ -2,12 +2,12 @@
 /**
  * Theme assets registration.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Core;
+namespace Tankless\Theme\Core;
 
 use rtCamp\WPPrimitives\AssetLoader;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
@@ -28,14 +28,14 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	 * Asset handle prefix, namespacing this theme's handles. Overrides the
 	 * framework default; read by AssetLoader::handle().
 	 */
-	public const HANDLE_PREFIX = 'ak-';
+	public const HANDLE_PREFIX = 'tankless-';
 
 	/**
 	 * Constructor.
 	 */
 	public function __construct() {
 		parent::__construct(
-			AKTHEME_PATH,
+			TANKLESS_PATH,
 			get_template_directory_uri(),
 			'assets/build'
 		);
@@ -45,27 +45,27 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	 * Whether Tailwind CSS is enabled for this theme.
 	 *
 	 * Off by default. The scaffold's Tailwind feature flips
-	 * AKTHEME_ENABLE_TAILWIND to true in functions.php when enabled.
+	 * TANKLESS_ENABLE_TAILWIND to true in functions.php when enabled.
 	 *
 	 * Resolved at enqueue time (not in the constructor) so the
-	 * aktheme_tailwind_enabled filter can be added by child themes or
+	 * tankless_tailwind_enabled filter can be added by child themes or
 	 * plugins that load after this one.
 	 *
 	 * To force-enable or disable before the theme loads, define the constant in
 	 * wp-config.php or a must-use plugin:
 	 *
-	 *   define( 'AKTHEME_ENABLE_TAILWIND', true );
-	 *   define( 'AKTHEME_ENABLE_TAILWIND', false );
+	 *   define( 'TANKLESS_ENABLE_TAILWIND', true );
+	 *   define( 'TANKLESS_ENABLE_TAILWIND', false );
 	 *
 	 * To override at runtime (e.g. from a child theme or plugin):
 	 *
-	 *   add_filter( 'aktheme_tailwind_enabled', '__return_true' );
-	 *   add_filter( 'aktheme_tailwind_enabled', '__return_false' );
+	 *   add_filter( 'tankless_tailwind_enabled', '__return_true' );
+	 *   add_filter( 'tankless_tailwind_enabled', '__return_false' );
 	 */
 	private function is_tailwind_enabled(): bool {
 		return (bool) apply_filters(
-			'aktheme_tailwind_enabled',
-			AKTHEME_ENABLE_TAILWIND
+			'tankless_tailwind_enabled',
+			TANKLESS_ENABLE_TAILWIND
 		);
 	}
 

@@ -1,51 +1,112 @@
+// Reasons in bordered cards on a near-black section, dark in both colour modes, as designed: three across, then a wide
+// card with the product picture beside one more.
 .why {
-	--c-feature: #151a22;
-	--c-pricing: #10222f;
-	--c-start: #0f2c42;
-	--c-warranty: #17242d;
-	--c-canada: #1d1f23;
+	--ink: #fff;
+	--body: #9aa4b0;
+	--muted: #9aa4b0;
+	--brand-ink: var(--brand);
 }
 
-html[data-theme="light"] .why {
-	--c-feature: #f7f6f2;
-	--c-pricing: #e6f3fc;
-	--c-start: #d3ecfc;
-	--c-warranty: #dde8ef;
-	--c-canada: #efeff1;
+html body :is(main, :where(.is-root-container)) section.section.why:nth-of-type(n) {
+	background: #050709;
+	color: var(--body);
+	border: 0;
 }
 
-html[data-theme="light"] body :is(main, :where(.is-root-container)) section.section.why:nth-of-type(n) {
-	background: #fff;
+// The heading sits left and the introduction right, level with the heading's last lines.
+.why .why-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.25rem 3rem;
+	max-width: none;
+	margin-bottom: 2rem;
 }
 
-.why .section-head h2 {
-	max-width: 20ch;
-	margin-inline: auto;
+.why-head > *,
+.why-head-title > * {
+	margin-block: 0;
+}
+
+.why-head-title {
+	flex: 0 1 36rem;
+}
+
+.why-head-title > p {
+	margin-bottom: .75rem;
+}
+
+.why .eyebrow {
+	margin: 0;
+	font-size: .75rem;
+	line-height: 1.25rem;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+
+	// The two dashes before the label.
+	&::before {
+		content: "";
+		width: 1.5rem;
+		height: 2px;
+		background: linear-gradient(90deg, currentcolor 45%, transparent 45% 55%, currentcolor 55%);
+	}
+}
+
+.why .why-head h2 {
+	margin: 0;
+	font-size: clamp(2rem, 1.3rem + 2vw, 2.875rem);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -.02em;
 	text-wrap: balance;
+}
+
+.why .why-head .why-head-intro {
+	max-width: 19rem;
+	margin: 0 2rem 0 0;
+	font-size: var(--fs-sm);
+	line-height: var(--lh-sm);
 }
 
 .why-grid {
 	display: grid;
-	grid-template-columns: 1.27fr 1fr 1fr;
-	grid-auto-rows: minmax(15rem, auto);
-	gap: .625rem;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.75rem .8125rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
+.why-grid > .why-card {
+	margin: 0;
+}
+
 .why-card {
 	display: flex;
 	flex-direction: column;
+	align-items: flex-start;
 	min-width: 0;
-	padding: 1.625rem;
-	border-radius: var(--radius);
-	color: var(--body);
+	min-height: 14.5rem;
+	padding: 1.5rem;
+	border: 1px solid rgba(255, 255, 255, .08);
+	border-radius: 1.25rem;
+	background: #0e1113;
+	transition: border-color var(--t-fast);
+
+	&:hover {
+		border-color: rgba(30, 155, 232, .45);
+	}
+}
+
+.why-card > * {
+	margin-block: 0;
 }
 
 .why-card h3 {
-	margin-bottom: .5rem;
+	margin: 0 0 .5rem;
 	font-size: 1.125rem;
+	font-weight: 700;
 	line-height: 1.75rem;
 }
 
@@ -60,51 +121,77 @@ html[data-theme="light"] body :is(main, :where(.is-root-container)) section.sect
 	padding-left: 1.2em;
 }
 
-.why-card--feature {
-	grid-row: span 2;
-	background: var(--c-feature);
-	padding-bottom: 0;
-	overflow: hidden;
+// Each icon stands on a white tile.
+.why-card > .wp-block-spacer.has-icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 50px;
+	min-height: 50px;
+	margin: 0 0 1.25rem;
+	border-radius: .75rem;
+	background: #fff;
+	color: var(--brand);
+
+	&::after {
+		width: 24px;
+		height: 24px;
+	}
 }
 
-// Two classes, so the photo keeps overhanging the card: the layout's last-child rule would reset the margin.
+.why-card--canada > .wp-block-spacer.has-icon {
+	color: #d52b1e;
+}
+
+// The wide card: text on the left, the product on the right.
+.why-card.why-card--feature {
+	display: grid;
+	grid-column: span 2;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-rows: auto auto auto 1fr;
+	column-gap: 2rem;
+	justify-items: start;
+	min-height: 21rem;
+}
+
+.why-card--feature > * {
+	grid-column: 1;
+}
+
+.why-card--feature > p {
+	max-width: 26rem;
+}
+
 .why-card.why-card--feature > figure {
-	margin: auto auto -3.5rem;
-	padding-top: 1.5rem;
-}
+	grid-area: 1 / 2 / span 4;
+	align-self: center;
+	margin: 0 1.5rem 0 0;
 
-.why-card--feature > figure img {
-	display: block;
-	width: auto;
-	height: 18rem;
-}
-
-.why-card--pricing {
-	background: var(--c-pricing);
-}
-
-.why-card--start {
-	background: var(--c-start);
-}
-
-.why-card--warranty {
-	background: var(--c-warranty);
-}
-
-.why-card--canada {
-	background: var(--c-canada);
+	img {
+		display: block;
+		width: auto;
+		height: 15rem;
+		margin: 0;
+		padding: 0;
+		filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .5));
+	}
 }
 
 @media (max-width: 960px) {
 
 	.why-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		grid-auto-rows: auto;
+		gap: .8125rem;
 	}
 
-	.why-card--feature {
+	.why-card--warranty,
+	.why-card--canada,
+	.why-card.why-card--feature {
 		grid-column: 1 / -1;
-		grid-row: auto;
+	}
+
+	.why-card {
+		min-height: 0;
 	}
 }
 
@@ -113,24 +200,17 @@ html[data-theme="light"] body :is(main, :where(.is-root-container)) section.sect
 	.why-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
-}
 
-.why-grid > .why-card {
-	margin: 0;
-}
-
-.why-card > .wp-block-spacer.has-icon {
-	flex: none;
-	width: 40px;
-	margin: 0 0 2rem;
-	color: var(--brand-ink);
-
-	&::after {
-		width: 40px;
-		height: 40px;
+	// The product moves below the text.
+	.why-card.why-card--feature {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		min-height: 0;
 	}
-}
 
-.why-card--canada > .wp-block-spacer.has-icon {
-	color: #d52b1e;
+	.why-card.why-card--feature > figure {
+		grid-area: auto;
+		justify-self: center;
+		margin: 1.75rem 0 0;
+	}
 }

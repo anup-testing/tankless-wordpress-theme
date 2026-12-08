@@ -1,15 +1,15 @@
 <?php
 /**
- * Autoloader for PHP classes inside AK theme.
+ * Autoloader for PHP classes inside Tankless theme.
  *
  * Provides graceful failure if the Composer autoloader is missing.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme;
+namespace Tankless\Theme;
 
 /**
  * Class Autoloader
@@ -28,7 +28,7 @@ final class Autoloader {
 	 * @since 1.0.0
 	 */
 	public static function autoload(): bool {
-		$autoloader = AKTHEME_PATH . '/vendor/autoload.php';
+		$autoloader = TANKLESS_PATH . '/vendor/autoload.php';
 
 		if ( ! is_readable( $autoloader ) ) {
 			self::missing_autoloader_notice();
@@ -48,8 +48,8 @@ final class Autoloader {
 	private static function missing_autoloader_notice(): void {
 		$error_message = sprintf(
 			/* translators: %s: The theme name. */
-			__( '%s: The Composer autoloader was not found. If you installed the theme from the GitHub source code, make sure to run `composer install`.', 'aktheme' ),
-			esc_html( 'AK' )
+			__( '%s: The Composer autoloader was not found. If you installed the theme from the GitHub source code, make sure to run `composer install`.', 'tankless' ),
+			esc_html( 'Tankless' )
 		);
 
 		_doing_it_wrong( esc_html( self::class ), esc_html( $error_message ), '1.0.0' );

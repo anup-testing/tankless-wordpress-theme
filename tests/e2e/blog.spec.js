@@ -1,6 +1,6 @@
 const { test, expect } = require( '@playwright/test' );
 
-test( 'the blog lists posts as cards, the newest one across the page', async ( {
+test( 'the blog has its heading and lists posts as equal cards', async ( {
 	page,
 } ) => {
 	const errors = [];
@@ -8,15 +8,17 @@ test( 'the blog lists posts as cards, the newest one across the page', async ( {
 	await page.goto( 'blog/' );
 
 	await expect( page.getByRole( 'heading', { level: 1 } ) ).toHaveText(
-		'Tankless water heater blog'
+		'Our Blog'
 	);
 
-	const cards = page.locator( '.blog-grid > li' );
+	const cards = page.locator( '.blog-cards > li' );
 	expect( await cards.count() ).toBeGreaterThan( 1 );
 
 	const first = await cards.nth( 0 ).boundingBox();
 	const second = await cards.nth( 1 ).boundingBox();
-	expect( first.width ).toBeGreaterThan( second.width * 1.8 );
+	expect( first.width ).toBeCloseTo( second.width, 0 );
+	expect( first.y ).toBeCloseTo( second.y, 0 );
+	await expect( cards.nth( 0 ) ).toContainText( /By\s*admin/i );
 
 	await expect( page.locator( 'form.quote-form' ) ).toBeVisible();
 	expect( errors ).toEqual( [] );
@@ -27,7 +29,7 @@ test( 'a post without a featured image shows its first picture', async ( {
 } ) => {
 	await page.goto( 'blog/' );
 
-	const card = page.locator( '.blog-grid > li', {
+	const card = page.locator( '.blog-cards > li', {
 		hasText: 'How Do Tankless Water Heaters Work?',
 	} );
 

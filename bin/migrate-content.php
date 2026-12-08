@@ -13,12 +13,12 @@
  * Sections already converted are left as they are, so it is safe to run again. A revision of each page is kept; export
  * the database first all the same.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 // phpcs:ignoreFile -- One-off command line tool.
 
-use AK\Theme\Bin\SectionMigrator;
+use Tankless\Theme\Bin\SectionMigrator;
 
 defined( 'WP_CLI' ) || exit;
 

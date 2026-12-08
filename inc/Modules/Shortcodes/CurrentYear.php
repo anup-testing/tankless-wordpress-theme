@@ -2,19 +2,19 @@
 /**
  * Current year shortcode.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Modules\Shortcodes;
+namespace Tankless\Theme\Modules\Shortcodes;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class CurrentYear
  *
- * `[aktheme_year]` prints the current year, so the footer's copyright line (editable in the Site Editor) never goes stale.
+ * `[tankless_year]` prints the current year, so the footer's copyright line (editable in the Site Editor) never goes stale.
  *
  * @since 1.1.0
  */
@@ -26,7 +26,7 @@ class CurrentYear implements Registrable {
 	 * @since 1.1.0
 	 */
 	public function register_hooks(): void {
-		add_shortcode( 'aktheme_year', [ $this, 'render' ] );
+		add_shortcode( 'tankless_year', [ $this, 'render' ] );
 	}
 
 	/**

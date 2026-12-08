@@ -2,13 +2,13 @@
 /**
  * PHPStan bootstrap: theme constants.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-define( 'AKTHEME_VERSION', '1.0.0' );
-define( 'AKTHEME_PATH', dirname( __DIR__, 2 ) );
-define( 'AKTHEME_BUILD_DIR', dirname( __DIR__, 2 ) . '/assets/build' );
-define( 'AKTHEME_BUILD_URI', 'http://example.test/assets/build' );
-define( 'AKTHEME_ENABLE_TAILWIND', false );
+define( 'TANKLESS_VERSION', '1.0.0' );
+define( 'TANKLESS_PATH', dirname( __DIR__, 2 ) );
+define( 'TANKLESS_BUILD_DIR', dirname( __DIR__, 2 ) . '/assets/build' );
+define( 'TANKLESS_BUILD_URI', 'http://example.test/assets/build' );
+define( 'TANKLESS_ENABLE_TAILWIND', false );

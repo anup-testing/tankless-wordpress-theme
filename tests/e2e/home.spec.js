@@ -43,7 +43,7 @@ test( 'the key figures count up to their values', async ( { page } ) => {
 	const figures = page.locator( '.stats .count' );
 
 	await figures.first().scrollIntoViewIfNeeded();
-	await expect( figures ).toHaveText( [ '20', '0', '24' ] );
+	await expect( figures ).toHaveText( [ '20', '24' ] );
 } );
 
 test( 'the sizing calculator follows the fixtures and temperature', async ( {
@@ -69,12 +69,12 @@ test( 'the sizing calculator follows the fixtures and temperature', async ( {
 } );
 
 test( 'only the map for the current colour mode shows', async ( { page } ) => {
-	await expect( page.locator( '.map-light' ) ).toBeVisible();
-	await expect( page.locator( '.map-dark' ) ).toBeHidden();
-
-	await page.locator( '[data-theme-toggle]' ).click();
 	await expect( page.locator( '.map-dark' ) ).toBeVisible();
 	await expect( page.locator( '.map-light' ) ).toBeHidden();
+
+	await page.locator( '[data-theme-toggle]' ).click();
+	await expect( page.locator( '.map-light' ) ).toBeVisible();
+	await expect( page.locator( '.map-dark' ) ).toBeHidden();
 } );
 
 test( 'every photo loads from this site', async ( { page } ) => {
@@ -157,7 +157,7 @@ test( 'the comparison stacks with named lists on a phone', async ( {
 } );
 
 test( 'the offer button leads to the quote form', async ( { page } ) => {
-	const button = page.getByRole( 'link', { name: 'Lock-In your Tankless' } );
+	const button = page.getByRole( 'link', { name: 'Lock In Your Tankless' } );
 
 	await button.scrollIntoViewIfNeeded();
 	await button.click();
@@ -207,5 +207,164 @@ test( 'the "Why go tankless" picture is shown whole', async ( { page } ) => {
 		);
 
 		expect( Math.abs( difference ) ).toBeLessThan( 0.02 );
+	}
+} );
+
+test( 'the reasons make a row of three above a wide card and one more', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 1280, height: 800 } );
+	// Content waiting to slide in is offset until it has been revealed.
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.reload();
+
+	const cards = page.locator( '.why-card' );
+	await expect( cards ).toHaveCount( 5 );
+	const boxes = await cards.evaluateAll( ( nodes ) =>
+		nodes.map( ( node ) => node.getBoundingClientRect().toJSON() )
+	);
+	const [ first, second, third, wide, last ] = boxes;
+
+	expect( [ second.y, third.y ] ).toEqual( [ first.y, first.y ] );
+	expect( wide.y ).toBeGreaterThan( first.y + first.height );
+	expect( last.y ).toBe( wide.y );
+	expect( wide.width ).toBeGreaterThan( first.width * 1.9 );
+
+	// The product stands beside the wide card's text.
+	const text = await page.locator( '.why-card--feature p' ).boundingBox();
+	const unit = await page.locator( '.why-card--feature img' ).boundingBox();
+
+	expect( unit.x ).toBeGreaterThan( text.x + text.width );
+} );
+
+test( 'the reasons stack on a phone with the product below its text', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+
+	const text = await page.locator( '.why-card--feature p' ).boundingBox();
+	const unit = await page.locator( '.why-card--feature img' ).boundingBox();
+	const widths = await page
+		.locator( '.why-card' )
+		.evaluateAll( ( nodes ) => nodes.map( ( node ) => node.offsetWidth ) );
+
+	expect( new Set( widths ).size ).toBe( 1 );
+	expect( unit.y ).toBeGreaterThan( text.y + text.height );
+} );
+
+test( 'the offer banner has the same colour above and below in dark mode', async ( {
+	page,
+} ) => {
+	const colours = await page
+		.locator( 'main :is(.smart, .offer-section, .calculator-section)' )
+		.evaluateAll( ( sections ) =>
+			sections.map( ( section ) => {
+				// A section without its own colour shows the page's.
+				const own = window.getComputedStyle( section ).backgroundColor;
+				return own === 'rgba(0, 0, 0, 0)'
+					? window.getComputedStyle( document.body ).backgroundColor
+					: own;
+			} )
+		);
+
+	expect( colours ).toHaveLength( 3 );
+	expect( new Set( colours ).size ).toBe( 1 );
+} );
+
+for ( const mode of [ 'light', 'dark' ] ) {
+	test( `neighbouring sections differ in colour in ${ mode } mode`, async ( {
+		page,
+	} ) => {
+		if ( mode === 'light' ) {
+			await page.locator( '[data-theme-toggle]' ).click();
+		}
+
+		const sections = await page
+			.locator( '.wp-block-post-content > section' )
+			.evaluateAll( ( nodes ) =>
+				nodes.map( ( node ) => ( {
+					name: node.className,
+					colour: window.getComputedStyle( node ).backgroundColor,
+				} ) )
+			);
+
+		// After the hero and figures, only the offer banner and its neighbours may share a colour.
+		const same = sections
+			.slice( 3 )
+			.filter(
+				( section, index ) =>
+					section.colour === sections[ index + 2 ].colour
+			)
+			.map(
+				( section ) =>
+					section.name.match(
+						/offer-section|calculator-section/
+					)?.[ 0 ]
+			);
+
+		expect( same ).toEqual(
+			mode === 'dark'
+				? [ 'offer-section', 'calculator-section' ]
+				: [ 'calculator-section' ]
+		);
+	} );
+}
+
+test( 'the corner light moves, except for visitors who ask for less motion', async ( {
+	page,
+} ) => {
+	const animation = () =>
+		page
+			.locator( '#why-tankless' )
+			.evaluate(
+				( node ) =>
+					window.getComputedStyle( node, '::before' ).animationName
+			);
+
+	expect( await animation() ).toBe( 'corner-drift' );
+
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	expect( await animation() ).toBe( 'none' );
+} );
+
+test( 'only every other section has the corner light', async ( { page } ) => {
+	const lit = await page
+		.locator( '.wp-block-post-content > section' )
+		.evaluateAll( ( nodes ) =>
+			nodes.flatMap( ( node, index ) =>
+				window.getComputedStyle( node, '::before' ).content === 'none'
+					? []
+					: [ index + 1 ]
+			)
+		);
+
+	expect( lit.length ).toBeGreaterThan( 3 );
+	expect( lit.filter( ( position ) => position % 2 ) ).toEqual( [] );
+} );
+
+test( 'the whole video frame shows, so the product is not cut', async ( {
+	page,
+} ) => {
+	for ( const [ width, height ] of [
+		[ 390, 844 ],
+		[ 768, 1024 ],
+		[ 1366, 650 ],
+	] ) {
+		await page.setViewportSize( { width, height } );
+
+		const video = await page
+			.locator( '.vhero-media video' )
+			.evaluate( ( node ) => ( {
+				fit: window.getComputedStyle( node ).objectFit,
+				...node.getBoundingClientRect().toJSON(),
+			} ) );
+		const header = await page.locator( '.tk-header' ).boundingBox();
+
+		expect( video.fit ).toBe( 'contain' );
+		// The product starts 7% down the frame, clear of the header.
+		expect( video.top + video.height * 0.07 ).toBeGreaterThanOrEqual(
+			header.y + header.height - 1
+		);
+		expect( video.right ).toBeLessThanOrEqual( width );
 	}
 } );

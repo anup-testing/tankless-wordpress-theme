@@ -2,7 +2,7 @@
 /**
  * Data for bin/editor-preview.js: the editor's scripts, styles and settings and one page's content, as JSON.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 // phpcs:ignoreFile -- Development tool.

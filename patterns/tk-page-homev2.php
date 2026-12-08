@@ -1,18 +1,18 @@
 <?php
 /**
  * Title: Tankless Page: Home V2
- * Slug: aktheme/tk-page-homev2
+ * Slug: tankless/tk-page-homev2
  * Description: The alternate black-only Home V2 page from the static reference site.
- * Categories: ak-pages, tankless
+ * Categories: tankless-pages, tankless
  * Block Types: core/post-content
  * Post Types: page
  * Viewport Width: 1440
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
-use AK\Theme\Modules\Patterns\SyncedSections;
-use AK\Theme\Modules\Tankless\Site;
+use Tankless\Theme\Modules\Patterns\SyncedSections;
+use Tankless\Theme\Modules\Tankless\Site;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

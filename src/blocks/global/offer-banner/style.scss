@@ -1,18 +1,32 @@
-// An offer on a wide blue banner, with the product standing across its edges. Dark around the banner in both colour
-// modes, as designed.
+// An offer on a wide blue banner, with the product standing across its edges. The space above and below the banner has
+// one colour, shared with the sections around it: the page's dark in dark mode, white in light mode. On the Home page
+// that is the first of its two section colours.
 html:root body :is(main, :where(.is-root-container)) section.section.offer-section:nth-of-type(n) {
-	background: radial-gradient(22rem 18rem at 102% 55%, rgba(34, 94, 160, .34), transparent 70%), #171313;
+	background: var(--tone-a, var(--bg));
+	border: 0;
+}
+
+html[data-theme="light"]:root body :is(main, :where(.is-root-container)) section.section.offer-section:nth-of-type(n) {
+	background: var(--tone-a, #fff);
+}
+
+// In dark mode the model cards above take the same dark, so no colour step shows over the banner. They stay near black
+// in light mode.
+html:not([data-theme="light"]):root body :is(main, :where(.is-root-container)) section.section.smart:has(+ .offer-section):nth-of-type(n) {
+	background: var(--tone-a, var(--bg));
+}
+
+// In light mode the estimator below carries on from the banner's white, with no second helping of space, so its label
+// is as far from the banner as the dark section above is.
+html[data-theme="light"]:root body :is(main, :where(.is-root-container)) section.offer-section + section.section.calculator-section:nth-of-type(n) {
+	padding-top: 0;
+	background: var(--tone-a, #fff);
 }
 
 // Room above and below for the product, which reaches past the banner.
 .section.offer-section {
 	--ink: #fff;
 	padding-block: 6.5rem;
-}
-
-// The comparison above is dark too and already has space below it.
-.section.vs-section + .section.offer-section {
-	padding-top: 4.5rem;
 }
 
 // The banner runs from one edge of the screen to the other.
@@ -130,10 +144,6 @@ html:root body :is(main, :where(.is-root-container)) section.section.offer-secti
 
 	.section.offer-section {
 		padding-block: 7rem 4rem;
-	}
-
-	.section.vs-section + .section.offer-section {
-		padding-top: 5rem;
 	}
 
 	.offer-banner {

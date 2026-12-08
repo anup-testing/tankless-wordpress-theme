@@ -31,7 +31,8 @@
 .card-media {
 	position: relative;
 	margin: -2rem -2rem 1.5rem;
-	aspect-ratio: 4 / 3;
+	// The shape of the photos, so the product is not cut off.
+	aspect-ratio: 3 / 2;
 	overflow: hidden;
 	background: radial-gradient(circle at 50% 40%, #fff, #e4edf4);
 }
@@ -70,10 +71,6 @@
 	.card-media {
 		margin: -1.5rem -1.5rem 1.25rem !important;
 	}
-}
-
-.service-card .card-media {
-	aspect-ratio: 3 / 2;
 }
 
 .service-card .card-media img {

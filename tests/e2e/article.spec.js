@@ -19,7 +19,7 @@ test( 'the hero names the article, its category and reading time', async ( {
 	await expect( hero.getByRole( 'heading', { level: 1 } ) ).toHaveText(
 		'How Do Tankless Water Heaters Work?'
 	);
-	await expect( hero.locator( '.breadcrumb' ) ).toContainText( 'Basics' );
+	await expect( hero.locator( '.post-eyebrow' ) ).toContainText( 'Basics' );
 	await expect( hero.locator( '.post-meta' ) ).toContainText( 'min read' );
 } );
 
@@ -60,8 +60,10 @@ test( 'related posts are shown with their pictures', async ( { page } ) => {
 test( 'the quote form has labelled fields', async ( { page } ) => {
 	const form = page.locator( 'form.quote-form' );
 
-	await expect( form.getByLabel( 'First name' ) ).toBeVisible();
-	await form.getByLabel( 'First name' ).fill( 'Test' );
-	await expect( form.getByLabel( 'What do you need?' ) ).toBeVisible();
+	await expect( form.getByLabel( 'Full name' ) ).toBeVisible();
+	await form.getByLabel( 'Full name' ).fill( 'Test' );
+	await expect( form.getByLabel( 'Phone' ) ).toBeVisible();
+	await expect( form.getByLabel( 'Postal code' ) ).toBeVisible();
+	await expect( form.getByLabel( 'Bathrooms' ) ).toBeVisible();
 	await expect( form.locator( 'input[name="tk_nonce"]' ) ).toHaveCount( 1 );
 } );

@@ -29,3 +29,100 @@ html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card {
 html[data-theme="light"] :is(main, :where(.is-root-container)) .form-card {
 	border-radius: var(--radius-lg);
 }
+
+// Sites that collect enquiries with the Fluent Forms plugin show its form in the same card (and in the quote section's), dressed to match the
+// theme's own form in both colour modes.
+html body :is(.form-card, .quote-card) .fluentform {
+
+	.ff-el-group {
+		margin-bottom: 1rem;
+	}
+
+	.ff-el-input--label label {
+		margin: 0;
+		font-size: .8125rem;
+		font-weight: 700;
+		line-height: 1.25rem;
+		color: var(--muted);
+	}
+
+	.ff-el-form-control {
+		width: 100%;
+		min-height: 48px;
+		box-sizing: border-box;
+		padding: .75rem 1rem;
+		border: 1.5px solid var(--line);
+		border-radius: var(--radius-sm);
+		background-color: var(--bg);
+		font: inherit;
+		font-size: 1rem;
+		line-height: 1.5rem;
+		color: var(--ink);
+		transition: border-color var(--t-fast), box-shadow var(--t-fast);
+
+		&:focus {
+			border-color: var(--brand);
+			background-color: var(--bg);
+			box-shadow: 0 0 0 3px rgba(30, 155, 232, .45);
+			color: var(--ink);
+		}
+	}
+
+	textarea.ff-el-form-control {
+		min-height: 130px;
+	}
+
+	select.ff-el-form-control option {
+		background: var(--bg);
+		color: var(--ink);
+	}
+
+	.ff_submit_btn_wrapper {
+		margin: 1.5rem 0 0;
+	}
+
+	.ff-btn-submit {
+		padding: .95rem 1.6rem;
+		border: 0 !important;
+		border-radius: 980px;
+		background: var(--brand) !important;
+		font: inherit;
+		font-weight: 600;
+		line-height: 1rem;
+		color: #000 !important;
+		opacity: 1;
+
+		&:hover {
+			filter: brightness(1.08);
+		}
+
+		&:focus-visible {
+			outline: 3px solid var(--brand);
+			outline-offset: 3px;
+		}
+	}
+
+	.text-danger {
+		color: var(--danger);
+	}
+}
+
+html[data-theme="light"] body :is(.form-card, .quote-card) .fluentform {
+
+	.ff-el-form-control {
+		border-color: rgba(0, 0, 0, .12);
+		background-color: rgba(255, 255, 255, .8);
+	}
+
+	.ff-btn-submit {
+		color: #fff !important;
+		box-shadow: 0 6px 18px rgba(30, 155, 232, .32);
+	}
+}
+
+html body :is(.form-card, .quote-card) .ff-message-success {
+	border: 1px solid var(--line);
+	background: transparent;
+	box-shadow: none;
+	color: var(--ink);
+}

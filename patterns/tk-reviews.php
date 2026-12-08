@@ -1,16 +1,16 @@
 <?php
 /**
  * Title: Trusted Reviews
- * Slug: aktheme/tk-reviews
+ * Slug: tankless/tk-reviews
  * Description: The source of the synced pattern "Trusted Reviews" (Patterns > My patterns), which the theme creates once; edit that one and it changes on every page.
  * Categories: tankless
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
-use AK\Theme\Modules\Tankless\Site;
+use Tankless\Theme\Modules\Tankless\Site;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,11 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <p class="tk-eyebrow">Trusted reviews</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Real Home Comfort Stories</h2>
+<h2 class="wp-block-heading">What Ontario Homeowners Say</h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Real Ontario Results: Endless Hot Water, Lower Bills, and Zero Descaling Hassles</p>
-<!-- /wp:paragraph --></div>
+</div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"tk-slider-track","layout":{"type":"default"}} -->
 <div class="wp-block-group tk-slider-track"><!-- wp:group {"tagName":"article","className":"tk-card tk-t-card","layout":{"type":"default"}} -->

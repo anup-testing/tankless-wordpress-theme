@@ -2,12 +2,12 @@
 /**
  * The dynamic part of the single post template.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Modules\Blog;
+namespace Tankless\Theme\Modules\Blog;
 
 use WP_Block;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
@@ -102,8 +102,18 @@ class SinglePost implements Registrable {
 	public function card_cover( string $content, array $block, WP_Block $instance ): string {
 		$class = (string) ( $block['attrs']['className'] ?? '' );
 
-		if ( '' !== trim( $content ) || ! str_contains( $class, 'post-card-media' ) ) {
+		// The article's picture beside its title: sharp like the blog page's, and without a stand-in.
+		if ( str_contains( $class, 'hero-cover' ) ) {
+			return $this->card_image_sizes( $content, 1536 );
+		}
+
+		if ( ! str_contains( $class, 'post-card-media' ) ) {
 			return $content;
+		}
+
+		if ( '' !== trim( $content ) ) {
+			// The blog page's pictures carry small text, which only stays readable from a much larger copy.
+			return $this->card_image_sizes( $content, str_contains( $class, 'blog-card-media' ) ? 1536 : 640 );
 		}
 
 		$post_id = (int) ( $instance->context['postId'] ?? 0 );
@@ -129,6 +139,38 @@ class SinglePost implements Registrable {
 	}
 
 	/**
+	 * Keep the small copies of a card's picture out of its srcset.
+	 *
+	 * WordPress tells the browser a lazy picture fills "auto" width, so a small card gets the 300 px copy, which looks
+	 * pixelated on a zoomed or high-density screen. Offering only copies of the smallest wanted width and more, and
+	 * saying the card is at most 640 px wide, lets the browser pick one that is sharp without fetching the biggest.
+	 *
+	 * @param string $content  The rendered Featured Image block.
+	 * @param int    $smallest Width in pixels of the smallest copy to offer.
+	 *
+	 * @return string Block markup.
+	 */
+	private function card_image_sizes( string $content, int $smallest ): string {
+		$tags = new \WP_HTML_Tag_Processor( $content );
+
+		while ( $tags->next_tag( 'IMG' ) ) {
+			$candidates = array_map( 'trim', explode( ',', (string) $tags->get_attribute( 'srcset' ) ) );
+			$large      = array_filter(
+				$candidates,
+				static fn ( string $candidate ): bool => (int) preg_replace( '/^.*\s(\d+)w$/', '$1', $candidate ) >= $smallest
+			);
+
+			if ( $large ) {
+				$tags->set_attribute( 'srcset', implode( ', ', $large ) );
+			}
+
+			$tags->set_attribute( 'sizes', '(max-width: 700px) 100vw, 640px' );
+		}
+
+		return $tags->get_updated_html();
+	}
+
+	/**
 	 * Show the reading time as "7 min read".
 	 *
 	 * @param string $content The rendered Time to Read block.
@@ -139,7 +181,7 @@ class SinglePost implements Registrable {
 		return (string) preg_replace_callback(
 			'/>\s*(\d+)\s+minutes?\s*</',
 			/* translators: %s: number of minutes. */
-			static fn ( array $found ): string => '>' . esc_html( sprintf( __( '%s min read', 'aktheme' ), $found[1] ) ) . '<',
+			static fn ( array $found ): string => '>' . esc_html( sprintf( __( '%s min read', 'tankless' ), $found[1] ) ) . '<',
 			$content
 		);
 	}
@@ -153,7 +195,7 @@ class SinglePost implements Registrable {
 	 * @return array<string, mixed> Editor settings.
 	 */
 	public function editor_typography( array $settings, \WP_Block_Editor_Context $context ): array {
-		$file = AKTHEME_PATH . '/assets/build/css/editor/article.css';
+		$file = TANKLESS_PATH . '/assets/build/css/editor/article.css';
 
 		if ( 'post' !== ( $context->post->post_type ?? '' ) || ! is_readable( $file ) ) {
 			return $settings;

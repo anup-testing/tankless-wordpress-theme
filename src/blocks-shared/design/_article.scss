@@ -167,6 +167,110 @@ html[data-theme="dark"] body:not(.paged) .blog-grid > li:first-child .wp-block-r
 	}
 }
 
+// The blog page (patterns/blog-page.php): a heading, then equal cards. The top space clears the fixed header.
+.section.blog-listing {
+	padding-top: calc(var(--header-h) + 3.5rem);
+}
+
+.section.blog-listing > .container {
+	width: min(100% - 2.5rem, 1350px);
+}
+
+.blog-intro {
+	max-width: 46rem;
+	margin: 0 auto clamp(2.5rem, 2rem + 2vw, 3.5rem);
+	text-align: center;
+
+	h1 {
+		margin: 0 0 1rem;
+		color: var(--ink);
+	}
+
+	p {
+		margin: 0;
+		font-size: var(--fs-lg);
+		line-height: var(--lh-lg);
+		color: var(--muted);
+	}
+}
+
+.wp-block-post-template.blog-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 2.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	> li {
+		margin: 0;
+	}
+
+	@media (max-width: 960px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@media (max-width: 640px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.blog-card {
+
+	.post-card-media {
+		aspect-ratio: 16 / 10;
+		margin: 0 0 1rem;
+	}
+
+	.blog-card-author {
+		gap: .3em;
+		margin: 0 0 .75rem;
+		font-size: var(--fs-sm);
+		line-height: var(--lh-sm);
+		color: var(--muted);
+
+		> * {
+			margin: 0;
+		}
+
+		.wp-block-post-author-name {
+			text-transform: capitalize;
+		}
+	}
+
+	.wp-block-post-title {
+		margin: 0;
+		font-size: 1.25rem;
+		line-height: 1.7rem;
+
+		a {
+			color: var(--ink);
+			text-decoration: none;
+
+			&:hover {
+				color: var(--brand-ink);
+			}
+		}
+	}
+}
+
+// The article's featured image beside its title (patterns/tk-single.php).
+.hero--sub .post-cover.hero-cover {
+	width: 100%;
+	margin: 0;
+	aspect-ratio: auto;
+
+	// The whole picture at its own shape, so no text in it is cut off.
+	img {
+		height: auto;
+	}
+}
+
+// A post without a featured image gives its title the whole width.
+.hero--sub:not(.about-hero) .post-hero.hero-grid:not(:has(> .hero-cover)) {
+	grid-template-columns: minmax(0, 1fr);
+}
+
 // Search field of the search results and 404 pages.
 .hero .wp-block-search {
 	max-width: 36rem;
@@ -201,4 +305,358 @@ html[data-theme="dark"] body:not(.paged) .blog-grid > li:first-child .wp-block-r
 	.hero .contact-narrow .wp-block-search {
 		margin-inline: auto;
 	}
+}
+
+// ---- Article page (patterns/tk-single.php): a hero with actions, then an article broken up into cards ----
+
+.post-eyebrow {
+	margin: 0 0 .75rem;
+	font-size: var(--fs-xs);
+	line-height: var(--lh-xs);
+	font-weight: 700;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: var(--brand-light);
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+.post-hero .post-title,
+.post-hero .wp-block-post-title {
+	margin-top: 0;
+}
+
+.post-hero-actions {
+	margin: 1.75rem 0 0;
+	gap: .75rem;
+}
+
+.post-hero .post-meta {
+	margin-top: 1.5rem;
+	font-size: var(--fs-sm);
+}
+
+// The title ends the breadcrumb, as on the live site.
+.breadcrumb .wp-block-post-title {
+	display: inline;
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.breadcrumb {
+	flex-wrap: wrap;
+}
+
+// The picture in a frame.
+.hero--sub .post-cover.hero-cover {
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--bg-alt);
+
+	img {
+		display: block;
+		width: 100%;
+	}
+}
+
+// The article text: the opening paragraph leads.
+.prose .wp-block-post-content > p:first-child {
+	font-size: var(--fs-lg);
+	line-height: var(--lh-lg);
+	color: var(--ink);
+}
+
+.prose h2 {
+	margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+	padding-top: clamp(1.5rem, 1rem + 1.5vw, 2rem);
+	border-top: 1px solid var(--line);
+	color: var(--ink);
+}
+
+.prose > h2:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.prose .article-callout + h2,
+.prose .article-advantage + h2 {
+	margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+}
+
+// "The Tankless Solution": a boxed answer after the problem.
+.prose .article-callout {
+	margin: 1.5rem 0;
+	padding: 1.5rem 1.75rem;
+	border: 1px solid color-mix(in srgb, var(--brand) 70%, transparent);
+	border-radius: var(--radius-lg);
+	background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+
+	> * {
+		margin: 0;
+	}
+
+	> h3 {
+		margin-bottom: .5rem;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
+		color: var(--brand-ink);
+	}
+
+	> p {
+		color: var(--ink);
+	}
+}
+
+// The "Tankless advantage" box after the introduction.
+.prose .article-advantage {
+	margin: 2rem 0 2.5rem;
+	padding: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
+	border: 1px solid var(--brand);
+	border-radius: 1.25rem;
+	background: var(--surface);
+
+	> * {
+		margin-block: 0;
+	}
+
+	> * + * {
+		margin-top: 1rem;
+	}
+
+	.article-advantage__tag {
+		display: inline-block;
+		padding: .3rem .75rem;
+		border-radius: 980px;
+		background: var(--brand);
+		color: var(--on-ink);
+		font-size: var(--fs-xs);
+		line-height: var(--lh-xs);
+		font-weight: 800;
+		letter-spacing: .14em;
+		text-transform: uppercase;
+	}
+
+	> h3 {
+		font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+		line-height: 1.25;
+		color: var(--ink);
+	}
+
+	> p {
+		color: var(--body);
+	}
+
+	> .article-advantage__note {
+		font-weight: 700;
+		color: var(--ink);
+	}
+
+	> .article-advantage__link a {
+		font-weight: 700;
+		text-decoration: none;
+	}
+}
+
+.prose .article-advantage__items {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: .75rem;
+
+	@media (max-width: 640px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	> * {
+		margin: 0;
+	}
+
+	> .article-advantage__item {
+		padding: 1rem 1.1rem;
+		border-radius: var(--radius);
+		background: var(--bg-alt);
+
+		> * {
+			margin: 0;
+		}
+
+		&::before {
+			content: "";
+			display: block;
+			width: 1.4rem;
+			height: 1.4rem;
+			margin-bottom: .75rem;
+			background: var(--brand);
+			mask: var(--icon) center / contain no-repeat;
+		}
+
+		> p {
+			font-family: var(--font-head);
+			font-weight: 700;
+			color: var(--ink);
+		}
+	}
+}
+
+.article-advantage__item--tune {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 2h6l1 2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3l1-2zm-1.4 11.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6-3.4-3.4z'/%3E%3C/svg%3E");
+}
+
+.article-advantage__item--drain {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2s7 7.2 7 12a7 7 0 0 1-14 0c0-4.800 7-12 7-12z'/%3E%3C/svg%3E");
+}
+
+.article-advantage__item--rod {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 6.500a5 5 0 0 1-6.700 4.700L7 19.500a2.100 2.100 0 0 1-3-3l8.300-8.300A5 5 0 0 1 17.500 2l-3 3 1.500 3.500L19.500 9.500l2.500-3z'/%3E%3C/svg%3E");
+}
+
+// The frequently asked questions, one answer open at a time.
+.prose .article-faq {
+	display: grid;
+	gap: .75rem;
+	margin: 1.5rem 0;
+	interpolate-size: allow-keywords;
+}
+
+.prose .article-faq-item {
+	margin: 0;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	transition: border-color var(--t-fast);
+
+	&[open] {
+		border-color: color-mix(in srgb, var(--brand) 60%, transparent);
+	}
+
+	> summary {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.1rem 1.4rem;
+		list-style: none;
+		cursor: pointer;
+		font-family: var(--font-head);
+		font-weight: 700;
+		font-size: 1.0625rem;
+		line-height: 1.6rem;
+		color: var(--ink);
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		// A plus that becomes a minus when the answer is open.
+		&::after {
+			content: "";
+			flex: none;
+			width: 28px;
+			height: 28px;
+			border-radius: var(--radius-sm);
+			background:
+				linear-gradient(var(--ink), var(--ink)) center / 12px 2px no-repeat,
+				linear-gradient(var(--ink), var(--ink)) center / 2px 12px no-repeat,
+				var(--bg-alt);
+		}
+	}
+
+	&[open] > summary::after {
+		background:
+			linear-gradient(var(--on-ink), var(--on-ink)) center / 12px 2px no-repeat,
+			var(--ink);
+	}
+
+	&::details-content {
+		block-size: 0;
+		overflow: hidden;
+		transition: block-size var(--t) var(--ease), content-visibility var(--t) allow-discrete;
+	}
+
+	&[open]::details-content {
+		block-size: auto;
+	}
+
+	> p {
+		margin: 0;
+		padding: 0 1.4rem 1.2rem;
+		color: var(--body);
+	}
+}
+
+// Buttons in the article keep the button look, not the link look.
+.prose .wp-block-buttons {
+	margin: 1.5rem 0 0;
+}
+
+.prose .wp-block-button__link {
+	line-height: 1rem;
+	color: var(--btn-fg);
+	text-decoration: none;
+}
+
+// The contents and the quote card, side by side with the text.
+.post-aside {
+	display: grid;
+	gap: 1rem;
+}
+
+.post-aside .toc {
+	margin: 0;
+	padding: 1.25rem 1.4rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+
+	summary {
+		font-size: var(--fs-xs);
+		line-height: var(--lh-xs);
+		letter-spacing: .16em;
+		text-transform: uppercase;
+		color: var(--brand-ink);
+	}
+
+	ol {
+		border-left: 0;
+	}
+
+	li a {
+		padding-block: .3rem;
+		padding-left: 0;
+		margin-left: 0;
+		border-left: 0;
+	}
+
+	li a[aria-current="true"] {
+		color: var(--brand-ink);
+	}
+}
+
+.post-aside .post-cta {
+	margin: 0;
+	border-radius: var(--radius-lg);
+
+	> h3 {
+		font-size: 1.375rem;
+		line-height: 1.75rem;
+		color: var(--ink);
+	}
+}
+
+@media (max-width: 960px) {
+
+	.post-aside {
+		display: contents;
+	}
+
+	.post-aside .toc {
+		order: -1;
+	}
+
 }

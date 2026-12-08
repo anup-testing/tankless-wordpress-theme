@@ -2,12 +2,12 @@
 /**
  * Tankless section blocks.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Modules\Blocks;
+namespace Tankless\Theme\Modules\Blocks;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -102,7 +102,7 @@ class Blocks implements Registrable {
 		);
 		wp_style_add_data( 'tankless-base', 'path', $base );
 
-		$effects = AKTHEME_PATH . '/assets/build/js/frontend/effects.js';
+		$effects = TANKLESS_PATH . '/assets/build/js/frontend/effects.js';
 
 		wp_register_script(
 			'tankless-effects',
@@ -130,7 +130,7 @@ class Blocks implements Registrable {
 	 * would override them. Editor styles come after the global styles, as on the front end.
 	 */
 	public function add_editor_styles(): void {
-		$root  = AKTHEME_PATH . '/';
+		$root  = TANKLESS_PATH . '/';
 		$path  = self::BLOCKS_PATH;
 		$files = array_merge(
 			[ $root . $path . '/shared/base.css' ],
@@ -156,7 +156,7 @@ class Blocks implements Registrable {
 			$categories,
 			[
 				'slug'  => 'tankless',
-				'title' => __( 'Tankless', 'aktheme' ),
+				'title' => __( 'Tankless', 'tankless' ),
 				'icon'  => null,
 			]
 		);
@@ -191,10 +191,10 @@ class Blocks implements Registrable {
 		$styles = wp_styles();
 		$theme  = array_filter(
 			$styles->queue,
-			static fn ( string $handle ): bool => 'ak-styles' === $handle || str_starts_with( $handle, 'tankless-' )
+			static fn ( string $handle ): bool => str_starts_with( $handle, 'tankless-' )
 		);
 
-		$global = array_intersect( [ 'ak-styles' ], $theme );
+		$global = array_intersect( [ 'tankless-styles' ], $theme );
 		$theme  = array_merge( $global, array_diff( $theme, $global ) );
 
 		$styles->queue = array_values( array_merge( array_diff( $styles->queue, $theme ), $theme ) );
@@ -231,7 +231,7 @@ class Blocks implements Registrable {
 	 * Editor canvas only: styles that make the sections easy to edit.
 	 */
 	public function enqueue_editor_styles(): void {
-		$file = AKTHEME_PATH . '/' . self::BLOCKS_PATH . '/shared/editor.css';
+		$file = TANKLESS_PATH . '/' . self::BLOCKS_PATH . '/shared/editor.css';
 
 		if ( is_admin() && file_exists( $file ) ) {
 			wp_enqueue_style(

@@ -2,12 +2,12 @@
 /**
  * Navigation walker that prints the markup of the core Navigation block.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Modules\Menus;
+namespace Tankless\Theme\Modules\Menus;
 
 use WP_HTML_Tag_Processor;
 use Walker_Nav_Menu;
@@ -166,7 +166,7 @@ class NavWalker extends Walker_Nav_Menu {
 		$output .= '<a class="wp-block-navigation-item__content"' . $link . '><span class="wp-block-navigation-item__label">' . $title . '</span></a>';
 
 		if ( $has_child ) {
-			$output .= '<button' . $this->directives( 'button' ) . ' aria-label="' . esc_attr( sprintf( /* translators: %s: menu item title */ __( '%s submenu', 'aktheme' ), wp_strip_all_tags( (string) $item->title ) ) ) . '" class="wp-block-navigation__submenu-icon wp-block-navigation-submenu__toggle"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.50002 4L6.00002 8L10.5 4" stroke-width="1.5"></path></svg></button>';
+			$output .= '<button' . $this->directives( 'button' ) . ' aria-label="' . esc_attr( sprintf( /* translators: %s: menu item title */ __( '%s submenu', 'tankless' ), wp_strip_all_tags( (string) $item->title ) ) ) . '" class="wp-block-navigation__submenu-icon wp-block-navigation-submenu__toggle"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.50002 4L6.00002 8L10.5 4" stroke-width="1.5"></path></svg></button>';
 		}
 	}
 

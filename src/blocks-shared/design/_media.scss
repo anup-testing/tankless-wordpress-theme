@@ -224,6 +224,16 @@
 	object-fit: cover;
 }
 
+// A page's picture is often the product on its own, which filling a card's frame would cut off.
+.type-page .post-card-media img {
+	object-fit: contain;
+}
+
+// The black product stays visible on a dark card.
+html:not([data-theme="light"]) .type-page .post-card-media {
+	background: radial-gradient(circle at 50% 45%, #5a6573, #1c222b 75%);
+}
+
 .is-contain img {
 	object-fit: contain;
 	padding: 6%;

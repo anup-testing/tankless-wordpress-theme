@@ -2,12 +2,12 @@
 /**
  * Image loading hints.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Modules\Media;
+namespace Tankless\Theme\Modules\Media;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 

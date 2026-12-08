@@ -2,19 +2,19 @@
 /**
  * The Tankless site: font, legacy page assets and link helpers.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Modules\Tankless;
+namespace Tankless\Theme\Modules\Tankless;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class Site
  *
- * Loads the site font, applies the light/dark choice and provides URL helpers. Pages that are not yet built from
+ * Loads the site font and provides URL helpers. Pages that are not yet built from
  * section blocks also get the old stylesheet and scripts in assets/tankless/.
  *
  * @since 1.3.0
@@ -35,7 +35,6 @@ class Site implements Registrable {
 		add_action( 'after_setup_theme', [ $this, 'editor_styles' ], 20 );
 		add_action( 'init', [ $this, 'register_pattern_category' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue' ], 30 );
-		add_action( 'wp_head', [ $this, 'color_mode_script' ], 1 );
 		add_action( 'template_redirect', [ $this, 'redirect_legacy_blog_post' ], 1 );
 		add_filter( 'render_block', [ $this, 'restore_editor_block_attributes' ], 10, 2 );
 		add_filter( 'body_class', [ $this, 'body_classes' ] );
@@ -309,7 +308,7 @@ class Site implements Registrable {
 	 * @since 1.3.0
 	 */
 	public function register_pattern_category(): void {
-		register_block_pattern_category( 'tankless', [ 'label' => __( 'The Tankless', 'aktheme' ) ] );
+		register_block_pattern_category( 'tankless', [ 'label' => __( 'The Tankless', 'tankless' ) ] );
 	}
 
 	/**
@@ -334,7 +333,7 @@ class Site implements Registrable {
 			return;
 		}
 
-		$is_homev2      = $this->is_homev2_page();
+		$is_homev2      = self::is_homev2_page();
 		$is_source_blog = is_page( 'blog-post' );
 		$is_source_page = is_page( [ 'installation', 'repair', 'maintenance', 'about' ] ) || $is_source_blog;
 
@@ -363,7 +362,7 @@ class Site implements Registrable {
 			wp_enqueue_style(
 				'tankless-source',
 				get_theme_file_uri( 'assets/tankless/homev2/style.css' ),
-				[ 'ak-styles' ],
+				[ 'tankless-styles' ],
 				$this->version( 'homev2/style.css' )
 			);
 			wp_enqueue_script(
@@ -451,24 +450,6 @@ class Site implements Registrable {
 	}
 
 	/**
-	 * Apply the saved light/dark choice before the page paints.
-	 *
-	 * @since 1.3.0
-	 */
-	public function color_mode_script(): void {
-		// Elements with the `reveal` class are hidden only when this script runs, so they stay visible without it.
-		$reveal = 'document.documentElement.classList.add("reveal-ready");';
-
-		if ( $this->is_homev2_page() ) {
-			wp_print_inline_script_tag( $reveal . 'document.documentElement.setAttribute("data-theme","dark");' );
-
-			return;
-		}
-
-		wp_print_inline_script_tag( $reveal . 'try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}' );
-	}
-
-	/**
 	 * Add the source site's home-v2 body class for its scoped styles and scripts.
 	 *
 	 * @param string[] $classes Body classes.
@@ -476,7 +457,7 @@ class Site implements Registrable {
 	 * @return string[]
 	 */
 	public function body_classes( array $classes ): array {
-		if ( $this->is_homev2_page() ) {
+		if ( self::is_homev2_page() ) {
 			$classes[] = 'hv2';
 		}
 
@@ -491,7 +472,7 @@ class Site implements Registrable {
 	 * @return array<string, bool>
 	 */
 	public function robots_meta( array $robots ): array {
-		if ( $this->is_homev2_page() ) {
+		if ( self::is_homev2_page() ) {
 			$robots['noindex'] = true;
 		}
 
@@ -499,9 +480,9 @@ class Site implements Registrable {
 	}
 
 	/**
-	 * Whether the current request uses the separate Home V2 page.
+	 * Whether the current request uses the separate Home V2 page, which is always dark.
 	 */
-	private function is_homev2_page(): bool {
+	public static function is_homev2_page(): bool {
 		if ( is_page( 'homev2' ) ) {
 			return true;
 		}

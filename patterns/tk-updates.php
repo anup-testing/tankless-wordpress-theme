@@ -1,16 +1,16 @@
 <?php
 /**
  * Title: Recent Updates
- * Slug: aktheme/tk-updates
+ * Slug: tankless/tk-updates
  * Description: The source of the synced pattern "Recent Updates" (Patterns > My patterns), which the theme creates once; edit that one and it changes on every page. Lists the three newest posts.
  * Categories: tankless
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
-use AK\Theme\Modules\Tankless\Site;
+use Tankless\Theme\Modules\Tankless\Site;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -32,9 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group tk-card tk-post-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","className":"tk-post-card-media"} /-->
 
 <!-- wp:group {"className":"tk-post-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group tk-post-meta"><!-- wp:post-terms {"term":"category"} /-->
-
-<!-- wp:post-date /--></div>
+<div class="wp-block-group tk-post-meta"><!-- wp:post-terms {"term":"category"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:post-title {"level":3,"isLink":true} /-->

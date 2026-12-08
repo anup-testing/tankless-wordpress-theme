@@ -1,16 +1,16 @@
 <?php
 /**
  * Title: Tankless: Page not found
- * Slug: aktheme/hidden-404
+ * Slug: tankless/hidden-404
  * Description: The 404 page.
  * Categories: tankless
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
-use AK\Theme\Modules\Tankless\Site;
+use Tankless\Theme\Modules\Tankless\Site;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,18 +23,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading"><?php esc_html_e( 'Page not found', 'aktheme' ); ?></h1>
+<h1 class="wp-block-heading"><?php esc_html_e( 'Page not found', 'tankless' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"hero-lead"} -->
-<p class="hero-lead"><?php esc_html_e( 'This page could not be found. Try a search, or go back to the home page.', 'aktheme' ); ?></p>
+<p class="hero-lead"><?php esc_html_e( 'This page could not be found. Try a search, or go back to the home page.', 'tankless' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search the blog', 'aktheme' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'aktheme' ); ?>"} /-->
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'tankless' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search the blog', 'tankless' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'tankless' ); ?>"} /-->
 
 <!-- wp:buttons {"className":"btn-row btn-compact"} -->
 <div class="wp-block-buttons btn-row btn-compact"><!-- wp:button {"className":"btn btn\u002d\u002dprimary"} -->
-<div class="wp-block-button btn btn--primary"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( Site::url() ); ?>"><?php esc_html_e( 'Back to the home page', 'aktheme' ); ?></a></div>
+<div class="wp-block-button btn btn--primary"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( Site::url() ); ?>"><?php esc_html_e( 'Back to the home page', 'tankless' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>

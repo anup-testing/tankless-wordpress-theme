@@ -43,11 +43,10 @@ const data = JSON.parse(
 
 	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
 
-	if ( mode === 'dark' ) {
-		await page.addInitScript( () =>
-			window.localStorage.setItem( 'theme', 'dark' )
-		);
-	}
+	await page.addInitScript(
+		( theme ) => window.localStorage.setItem( 'theme', theme ),
+		mode === 'dark' ? 'dark' : 'light'
+	);
 
 	await page.route( url, ( route ) =>
 		route.fulfill( {

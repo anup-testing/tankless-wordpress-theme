@@ -1,13 +1,13 @@
 <?php
 /**
  * Title: Tankless: Post list
- * Slug: aktheme/tk-post-grid
+ * Slug: tankless/tk-post-grid
  * Description: The posts of the current listing as cards; the newest one leads the first page.
  * Categories: tankless
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- wp:post-excerpt {"excerptLength":40} /-->
 
-<!-- wp:read-more {"content":"<?php esc_html_e( 'Read the blog', 'aktheme' ); ?>","className":"link-arrow"} /--></div>
+<!-- wp:read-more {"content":"<?php esc_html_e( 'Read the blog', 'tankless' ); ?>","className":"link-arrow"} /--></div>
 <!-- /wp:group --></article>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
@@ -47,7 +47,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Nothing to show here yet.', 'aktheme' ); ?></p>
+<p><?php esc_html_e( 'Nothing to show here yet.', 'tankless' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query -->

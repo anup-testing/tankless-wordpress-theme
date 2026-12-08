@@ -2,12 +2,12 @@
 /**
  * Data for bin/verify-blocks.js: the editor's script tags and the block markup to check, as JSON.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 // phpcs:ignoreFile -- Development tool.
 
-use AK\Theme\Modules\Blocks\Defaults;
+use Tankless\Theme\Modules\Blocks\Defaults;
 
 defined( 'WP_CLI' ) || exit;
 
@@ -41,7 +41,7 @@ foreach ( ( new Defaults() )->all( $names ) as $name => $markup ) {
 
 if ( 'all' === ( $args[0] ?? '' ) ) {
 	foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
-		if ( str_starts_with( $pattern['name'], 'aktheme/' ) ) {
+		if ( str_starts_with( $pattern['name'], 'tankless/' ) ) {
 			$contents[ "pattern: {$pattern['name']}" ] = $pattern['content'];
 		}
 	}

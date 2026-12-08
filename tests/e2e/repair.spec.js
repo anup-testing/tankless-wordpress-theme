@@ -67,7 +67,7 @@ test( 'service cards link to the other service pages', async ( { page } ) => {
 } );
 
 test( 'the quote form preselects repair', async ( { page } ) => {
-	await expect( page.locator( 'select[name="service"]' ) ).toHaveValue(
-		'repair'
-	);
+	await expect(
+		page.locator( 'form.quote-form input[name="service"]' )
+	).toHaveValue( 'repair' );
 } );

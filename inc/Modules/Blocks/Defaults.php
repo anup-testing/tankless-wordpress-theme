@@ -2,14 +2,14 @@
 /**
  * Default inner content of the Tankless section blocks.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Modules\Blocks;
+namespace Tankless\Theme\Modules\Blocks;
 
-use AK\Theme\Modules\Tankless\Site;
+use Tankless\Theme\Modules\Tankless\Site;
 
 /**
  * Class Defaults
@@ -34,7 +34,7 @@ class Defaults {
 	 * @param string|null $blocks_dir Built blocks directory; defaults to the theme's assets/build/blocks.
 	 */
 	public function __construct( ?string $blocks_dir = null ) {
-		$this->blocks_dir = $blocks_dir ?? AKTHEME_PATH . '/assets/build/blocks/';
+		$this->blocks_dir = $blocks_dir ?? TANKLESS_PATH . '/assets/build/blocks/';
 	}
 
 	/**

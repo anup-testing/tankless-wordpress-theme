@@ -92,3 +92,8 @@ body.editor-styles-wrapper .section .steps .step.step::before {
 		position: relative;
 	}
 }
+
+// The editor asks the first post card for "read more" link text; the cards have none, so the empty box is hidden.
+.editor-styles-wrapper :is(.tk-post-card, .post-card) .wp-block-post-excerpt__more-text:has([data-rich-text-placeholder]) {
+	display: none;
+}

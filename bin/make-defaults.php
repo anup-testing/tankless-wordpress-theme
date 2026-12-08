@@ -5,7 +5,7 @@
  *
  *   wp eval-file bin/make-defaults.php installation repair [force]
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 // phpcs:ignoreFile -- Development tool.

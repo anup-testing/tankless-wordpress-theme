@@ -1,0 +1,91 @@
+// The Home page, known by its video hero: its sections alternate between two close colours. Odd sections take colour A
+// and stay plain; even ones take colour B and have a faint light in the brand colour drifting in one corner. Reordering
+// them keeps the rhythm.
+$page: ":is(.wp-block-post-content, .is-root-container):has(> .vhero)";
+
+#{$page} {
+	--tone-a: #141619;
+	--tone-b: #1b1b1b;
+	--glow: rgba(30, 155, 232, .14);
+}
+
+html[data-theme="light"] #{$page} {
+	--tone-a: #fff;
+	--tone-b: #f3f8fc;
+	--glow: rgba(30, 155, 232, .09);
+}
+
+// The sections designed dark in both modes, and the offer banner with its neighbours, set their own colour. The
+// `#_` matches nothing: it lifts these rules above the section colours of the shared design, one of which uses an ID.
+$own-colour: ".vhero, .stats, .smart, .offer-section, .vs-section, .why, #_";
+
+html body #{$page} > section:nth-of-type(odd):not(#{$own-colour}) {
+	background: var(--tone-a);
+}
+
+html body #{$page} > section:nth-of-type(even):not(#{$own-colour}) {
+	background: var(--tone-b);
+}
+
+// The comparison joins the rhythm in dark mode only.
+html:not([data-theme="light"]) body #{$page} > section.vs-section:not(#_) {
+	background: var(--tone-b);
+}
+
+// Their still glows make way for the moving ones.
+html body #{$page} > section:is(.smart, .vs-section):not(#_) {
+	background-image: none;
+}
+
+// Light in one corner of every other section. The offer banner is the brand colour already.
+$lit: "section:nth-of-type(even):not(.vhero, .stats, .offer-section)";
+
+#{$page} > #{$lit} {
+	isolation: isolate;
+	overflow: clip;
+
+	&::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		right: 0;
+		width: min(34rem, 80vw);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, var(--glow), transparent);
+		pointer-events: none;
+		translate: 40% -40%;
+		animation: corner-drift 18s ease-in-out infinite alternate;
+
+		--drift: -3rem, 1.5rem;
+	}
+}
+
+// The light changes sides from one lit section to the next.
+#{$page} > #{$lit}:nth-of-type(4n+2)::before {
+	right: auto;
+	left: 0;
+	translate: -40% -40%;
+
+	--drift: 3rem, 1.5rem;
+}
+
+// Grey text stays readable over the light. The comparison, designed dark, keeps its own colours.
+html[data-theme="light"] #{$page} > #{$lit}:not(.vs-section) {
+	--muted: #606066;
+}
+
+@keyframes corner-drift {
+
+	to {
+		transform: translate(var(--drift)) scale(1.1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	#{$page} > #{$lit}::before {
+		animation: none;
+	}
+}

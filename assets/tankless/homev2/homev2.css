@@ -320,3 +320,7 @@ body.hv2 {
   .motion-toggle, .hx-spark { display: none; }
   .hx-unit { translate: none; }
 }
+
+/* The tall service panels keep the product in view: it stands on the right of these photos. */
+.panels .panel img[src*="install-technician"] { object-position: 90% 50%; }
+.panels .panel img[src*="maintenance-technician"] { object-position: 92% 50%; }

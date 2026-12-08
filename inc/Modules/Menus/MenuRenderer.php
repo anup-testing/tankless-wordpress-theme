@@ -2,12 +2,12 @@
 /**
  * Print managed menus inside the header and footer template parts.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Modules\Menus;
+namespace Tankless\Theme\Modules\Menus;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -15,7 +15,7 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * Class MenuRenderer
  *
  * The header and footer are edited in the Site Editor, but their links are managed in Appearance > Menus. A Navigation or
- * List block carrying the class `ak-menu-<location>` prints the menu assigned to that location instead of its own items.
+ * List block carrying the class `tankless-menu-<location>` prints the menu assigned to that location instead of its own items.
  * With no menu assigned the block prints as saved, so nothing disappears.
  *
  * @since 1.2.0
@@ -58,7 +58,7 @@ class MenuRenderer implements Registrable {
 	}
 
 	/**
-	 * The menu location named by an `ak-menu-<location>` class.
+	 * The menu location named by an `tankless-menu-<location>` class.
 	 *
 	 * @since 1.2.0
 	 *
@@ -67,7 +67,7 @@ class MenuRenderer implements Registrable {
 	 * @return string The location, or an empty string.
 	 */
 	public function location( string $class_name ): string {
-		return 1 === preg_match( '/(?:^|\s)ak-menu-([a-z0-9-]+)(?:\s|$)/', $class_name, $match ) ? $match[1] : '';
+		return 1 === preg_match( '/(?:^|\s)tankless-menu-([a-z0-9-]+)(?:\s|$)/', $class_name, $match ) ? $match[1] : '';
 	}
 
 	/**

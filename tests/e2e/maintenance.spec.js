@@ -61,7 +61,24 @@ test( 'the showcase video stays still when less motion is asked for', async ( {
 } );
 
 test( 'the quote form preselects maintenance', async ( { page } ) => {
-	await expect( page.locator( 'select[name="service"]' ) ).toHaveValue(
-		'maintenance'
-	);
+	await expect(
+		page.locator( 'form.quote-form input[name="service"]' )
+	).toHaveValue( 'maintenance' );
+} );
+
+test( 'the showcase video shows its whole frame', async ( { page } ) => {
+	for ( const width of [ 1280, 390 ] ) {
+		await page.setViewportSize( { width, height: 800 } );
+
+		await expect( page.locator( '.video-showcase video' ) ).toHaveCSS(
+			'object-fit',
+			'contain'
+		);
+	}
+
+	// On a phone the caption sits under the video, off the product.
+	const video = await page.locator( '.video-showcase video' ).boundingBox();
+	const caption = await page.locator( '.video-caption' ).boundingBox();
+
+	expect( caption.y ).toBeGreaterThanOrEqual( video.y + video.height - 1 );
 } );

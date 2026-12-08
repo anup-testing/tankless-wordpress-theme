@@ -6,17 +6,12 @@ test.beforeEach( async ( { page } ) => {
 } );
 
 test( 'the old styles leave the quote section alone', async ( { page } ) => {
-	const items = page.locator( '.quote-cta .contact-item' );
+	const card = page.locator( '.quote-cta .quote-card' );
 
-	await expect( items ).toHaveCount( 3 );
-	await expect( items.first().locator( 'a' ) ).toHaveCSS(
-		'padding-left',
-		'0px'
-	);
-	await expect( items.first().locator( '.has-icon' ) ).toHaveCSS(
-		'border-top-width',
-		'0px'
-	);
+	await expect( card ).toHaveCount( 1 );
+	await expect( card ).toHaveCSS( 'display', 'grid' );
+	await expect( card ).toHaveCSS( 'padding-left', '0px' );
+	await expect( card.locator( 'input[name="full_name"]' ) ).toBeVisible();
 } );
 
 test( 'the card icons are icon sized', async ( { page } ) => {

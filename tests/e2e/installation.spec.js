@@ -84,11 +84,11 @@ test( 'content fades in as it scrolls into view', async ( { page } ) => {
 test( 'the light and dark choice is remembered', async ( { page } ) => {
 	const html = page.locator( 'html' );
 
-	await expect( html ).toHaveAttribute( 'data-theme', 'light' );
+	await expect( html ).toHaveAttribute( 'data-theme', 'dark' );
 	await page.locator( '[data-theme-toggle]' ).click();
-	await expect( html ).toHaveAttribute( 'data-theme', 'dark' );
+	await expect( html ).toHaveAttribute( 'data-theme', 'light' );
 	await page.reload();
-	await expect( html ).toHaveAttribute( 'data-theme', 'dark' );
+	await expect( html ).toHaveAttribute( 'data-theme', 'light' );
 } );
 
 test( 'the header hides on the way down and returns on the way up', async ( {
@@ -123,10 +123,10 @@ test( 'the quote form is present, protected and validated', async ( {
 	const form = page.locator( 'form.quote-form' );
 
 	await expect( form.locator( 'input[name="tk_nonce"]' ) ).toHaveCount( 1 );
-	await expect( form.locator( 'select[name="service"]' ) ).toHaveValue(
+	await expect( form.locator( 'input[name="service"]' ) ).toHaveValue(
 		'installation'
 	);
-	await form.getByRole( 'button', { name: 'Send request' } ).click();
+	await form.getByRole( 'button', { name: 'Get my quote' } ).click();
 	expect( await form.evaluate( ( node ) => node.checkValidity() ) ).toBe(
 		false
 	);

@@ -2,18 +2,18 @@
 /**
  * Theme bootstrap file.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme;
+namespace Tankless\Theme;
 
 use rtCamp\WPPrimitives\Contracts\Traits\{Singleton, Loader};
-use AK\Theme\Core\{Assets, Components, FeatureRegistry, Logger, Menu, Templates, ThemeSetup};
+use Tankless\Theme\Core\{Assets, Menu, ThemeSetup};
 
-use AK\Theme\Modules\Blocks\Blocks;
-use AK\Theme\Modules\Media\Images;
+use Tankless\Theme\Modules\Blocks\Blocks;
+use Tankless\Theme\Modules\Media\Images;
 
 /**
  * Class Main
@@ -32,10 +32,6 @@ class Main {
 		Assets::class,
 		Menu::class,
 		ThemeSetup::class,
-		Components::class,
-		Templates::class,
-		FeatureRegistry::class,
-		Logger::class,
 		Blocks::class,
 		Images::class,
 		Modules\Shortcodes\CurrentYear::class,
@@ -44,6 +40,7 @@ class Main {
 		Modules\Menus\MenuRenderer::class,
 		Modules\Blog\SinglePost::class,
 		Modules\Tankless\Site::class,
+		Modules\Tankless\ColorMode::class,
 		Modules\Tankless\QuoteForm::class,
 	];
 

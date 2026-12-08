@@ -27,7 +27,7 @@
 	border-radius: var(--radius);
 }
 
-:is(.media-frame, .photo-frame, .video-showcase, .about-banner, .card-media, .model-card, .post-card-media, .post-cover, .post-feature-media)::after {
+:is(.media-frame, .photo-frame, .video-showcase, .about-banner, .card-media, .model-card)::after {
 	content: "";
 	position: absolute;
 	z-index: 3;
@@ -56,7 +56,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	:is(.media-frame, .photo-frame, .video-showcase, .about-banner, .card-media, .model-card, .post-card-media, .post-cover, .post-feature-media)::after {
+	:is(.media-frame, .photo-frame, .video-showcase, .about-banner, .card-media, .model-card)::after {
 		animation: none;
 	}
 }

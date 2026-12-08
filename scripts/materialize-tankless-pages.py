@@ -372,8 +372,8 @@ def materialize(source: str, shared: dict[str, str]) -> str:
 
 def load_sources(wp_path: Path) -> dict[str, object]:
     php = r'''
-$site = 'AK\\Theme\\Modules\\Tankless\\Site';
-$shared_class = 'AK\\Theme\\Modules\\Patterns\\SyncedSections';
+$site = 'Tankless\\Theme\\Modules\\Tankless\\Site';
+$shared_class = 'Tankless\\Theme\\Modules\\Patterns\\SyncedSections';
 $pages = [
     'home' => $site::reference_markup('index-content.html'),
     'homev2' => $site::reference_markup('main-content.html'),

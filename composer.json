@@ -1,5 +1,5 @@
 {
-	"name": "anupkankale/aktheme",
+	"name": "anupkankale/tankless",
 	"description": "Tankless block theme.",
 	"type": "wordpress-theme",
 	"license": "GPL-2.0-or-later",
@@ -17,12 +17,12 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"AK\\Theme\\": "inc/"
+			"Tankless\\Theme\\": "inc/"
 		}
 	},
 	"autoload-dev": {
 		"psr-4": {
-			"AK\\Theme\\Tests\\": "tests/php/"
+			"Tankless\\Theme\\Tests\\": "tests/php/"
 		}
 	},
 	"config": {

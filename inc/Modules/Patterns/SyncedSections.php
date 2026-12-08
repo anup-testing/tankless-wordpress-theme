@@ -2,12 +2,12 @@
 /**
  * Shared sections as synced patterns: fix once, shown everywhere.
  *
- * @package AK\Theme
+ * @package Tankless\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace AK\Theme\Modules\Patterns;
+namespace Tankless\Theme\Modules\Patterns;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 use WP_Block_Patterns_Registry;
@@ -21,7 +21,7 @@ use WP_Block_Patterns_Registry;
  *
  * The first time an administrator opens wp-admin, this creates each one from the theme's hidden source pattern. It
  * never updates or duplicates them afterwards (the team owns them from then on), and only recreates one that was
- * deleted for good. The page patterns use block() to place them. They are filed under "AK: Shared Sections
+ * deleted for good. The page patterns use block() to place them. They are filed under "Tankless: Shared Sections
  * (reusable)" in the inserter and in Patterns.
  *
  * @since 1.1.5
@@ -34,7 +34,7 @@ class SyncedSections implements Registrable {
 	 * @since 1.1.5
 	 * @var string
 	 */
-	public const OPTION = 'aktheme_synced_sections';
+	public const OPTION = 'tankless_synced_sections';
 
 	/**
 	 * Option holding the version of the setup that last ran (bumped when existing sections need a one-time update).
@@ -42,7 +42,7 @@ class SyncedSections implements Registrable {
 	 * @since 1.1.6
 	 * @var string
 	 */
-	public const VERSION_OPTION = 'aktheme_synced_sections_version';
+	public const VERSION_OPTION = 'tankless_synced_sections_version';
 
 	/**
 	 * Setup version: bump it when existing sections need a one-time update.
@@ -58,7 +58,7 @@ class SyncedSections implements Registrable {
 	 * @since 1.1.6
 	 * @var string
 	 */
-	public const CATEGORY = 'ak-shared';
+	public const CATEGORY = 'tankless-shared';
 
 	/**
 	 * Post meta that marks a synced pattern as a theme section (its value is the section key).
@@ -66,7 +66,7 @@ class SyncedSections implements Registrable {
 	 * @since 1.1.5
 	 * @var string
 	 */
-	public const META = '_aktheme_section';
+	public const META = '_tankless_section';
 
 	/**
 	 * The shared sections: key => title of the synced pattern and the theme pattern it starts from. Optional:
@@ -80,15 +80,15 @@ class SyncedSections implements Registrable {
 	public const SECTIONS = [
 		'tk-reviews' => [
 			'title'   => 'Trusted Reviews',
-			'pattern' => 'aktheme/tk-reviews',
+			'pattern' => 'tankless/tk-reviews',
 		],
 		'tk-updates' => [
 			'title'   => 'Recent Updates',
-			'pattern' => 'aktheme/tk-updates',
+			'pattern' => 'tankless/tk-updates',
 		],
 		'tk-cta'     => [
 			'title'   => 'CTA: Free Quote',
-			'pattern' => 'aktheme/tk-cta',
+			'pattern' => 'tankless/tk-cta',
 		],
 	];
 
@@ -277,7 +277,7 @@ class SyncedSections implements Registrable {
 			return (int) $term->term_id;
 		}
 
-		$made = wp_insert_term( __( 'AK: Shared Sections (reusable)', 'aktheme' ), 'wp_pattern_category', [ 'slug' => self::CATEGORY ] );
+		$made = wp_insert_term( __( 'Tankless: Shared Sections (reusable)', 'tankless' ), 'wp_pattern_category', [ 'slug' => self::CATEGORY ] );
 
 		return is_wp_error( $made ) ? 0 : (int) $made['term_id'];
 	}
